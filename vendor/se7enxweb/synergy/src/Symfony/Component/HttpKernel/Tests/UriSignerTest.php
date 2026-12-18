@@ -1,0 +1,252 @@
+<?php
+
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Symfony\Component\HttpKernel\Tests;
+
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpKernel\UriSigner;
+
+class UriSignerTest extends TestCase
+{
+    public function testSign()
+    {
+        $signer = new UriSigner('foobar');
+
+        $this->assertStringContainsString('?_hash=', $signer->sign('http://example.com/foo'));
+        $this->assertStringContainsString('?_hash=', $signer->sign('http://example.com/foo?foo=bar'));
+        $this->assertStringContainsString('&foo=', $signer->sign('http://example.com/foo?foo=bar'));
+    }
+
+    public function testCheck()
+    {
+        $signer = new UriSigner('foobar');
+
+        $this->assertFalse($signer->check('http://example.com/foo?_hash=foo'));
+        $this->assertFalse($signer->check('http://example.com/foo?foo=bar&_hash=foo'));
+        $this->assertFalse($signer->check('http://example.com/foo?foo=bar&_hash=foo&bar=foo'));
+
+        $this->assertTrue($signer->check($signer->sign('http://example.com/foo')));
+        $this->assertTrue($signer->check($signer->sign('http://example.com/foo?foo=bar')));
+        $this->assertTrue($signer->check($signer->sign('http://example.com/foo?foo=bar&0=integer')));
+
+        $this->assertSame($signer->sign('http://example.com/foo?foo=bar&bar=foo'), $signer->sign('http://example.com/foo?bar=foo&foo=bar'));
+    }
+
+    public function testCheckWithNonStringHash()
+    {
+        $signer = new UriSigner('foobar');
+
+        $this->assertFalse($signer->check('http://example.com/foo?_hash[k]=y'));
+    }
+
+    /**
+     * @dataProvider provideControlCharacters
+     */
+    public function testCheckRejectsAControlCharacterInAParameterName($byte)
+    {
+        $signer = new UriSigner('foobar');
+        $signed = $signer->sign('http://example.com/foo?user_id=1');
+        preg_match('/[?&]_hash=([^&]+)/', $signed, $m);
+
+        // parse_url() reads "user\x01id" as "user_id", PHP does not when it fills $_GET: "user_id=2"
+        // is the only "user_id" PHP sees, while parse_url() collapses the pair and the signed "1" wins
+        $queryString = 'user_id=2&user'.$byte.'id=1&_hash='.$m[1];
+        parse_str($queryString, $query);
+
+        $this->assertSame('2', $query['user_id']);
+        $this->assertFalse($signer->check('http://example.com/foo?'.$queryString));
+    }
+
+    public function provideControlCharacters()
+    {
+        return [
+            ["\x01"],
+            ["\x09"],
+            ["\x1F"],
+            ["\x7F"],
+        ];
+    }
+
+    public function testCheckRejectsAControlCharacterInThePath()
+    {
+        $signer = new UriSigner('foobar');
+        $signed = $signer->sign('http://example.com/files/a_b');
+
+        $this->assertTrue($signer->check($signed));
+        $this->assertFalse($signer->check(str_replace('a_b', "a\x01b", $signed)));
+    }
+
+    public function testCheckRejectsAByteRewrittenByParseUrlAfterCOnlyLocaleChange()
+    {
+        if (!class_exists('FFI')) {
+            $this->markTestSkipped('FFI is required to change the C locale without updating PCRE.');
+        }
+
+        try {
+            $libc = \FFI::cdef('char *setlocale(int, const char*);', 'libc.so.6');
+        } catch (\Throwable $e) {
+            $this->markTestSkipped('The C locale cannot be changed through FFI.');
+        }
+
+        $previousLocale = setlocale(\LC_CTYPE, 0);
+        setlocale(\LC_CTYPE, 'C');
+        $signer = new UriSigner('foobar');
+        $signed = $signer->sign('http://example.com/foo?user_id=1');
+        preg_match('/[?&]_hash=([^&]+)/', $signed, $matches);
+
+        try {
+            if (null === ($locale = $libc->setlocale(\LC_CTYPE, 'fr_FR.ISO-8859-1')) || \FFI::isNull($locale)) {
+                $this->markTestSkipped('A single-byte locale is required.');
+            }
+            if ('x_' !== parse_url('?x'."\x85", \PHP_URL_QUERY)) {
+                $this->markTestSkipped('This locale does not classify the byte as a control character.');
+            }
+
+            $query = 'user_id=2&user'."\x85".'id=1&_hash='.$matches[1];
+            parse_str($query, $params);
+
+            $this->assertSame('2', $params['user_id']);
+            $this->assertFalse($signer->check('http://example.com/foo?'.$query));
+        } finally {
+            setlocale(\LC_CTYPE, $previousLocale);
+        }
+    }
+
+    public function testCheckRejectsAParameterNameAlias()
+    {
+        $signer = new UriSigner('foobar');
+        $signed = $signer->sign('http://example.com/unsubscribe?user_id=1');
+
+        // "user.id", "user id" and "user[id" all read back as "user_id" when PHP fills $_GET
+        foreach (['user.id=2', 'user%20id=2', 'user+id=2', 'user%5Bid=2', 'user%2Eid=2'] as $alias) {
+            $this->assertFalse($signer->check($signed.'&'.$alias), $alias);
+        }
+
+        // an alias placed on the hash parameter is refused too
+        $this->assertFalse($signer->check(str_replace('_hash=', '.hash=x&_hash=', $signed)));
+
+        // a genuine signed URI still verifies
+        $this->assertTrue($signer->check($signed));
+    }
+
+    /**
+     * @dataProvider provideUnsignedPairs
+     */
+    public function testCheckRejectsAPairThatIsNotSigned($pair)
+    {
+        $signer = new UriSigner('foobar');
+        $signed = $signer->sign('http://example.com/foo?foo=bar&ids[]=1');
+
+        $this->assertFalse($signer->check(str_replace('?', '?'.$pair.'&', $signed)));
+    }
+
+    public function provideUnsignedPairs()
+    {
+        return [
+            // PHP ignores these pairs
+            'value without name' => ['=x'],
+            'name that starts with a bracket' => ['[x]=1'],
+            'space' => ['+'],
+            'encoded space' => ['%20'],
+            'name after a NUL byte' => ['%00x=1'],
+            // PHP lets the signed pair replace these ones
+            'duplicated key' => ['foo=baz'],
+            'duplicated hash' => ['_hash=x'],
+            'duplicated key of an array' => ['ids=2'],
+        ];
+    }
+
+    /**
+     * @dataProvider provideIgnoredPairs
+     */
+    public function testCheckRejectsPairsPastMaxInputVars($pair)
+    {
+        $signer = new UriSigner('foobar');
+        $signed = $signer->sign('http://example.com/foo?foo=bar');
+
+        // PHP stops reading after max_input_vars pairs, the ones it ignores included
+        $uri = $signed.str_repeat('&'.$pair, (int) ini_get('max_input_vars')).'&admin=1';
+
+        $this->assertFalse(@$signer->check($uri));
+    }
+
+    public function provideIgnoredPairs()
+    {
+        return [
+            'value without name' => ['=x'],
+            'name that starts with a bracket' => ['[x]=1'],
+        ];
+    }
+
+    /**
+     * @dataProvider provideUrisToSign
+     */
+    public function testCheckAcceptsWhatSignReturns($uri)
+    {
+        $signer = new UriSigner('foobar');
+
+        $this->assertTrue($signer->check($signer->sign($uri)));
+    }
+
+    public function provideUrisToSign()
+    {
+        return [
+            'no query' => ['http://example.com/foo'],
+            'array parameters' => ['http://example.com/foo?a[z]=1&a[b]=2&ids[]=3&ids[]=1&f[a][b][]=c'],
+            'empty values' => ['http://example.com/foo?foo=&bar&baz[]='],
+            'duplicated keys' => ['http://example.com/foo?foo=1&foo=2&bar[k]=1&bar=2'],
+            'pairs that PHP ignores' => ['http://example.com/foo?=x&[x]=1&+&%00x=1&foo=bar&&'],
+            'names that PHP rewrites' => ['http://example.com/foo?foo.bar=1&foo+baz=2&a[b=3'],
+            'encoded names and values' => ['http://example.com/foo?a%26b=c%3Dd&e=f%20g+h&%C3%A9=%E2%9C%93'],
+        ];
+    }
+
+    public function testCheckAcceptsAFragmentThatHoldsPairs()
+    {
+        $signer = new UriSigner('foobar');
+
+        $this->assertTrue($signer->check($signer->sign('http://example.com/foo?foo=bar#baz=1&baz=2&=x')));
+    }
+
+    public function testCheckWithDifferentArgSeparator()
+    {
+        $this->iniSet('arg_separator.output', '&amp;');
+        $signer = new UriSigner('foobar');
+
+        $this->assertSame(
+            'http://example.com/foo?_hash=rIOcC%2FF3DoEGo%2FvnESjSp7uU9zA9S%2F%2BOLhxgMexoPUM%3D&baz=bay&foo=bar',
+            $signer->sign('http://example.com/foo?foo=bar&baz=bay')
+        );
+        $this->assertTrue($signer->check($signer->sign('http://example.com/foo?foo=bar&baz=bay')));
+    }
+
+    public function testCheckWithDifferentParameter()
+    {
+        $signer = new UriSigner('foobar', 'qux');
+
+        $this->assertSame(
+            'http://example.com/foo?baz=bay&foo=bar&qux=rIOcC%2FF3DoEGo%2FvnESjSp7uU9zA9S%2F%2BOLhxgMexoPUM%3D',
+            $signer->sign('http://example.com/foo?foo=bar&baz=bay')
+        );
+        $this->assertTrue($signer->check($signer->sign('http://example.com/foo?foo=bar&baz=bay')));
+    }
+
+    public function testSignerWorksWithFragments()
+    {
+        $signer = new UriSigner('foobar');
+
+        $this->assertSame(
+            'http://example.com/foo?_hash=EhpAUyEobiM3QTrKxoLOtQq5IsWyWedoXDPqIjzNj5o%3D&bar=foo&foo=bar#foobar',
+            $signer->sign('http://example.com/foo?bar=foo&foo=bar#foobar')
+        );
+        $this->assertTrue($signer->check($signer->sign('http://example.com/foo?bar=foo&foo=bar#foobar')));
+    }
+}
