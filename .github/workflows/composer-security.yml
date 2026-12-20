@@ -64,6 +64,8 @@ jobs:
             - name: The committed vendor/ boots the Symfony kernel
               run: |
                   cp app/config/parameters.yml.dist app/config/parameters.yml
+                  # Where ezpublish_legacy/ is not committed, the legacy installer plugin lays it down.
+                  if [ ! -f ezpublish_legacy/autoload.php ]; then composer install --no-scripts --no-progress --ignore-platform-req=php+; fi
                   export SYMFONY_SECRET="$(openssl rand -hex 32)"
                   php bin/console cache:clear --env=prod
                   php bin/console about --env=prod 2>/dev/null || php bin/console --version --env=prod
