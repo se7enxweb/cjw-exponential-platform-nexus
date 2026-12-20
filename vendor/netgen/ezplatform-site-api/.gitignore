@@ -1,5 +1,0 @@
-/vendor/
-composer.lock
-.php_cs.cache
-docs/_build
-.phpunit.result.cache

@@ -23,4 +23,3 @@ if (interface_exists(SimpleCacheInterface::class)) {
     {
     }
 }
-

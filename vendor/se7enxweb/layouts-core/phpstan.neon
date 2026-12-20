@@ -38,7 +38,7 @@ parameters:
             message: '#Method Netgen\\Layouts\\Utils\\BackwardsCompatibility\\EventDispatcherProxy::dispatch\(\) never returns null so it can be removed from the return type.#'
 
         -
-            message: '#Unable to resolve the template type TEvent#'
+            message: '#Unable to resolve the template type T in call to method Symfony\\Contracts\\EventDispatcher\\EventDispatcherInterface::dispatch\(\)#'
             path: lib/Utils/BackwardsCompatibility/EventDispatcherProxy.php
 
         -
@@ -61,7 +61,13 @@ parameters:
 
         # Netgen Layouts specifics
 
-        - '#Call to function method_exists\(\) with Netgen\\Layouts\\Layout\\Resolver\\(Condition|Target)TypeInterface and ''(export|import)'' will always evaluate to true.#'
+        # Properties filled in by the hydrator, whose documented type covers values the analysis never sees assigned
+        -
+            identifier: property.unusedType
+            paths:
+                - lib/API/Values/Collection/Item.php
+                - lib/API/Values/LayoutResolver/Target.php
+                - lib/Item/CmsItem.php
 
         -
             message: '#Variable property access on object.#'

@@ -7,6 +7,7 @@ use DateTimeInterface;
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel;
+use PhpOffice\PhpSpreadsheet\Calculation\Engine\FormattedNumber;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception as CalcExp;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
@@ -34,7 +35,7 @@ class Format
      *                            If you omit decimals, it is assumed to be 2
      *                         Or can be an array of values
      *
-     * @return array|string If an array of values is passed for either of the arguments, then the returned result
+     * @return array<mixed>|string If an array of values is passed for either of the arguments, then the returned result
      *            will also be an array with matching dimensions
      */
     public static function DOLLAR(mixed $value = 0, mixed $decimals = 2)
@@ -46,6 +47,9 @@ class Format
         try {
             $value = Helpers::extractFloat($value);
             $decimals = Helpers::extractInt($decimals, -100, 0, true);
+            if ($decimals > 127) { // not documented but confirmed in Excel
+                throw new CalcExp(ExcelError::VALUE());
+            }
         } catch (CalcExp $e) {
             return $e->getMessage();
         }
@@ -76,7 +80,7 @@ class Format
      * @param mixed $noCommas Boolean value indicating whether the value should have thousands separators or not
      *                         Or can be an array of values
      *
-     * @return array|string If an array of values is passed for either of the arguments, then the returned result
+     * @return array<mixed>|string If an array of values is passed for either of the arguments, then the returned result
      *            will also be an array with matching dimensions
      */
     public static function FIXEDFORMAT(mixed $value, mixed $decimals = 2, mixed $noCommas = false): array|string
@@ -96,16 +100,13 @@ class Format
         if ($decimals < 0) {
             $decimals = 0;
         }
-        if ($noCommas === false) {
-            $valueResult = number_format(
-                $valueResult,
-                $decimals,
-                StringHelper::getDecimalSeparator(),
-                StringHelper::getThousandsSeparator()
-            );
-        }
 
-        return (string) $valueResult;
+        return number_format(
+            $valueResult,
+            $decimals,
+            StringHelper::getDecimalSeparator(),
+            $noCommas ? '' : StringHelper::getThousandsSeparator()
+        );
     }
 
     /**
@@ -116,7 +117,7 @@ class Format
      * @param mixed $format A string with the Format mask that should be used
      *                         Or can be an array of values
      *
-     * @return array|string If an array of values is passed for either of the arguments, then the returned result
+     * @return array<mixed>|string If an array of values is passed for either of the arguments, then the returned result
      *            will also be an array with matching dimensions
      */
     public static function TEXTFORMAT(mixed $value, mixed $format): array|string
@@ -176,7 +177,7 @@ class Format
      * @param mixed $value Value to check
      *                         Or can be an array of values
      *
-     * @return array|DateTimeInterface|float|int|string A string if arguments are invalid
+     * @return array<mixed>|DateTimeInterface|float|int|string A string if arguments are invalid
      *         If an array of values is passed for the argument, then the returned result
      *            will also be an array with matching dimensions
      */
@@ -192,6 +193,7 @@ class Format
             return $e->getMessage();
         }
         if (!is_numeric($value)) {
+            $value = StringHelper::convertToString($value);
             $numberValue = str_replace(
                 StringHelper::getThousandsSeparator(),
                 '',
@@ -203,30 +205,74 @@ class Format
             if (is_numeric($numberValue)) {
                 return (float) $numberValue;
             }
+            // A percentage, such as "50%", as the formula engine reads it.
+            $percentValue = $value;
+            if (FormattedNumber::convertToNumberIfPercent($percentValue)) {
+                return (float) $percentValue;
+            }
+
+            // Reject text that is not a date/time before DateValue's permissive parser.
+            if (!self::isDateTimeString($value)) {
+                return ExcelError::VALUE();
+            }
 
             $dateSetting = Functions::getReturnDateType();
             Functions::setReturnDateType(Functions::RETURNDATE_EXCEL);
 
             if (str_contains($value, ':')) {
+                /** @var DateTimeInterface|float|int|string */
                 $timeValue = Functions::scalar(DateTimeExcel\TimeValue::fromString($value));
                 if ($timeValue !== ExcelError::VALUE()) {
+                    // A date before the time ("2026-03-04 10:00") adds its serial;
+                    // TIMEVALUE alone drops it. Time-only text has nothing left once
+                    // the time is removed.
+                    $datePart = trim(Preg::replace('/\d{1,2}:\d{1,2}(:\d{1,2}(\.\d+)?)?(\s*[ap]\.?m\.?)?/i', '', $value));
+                    if ($datePart !== '' && is_numeric($timeValue)) {
+                        $dateValue = Functions::scalar(DateTimeExcel\DateValue::fromString($value));
+                        if (is_numeric($dateValue)) {
+                            $timeValue = (float) $dateValue + (float) $timeValue;
+                        }
+                    }
                     Functions::setReturnDateType($dateSetting);
 
                     return $timeValue;
                 }
             }
+            /** @var DateTimeInterface|float|int|string */
             $dateValue = Functions::scalar(DateTimeExcel\DateValue::fromString($value));
-            if ($dateValue !== ExcelError::VALUE()) {
-                Functions::setReturnDateType($dateSetting);
-
-                return $dateValue;
-            }
             Functions::setReturnDateType($dateSetting);
 
-            return ExcelError::VALUE();
+            return $dateValue;
         }
 
         return (float) $value;
+    }
+
+    /**
+     * True when $value only contains date/time tokens (digits, separators, English month/weekday, am/pm).
+     * Product descriptions such as "5V 2.1A - EU Wall Adaptor" leave leftover letters and are rejected.
+     */
+    private static function isDateTimeString(string $value): bool
+    {
+        $text = strtolower(trim($value, "\" \t\n\r\0\x0B"));
+        if ($text === '' || strpbrk($text, '0123456789') === false) {
+            return false;
+        }
+
+        // Full month names, then full day names, then leftover abbreviations (longer first).
+        $text = str_replace([
+            'january', 'february', 'march', 'april', 'may', 'june',
+            'july', 'august', 'september', 'october', 'november', 'december',
+            'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday',
+            'jan', 'feb', 'mar', 'apr', 'jun', 'jul', 'aug', 'sept', 'sep',
+            'oct', 'nov', 'dec',
+            'sun', 'mon', 'tues', 'tue', 'wed', 'thurs', 'thur', 'thu', 'fri', 'sat',
+            'utc', 'gmt', 'am', 'pm',
+        ], '', $text);
+
+        $text = Preg::replace('/\d(?:st|nd|rd|th)?|[\/.,:+\-tz\s]/', '', $text);
+
+        return $text === '';
     }
 
     /**
@@ -235,7 +281,7 @@ class Format
      * @param mixed $value The value to format
      *                         Or can be an array of values
      *
-     * @return array|string If an array of values is passed for either of the arguments, then the returned result
+     * @return array<mixed>|string If an array of values is passed for either of the arguments, then the returned result
      *            will also be an array with matching dimensions
      */
     public static function valueToText(mixed $value, mixed $format = false): array|string
@@ -250,23 +296,23 @@ class Format
             $value = $value->getPlainText();
         }
         if (is_string($value)) {
-            $value = ($format === true) ? Calculation::wrapResult($value) : $value;
+            $value = ($format === true) ? StringHelper::convertToString(Calculation::wrapResult($value)) : $value;
             $value = str_replace("\n", '', $value);
         } elseif (is_bool($value)) {
             $value = Calculation::getLocaleBoolean($value ? 'TRUE' : 'FALSE');
         }
 
-        return (string) $value;
+        return StringHelper::convertToString($value);
     }
 
     private static function getDecimalSeparator(mixed $decimalSeparator): string
     {
-        return empty($decimalSeparator) ? StringHelper::getDecimalSeparator() : (string) $decimalSeparator;
+        return empty($decimalSeparator) ? StringHelper::getDecimalSeparator() : StringHelper::convertToString($decimalSeparator);
     }
 
     private static function getGroupSeparator(mixed $groupSeparator): string
     {
-        return empty($groupSeparator) ? StringHelper::getThousandsSeparator() : (string) $groupSeparator;
+        return empty($groupSeparator) ? StringHelper::getThousandsSeparator() : StringHelper::convertToString($groupSeparator);
     }
 
     /**
@@ -278,6 +324,8 @@ class Format
      *                         Or can be an array of values
      * @param mixed $groupSeparator A string with the group/thousands separator to use, defaults to locale defined value
      *                         Or can be an array of values
+     *
+     * @return array<mixed>|float|string
      */
     public static function NUMBERVALUE(mixed $value = '', mixed $decimalSeparator = null, mixed $groupSeparator = null): array|string|float
     {
@@ -293,7 +341,9 @@ class Format
             return $e->getMessage();
         }
 
-        if (!is_numeric($value)) {
+        /** @var null|array<scalar>|scalar $value */
+        if (!is_array($value) && !is_numeric($value)) {
+            $value = StringHelper::convertToString($value);
             $decimalPositions = Preg::matchAllWithOffsets('/' . preg_quote($decimalSeparator, '/') . '/', $value, $matches);
             if ($decimalPositions > 1) {
                 return ExcelError::VALUE();

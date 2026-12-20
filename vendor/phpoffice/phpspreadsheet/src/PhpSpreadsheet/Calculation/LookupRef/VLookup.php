@@ -17,14 +17,14 @@ class VLookup extends LookupBase
      *     in the same row based on the index_number.
      *
      * @param mixed $lookupValue The value that you want to match in lookup_array
-     * @param mixed $lookupArray The range of cells being searched
-     * @param mixed $indexNumber The column number in table_array from which the matching value must be returned.
+     * @param mixed[] $lookupArray The range of cells being searched
+     * @param array<mixed>|float|int|string $indexNumber The column number in table_array from which the matching value must be returned.
      *                                The first column is 1.
      * @param mixed $notExactMatch determines if you are looking for an exact match based on lookup_value
      *
      * @return mixed The value of the found cell
      */
-    public static function lookup(mixed $lookupValue, mixed $lookupArray, mixed $indexNumber, mixed $notExactMatch = true): mixed
+    public static function lookup(mixed $lookupValue, $lookupArray, mixed $indexNumber, mixed $notExactMatch = true): mixed
     {
         if (is_array($lookupValue) || is_array($indexNumber)) {
             return self::evaluateArrayArgumentsIgnore([self::class, __FUNCTION__], 1, $lookupValue, $lookupArray, $indexNumber, $notExactMatch);
@@ -48,12 +48,7 @@ class VLookup extends LookupBase
         $returnColumn = $columnKeys[--$indexNumber];
         $firstColumn = array_shift($columnKeys) ?? 1;
 
-        if (!$notExactMatch) {
-            /** @var callable $callable */
-            $callable = [self::class, 'vlookupSort'];
-            uasort($lookupArray, $callable);
-        }
-
+        /** @var string[][] $lookupArray */
         $rowNumber = self::vLookupSearch($lookupValue, $lookupArray, $firstColumn, $notExactMatch);
 
         if ($rowNumber !== null) {
@@ -64,30 +59,21 @@ class VLookup extends LookupBase
         return ExcelError::NA();
     }
 
-    private static function vlookupSort(array $a, array $b): int
-    {
-        reset($a);
-        $firstColumn = key($a);
-        $aLower = StringHelper::strToLower((string) $a[$firstColumn]);
-        $bLower = StringHelper::strToLower((string) $b[$firstColumn]);
-
-        if ($aLower == $bLower) {
-            return 0;
-        }
-
-        return ($aLower < $bLower) ? -1 : 1;
-    }
-
     /**
      * @param mixed $lookupValue The value that you want to match in lookup_array
+     * @param string[][] $lookupArray
      * @param  int|string $column
      */
     private static function vLookupSearch(mixed $lookupValue, array $lookupArray, $column, bool $notExactMatch): ?int
     {
-        $lookupLower = StringHelper::strToLower((string) $lookupValue);
+        $lookupLower = StringHelper::strToLower(StringHelper::convertToString($lookupValue));
 
         $rowNumber = null;
         foreach ($lookupArray as $rowKey => $rowData) {
+            // an exact match never matches an empty cell
+            if (!$notExactMatch && $rowData[$column] === null) {
+                continue;
+            }
             $bothNumeric = self::numeric($lookupValue) && self::numeric($rowData[$column]);
             $bothNotNumeric = !self::numeric($lookupValue) && !self::numeric($rowData[$column]);
             $cellDataLower = StringHelper::strToLower((string) $rowData[$column]);

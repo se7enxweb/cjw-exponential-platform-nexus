@@ -3,7 +3,8 @@
 /*
  * This file is part of the Predis package.
  *
- * (c) Daniele Alessandri <suppakilla@gmail.com>
+ * (c) 2009-2020 Daniele Alessandri
+ * (c) 2021-2026 Till Krüss
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -12,18 +13,18 @@
 namespace Predis\Session;
 
 use Predis\ClientInterface;
+use Predis\Response\ErrorInterface;
+use Predis\Response\ServerException;
+use ReturnTypeWillChange;
+use SessionHandlerInterface;
+use SessionIdInterface;
+use SessionUpdateTimestampHandlerInterface;
 
 /**
  * Session handler class that relies on Predis\Client to store PHP's sessions
  * data into one or multiple Redis servers.
- *
- * This class is mostly intended for PHP 5.4 but it can be used under PHP 5.3
- * provided that a polyfill for `SessionHandlerInterface` is defined by either
- * you or an external package such as `symfony/http-foundation`.
- *
- * @author Daniele Alessandri <suppakilla@gmail.com>
  */
-class Handler implements \SessionHandlerInterface
+class Handler implements SessionHandlerInterface, SessionIdInterface, SessionUpdateTimestampHandlerInterface
 {
     protected $client;
     protected $ttl;
@@ -32,7 +33,7 @@ class Handler implements \SessionHandlerInterface
      * @param ClientInterface $client  Fully initialized client instance.
      * @param array           $options Session handler options.
      */
-    public function __construct(ClientInterface $client, array $options = array())
+    public function __construct(ClientInterface $client, array $options = [])
     {
         $this->client = $client;
 
@@ -48,24 +49,43 @@ class Handler implements \SessionHandlerInterface
      */
     public function register()
     {
-        if (PHP_VERSION_ID >= 50400) {
-            session_set_save_handler($this, true);
-        } else {
-            session_set_save_handler(
-                array($this, 'open'),
-                array($this, 'close'),
-                array($this, 'read'),
-                array($this, 'write'),
-                array($this, 'destroy'),
-                array($this, 'gc')
-            );
+        session_set_save_handler($this, true);
+    }
+
+    #[ReturnTypeWillChange]
+    public function create_sid()
+    {
+        do {
+            $id = bin2hex(random_bytes(32));
+        } while ($this->validateId($id));
+
+        return $id;
+    }
+
+    #[ReturnTypeWillChange]
+    public function validateId($id)
+    {
+        $response = $this->client->exists($id);
+
+        if ($response instanceof ErrorInterface) {
+            throw new ServerException($response->getMessage());
         }
+
+        return (bool) $response;
+    }
+
+    #[ReturnTypeWillChange]
+    public function updateTimestamp($id, $data)
+    {
+        return $this->write($id, $data);
     }
 
     /**
-     * {@inheritdoc}
+     * @param  string $save_path
+     * @param  string $session_id
+     * @return bool
      */
-    #[\ReturnTypeWillChange]
+    #[ReturnTypeWillChange]
     public function open($save_path, $session_id)
     {
         // NOOP
@@ -73,9 +93,9 @@ class Handler implements \SessionHandlerInterface
     }
 
     /**
-     * {@inheritdoc}
+     * @return bool
      */
-    #[\ReturnTypeWillChange]
+    #[ReturnTypeWillChange]
     public function close()
     {
         // NOOP
@@ -83,9 +103,10 @@ class Handler implements \SessionHandlerInterface
     }
 
     /**
-     * {@inheritdoc}
+     * @param  int  $maxlifetime
+     * @return bool
      */
-    #[\ReturnTypeWillChange]
+    #[ReturnTypeWillChange]
     public function gc($maxlifetime)
     {
         // NOOP
@@ -93,9 +114,10 @@ class Handler implements \SessionHandlerInterface
     }
 
     /**
-     * {@inheritdoc}
+     * @param  string $session_id
+     * @return string
      */
-    #[\ReturnTypeWillChange]
+    #[ReturnTypeWillChange]
     public function read($session_id)
     {
         if ($data = $this->client->get($session_id)) {
@@ -104,10 +126,13 @@ class Handler implements \SessionHandlerInterface
 
         return '';
     }
+
     /**
-     * {@inheritdoc}
+     * @param  string $session_id
+     * @param  string $session_data
+     * @return bool
      */
-    #[\ReturnTypeWillChange]
+    #[ReturnTypeWillChange]
     public function write($session_id, $session_data)
     {
         $this->client->setex($session_id, $this->ttl, $session_data);
@@ -116,9 +141,10 @@ class Handler implements \SessionHandlerInterface
     }
 
     /**
-     * {@inheritdoc}
+     * @param  string $session_id
+     * @return bool
      */
-    #[\ReturnTypeWillChange]
+    #[ReturnTypeWillChange]
     public function destroy($session_id)
     {
         $this->client->del($session_id);

@@ -2,6 +2,31 @@ framework:
     secret: secret
     test: true
 
+    # These are enabled by default only when the Symfony components are installed
+    # separately, not when a package that ships the full stack provides them
+    translator:
+        enabled: true
+
+    validation:
+        enabled: true
+        enable_annotations: true
+
+    serializer:
+        enabled: true
+        enable_annotations: true
+
+    form:
+        enabled: true
+
+    property_info:
+        enabled: true
+
+    assets:
+        enabled: true
+
+    csrf_protection:
+        enabled: true
+
     session:
         storage_id: session.storage.mock_file
 

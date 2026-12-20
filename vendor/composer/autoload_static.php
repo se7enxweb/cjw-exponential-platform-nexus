@@ -7,31 +7,33 @@ namespace Composer\Autoload;
 class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
 {
     public static $files = array (
-        '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
-        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
         '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
         '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
+        '32dcc8afd4335739640db7d200c1971d' => __DIR__ . '/..' . '/symfony/polyfill-apcu/bootstrap.php',
+        '6a47392539ca2329373e0d33e1dba053' => __DIR__ . '/..' . '/symfony/polyfill-intl-icu/bootstrap.php',
+        '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
+        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
         '0d59ee240a4cd96ddbb4ff164fccea4d' => __DIR__ . '/..' . '/symfony/polyfill-php73/bootstrap.php',
         '9c67151ae59aff4788964ce8eb2a0f43' => __DIR__ . '/..' . '/clue/stream-filter/src/functions_include.php',
         'e69f7f6ee287b969198c3c9d6777bd38' => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer/bootstrap.php',
         '8cff32064859f4559445b89279f3199c' => __DIR__ . '/..' . '/php-http/message/src/filters.php',
         'f598d06aa772fa33d905e87be6398fb1' => __DIR__ . '/..' . '/symfony/polyfill-intl-idn/bootstrap.php',
+        'c15d4a1253e33e055d05e547c61dcb71' => __DIR__ . '/..' . '/smarty/smarty/src/functions.php',
+        '23c18046f52bef3eea034657bafda50f' => __DIR__ . '/..' . '/symfony/polyfill-php81/bootstrap.php',
+        'efbdb45a35444ce51cadbb9eb81b771e' => __DIR__ . '/../..' . '/ezpublish_legacy/autoload.php',
         'def43f6c87e4f8dfd0c9e1b1bab14fe8' => __DIR__ . '/..' . '/symfony/polyfill-iconv/bootstrap.php',
-        'c15243c55ab4c20eff78d1e24be20dac' => __DIR__ . '/..' . '/cloudinary/cloudinary_php/src/Helpers.php',
         '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
         '2c102faa651ef8ea5874edb585946bce' => __DIR__ . '/..' . '/swiftmailer/swiftmailer/lib/swift_required.php',
-        '2cffec82183ee1cea088009cef9a6fc3' => __DIR__ . '/..' . '/ezyang/htmlpurifier/library/HTMLPurifier.composer.php',
         '9b38cf48e83f5d8f60375221cd213eee' => __DIR__ . '/..' . '/phpstan/phpstan/bootstrap.php',
         'a4ecaeafb8cfb009ad0e052c90355e98' => __DIR__ . '/..' . '/beberlei/assert/lib/Assert/functions.php',
-        'efbdb45a35444ce51cadbb9eb81b771e' => __DIR__ . '/../..' . '/ezpublish_legacy/autoload.php',
+        'c15243c55ab4c20eff78d1e24be20dac' => __DIR__ . '/..' . '/cloudinary/cloudinary_php/src/Helpers.php',
         'fb4ca2d97fe7ba6af750497425204e70' => __DIR__ . '/..' . '/sentry/sentry/src/functions.php',
-        '32dcc8afd4335739640db7d200c1971d' => __DIR__ . '/..' . '/symfony/polyfill-apcu/bootstrap.php',
         '8825ede83f2f289127722d4e842cf7e8' => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme/bootstrap.php',
         'ce89ac35a6c330c55f4710717db9ff78' => __DIR__ . '/..' . '/kriswallsmith/assetic/src/functions.php',
         'b067bc7112e384b61c701452d53a14a8' => __DIR__ . '/..' . '/mtdowling/jmespath.php/src/JmesPath.php',
         '6124b4c8570aa390c21fafd04a26c69f' => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php',
         'e39a8b23c42d4e1452234d762b03835a' => __DIR__ . '/..' . '/ramsey/uuid/src/functions.php',
-        '6a47392539ca2329373e0d33e1dba053' => __DIR__ . '/..' . '/symfony/polyfill-intl-icu/bootstrap.php',
+        '43941f18915c5ef22beb8b0cb208890c' => __DIR__ . '/..' . '/se7enxweb/htmlpurifier/library/HTMLPurifier.composer.php',
         'b6b991a57620e2fb6b2f66f03fe9ddc2' => __DIR__ . '/..' . '/symfony/string/Resources/functions.php',
         'eb7e98e63c68d07fafdbd92bdcaa497e' => __DIR__ . '/..' . '/deployer/recipes/autoload.php',
         '7e9bd612cc444b3eed788ebbe46263a0' => __DIR__ . '/..' . '/laminas/laminas-zendframework-bridge/src/autoload.php',
@@ -42,7 +44,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
     );
 
     public static $prefixLengthsPsr4 = array (
-        'e' => 
+        'e' =>
         array (
             'eZ\\Publish\\Core\\REST\\Common\\FieldTypeProcessor\\' => 47,
             'eZ\\Publish\\Core\\Persistence\\Legacy\\Content\\FieldValue\\Converter\\' => 64,
@@ -50,32 +52,33 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'eZ\\Publish\\Core\\FieldType\\XmlText\\' => 34,
             'eZ\\Bundle\\EzPublishLegacyBundle\\' => 32,
         ),
-        'c' => 
+        'c' =>
         array (
             'cweagans\\Composer\\' => 18,
         ),
-        'Z' => 
+        'Z' =>
         array (
             'ZipStream\\' => 10,
         ),
-        'W' => 
+        'W' =>
         array (
             'WhiteOctober\\PagerfantaBundle\\' => 30,
             'Webimpress\\SafeWriter\\' => 22,
         ),
-        'V' => 
+        'V' =>
         array (
             'Version\\' => 8,
         ),
-        'T' => 
+        'T' =>
         array (
             'Twig\\Extensions\\' => 16,
             'Twig\\' => 5,
             'Tests\\' => 6,
         ),
-        'S' => 
+        'S' =>
         array (
             'Symfony\\WebpackEncoreBundle\\' => 28,
+            'Symfony\\Polyfill\\Php81\\' => 23,
             'Symfony\\Polyfill\\Php80\\' => 23,
             'Symfony\\Polyfill\\Php73\\' => 23,
             'Symfony\\Polyfill\\Mbstring\\' => 26,
@@ -109,6 +112,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'Swaggest\\JsonSchema\\' => 20,
             'Swaggest\\JsonDiff\\' => 18,
             'Snc\\RedisBundle\\' => 16,
+            'Smarty\\' => 7,
             'Sevenx\\' => 7,
             'Sentry\\SentryBundle\\' => 20,
             'Sentry\\' => 7,
@@ -121,17 +125,17 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'SebastianFeldmann\\Camino\\' => 25,
             'ScssPhp\\ScssPhp\\' => 16,
         ),
-        'R' => 
+        'R' =>
         array (
             'ReCaptcha\\' => 10,
             'Ramsey\\Uuid\\' => 12,
             'Ramsey\\Collection\\' => 18,
         ),
-        'Q' => 
+        'Q' =>
         array (
             'QueryTranslator\\' => 16,
         ),
-        'P' => 
+        'P' =>
         array (
             'Psr\\SimpleCache\\' => 16,
             'Psr\\Log\\' => 8,
@@ -144,6 +148,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'Prime\\Bundle\\TranslationsBundle\\' => 32,
             'Predis\\' => 7,
             'PhpParser\\' => 10,
+            'PhpOffice\\WMF\\' => 14,
             'PhpOffice\\PhpSpreadsheet\\' => 25,
             'PhpLang\\' => 8,
             'Peast\\' => 6,
@@ -161,14 +166,14 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'PHPStan\\ExtensionInstaller\\' => 27,
             'PHPStan\\' => 8,
         ),
-        'O' => 
+        'O' =>
         array (
             'Overblog\\GraphiQLBundle\\' => 24,
             'Overblog\\GraphQLGenerator\\' => 26,
             'Overblog\\GraphQLBundle\\' => 23,
             'Oneup\\FlysystemBundle\\' => 22,
         ),
-        'N' => 
+        'N' =>
         array (
             'Nyholm\\Psr7\\' => 12,
             'Netgen\\TagsBundle\\' => 18,
@@ -217,12 +222,12 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'Netgen\\Bundle\\AdminUIBundle\\' => 28,
             'Nelmio\\CorsBundle\\' => 18,
         ),
-        'M' => 
+        'M' =>
         array (
             'Monolog\\' => 8,
             'Matrix\\' => 7,
         ),
-        'L' => 
+        'L' =>
         array (
             'Lolautruche\\EzCoreExtraBundle\\' => 30,
             'Liuggio\\Fastest\\' => 16,
@@ -234,19 +239,19 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'Laminas\\ZendFrameworkBridge\\' => 28,
             'Laminas\\Code\\' => 13,
         ),
-        'K' => 
+        'K' =>
         array (
             'Knp\\Menu\\' => 9,
             'Knp\\Bundle\\MenuBundle\\' => 22,
             'Kaliop\\eZMigrationBundle\\' => 25,
         ),
-        'J' => 
+        'J' =>
         array (
             'JmesPath\\' => 9,
             'Jean85\\' => 7,
             'JMS\\TranslationBundle\\' => 22,
         ),
-        'I' => 
+        'I' =>
         array (
             'Incenteev\\ParameterHandler\\' => 27,
             'Imagine\\' => 8,
@@ -260,7 +265,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'Ibexa\\Bundle\\Core\\' => 18,
             'Ibexa\\AdminUi\\' => 14,
         ),
-        'H' => 
+        'H' =>
         array (
             'Http\\Promise\\' => 13,
             'Http\\Message\\' => 13,
@@ -273,13 +278,13 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'Http\\Client\\' => 12,
             'Hautelook\\TemplatedUriRouter\\' => 29,
         ),
-        'G' => 
+        'G' =>
         array (
             'GuzzleHttp\\Psr7\\' => 16,
             'GuzzleHttp\\Promise\\' => 19,
             'GraphQL\\' => 8,
         ),
-        'F' => 
+        'F' =>
         array (
             'Fig\\Link\\' => 9,
             'Faker\\' => 6,
@@ -288,7 +293,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'FOS\\HttpCache\\' => 14,
             'FOS\\HttpCacheBundle\\' => 20,
         ),
-        'E' => 
+        'E' =>
         array (
             'EzSystems\\SymfonyTools\\' => 23,
             'EzSystems\\SymfonyToolsBundle\\' => 29,
@@ -326,7 +331,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'Egulias\\EmailValidator\\' => 23,
             'EdiModric\\Twig\\' => 15,
         ),
-        'D' => 
+        'D' =>
         array (
             'Doctrine\\Persistence\\' => 21,
             'Doctrine\\ORM\\' => 13,
@@ -346,7 +351,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'Doctrine\\Bundle\\DoctrineBundle\\' => 31,
             'DeepCopy\\' => 9,
         ),
-        'C' => 
+        'C' =>
         array (
             'Cron\\' => 5,
             'Composer\\Pcre\\' => 14,
@@ -357,7 +362,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'CaptainHook\\App\\' => 16,
             'CJW\\CJWConfigProcessor\\' => 23,
         ),
-        'B' => 
+        'B' =>
         array (
             'Buzz\\' => 5,
             'Brick\\Math\\' => 11,
@@ -370,7 +375,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
             'Behat\\Behat\\' => 12,
             'Bazinga\\Bundle\\JsTranslationBundle\\' => 35,
         ),
-        'A' => 
+        'A' =>
         array (
             'Assert\\' => 7,
             'AppBundle\\' => 10,
@@ -378,1158 +383,1157 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
     );
 
     public static $prefixDirsPsr4 = array (
-        'eZ\\Publish\\Core\\REST\\Common\\FieldTypeProcessor\\' => 
+        'eZ\\Publish\\Core\\REST\\Common\\FieldTypeProcessor\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-xmltext-fieldtype/lib/REST/Common/FieldTypeProcessor',
         ),
-        'eZ\\Publish\\Core\\Persistence\\Legacy\\Content\\FieldValue\\Converter\\' => 
+        'eZ\\Publish\\Core\\Persistence\\Legacy\\Content\\FieldValue\\Converter\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-xmltext-fieldtype/lib/Persistence/Legacy/Content/FieldValue/Converter',
         ),
-        'eZ\\Publish\\Core\\MVC\\Legacy\\' => 
+        'eZ\\Publish\\Core\\MVC\\Legacy\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/legacy-bridge/mvc',
         ),
-        'eZ\\Publish\\Core\\FieldType\\XmlText\\' => 
+        'eZ\\Publish\\Core\\FieldType\\XmlText\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-xmltext-fieldtype/lib/FieldType/XmlText',
         ),
-        'eZ\\Bundle\\EzPublishLegacyBundle\\' => 
+        'eZ\\Bundle\\EzPublishLegacyBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/legacy-bridge/bundle',
         ),
-        'cweagans\\Composer\\' => 
+        'cweagans\\Composer\\' =>
         array (
             0 => __DIR__ . '/..' . '/cweagans/composer-patches/src',
             1 => __DIR__ . '/..' . '/cweagans/composer-configurable-plugin/src',
         ),
-        'ZipStream\\' => 
+        'ZipStream\\' =>
         array (
             0 => __DIR__ . '/..' . '/maennchen/zipstream-php/src',
         ),
-        'WhiteOctober\\PagerfantaBundle\\' => 
+        'WhiteOctober\\PagerfantaBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/white-october/pagerfanta-bundle',
         ),
-        'Webimpress\\SafeWriter\\' => 
+        'Webimpress\\SafeWriter\\' =>
         array (
             0 => __DIR__ . '/..' . '/webimpress/safe-writer/src',
         ),
-        'Version\\' => 
+        'Version\\' =>
         array (
             0 => __DIR__ . '/..' . '/nikolaposa/version/src',
         ),
-        'Twig\\Extensions\\' => 
+        'Twig\\Extensions\\' =>
         array (
             0 => __DIR__ . '/..' . '/twig/extensions/src',
         ),
-        'Twig\\' => 
+        'Twig\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/twig/src',
         ),
-        'Tests\\' => 
+        'Tests\\' =>
         array (
             0 => __DIR__ . '/../..' . '/tests',
         ),
-        'Symfony\\WebpackEncoreBundle\\' => 
+        'Symfony\\WebpackEncoreBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/webpack-encore-bundle/src',
         ),
-        'Symfony\\Polyfill\\Php80\\' => 
+        'Symfony\\Polyfill\\Php81\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-php81',
+        ),
+        'Symfony\\Polyfill\\Php80\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
         ),
-        'Symfony\\Polyfill\\Php73\\' => 
+        'Symfony\\Polyfill\\Php73\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php73',
         ),
-        'Symfony\\Polyfill\\Mbstring\\' => 
+        'Symfony\\Polyfill\\Mbstring\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
         ),
-        'Symfony\\Polyfill\\Intl\\Normalizer\\' => 
+        'Symfony\\Polyfill\\Intl\\Normalizer\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer',
         ),
-        'Symfony\\Polyfill\\Intl\\Idn\\' => 
+        'Symfony\\Polyfill\\Intl\\Idn\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-idn',
         ),
-        'Symfony\\Polyfill\\Intl\\Icu\\' => 
+        'Symfony\\Polyfill\\Intl\\Icu\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-icu',
         ),
-        'Symfony\\Polyfill\\Intl\\Grapheme\\' => 
+        'Symfony\\Polyfill\\Intl\\Grapheme\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme',
         ),
-        'Symfony\\Polyfill\\Iconv\\' => 
+        'Symfony\\Polyfill\\Iconv\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-iconv',
         ),
-        'Symfony\\Polyfill\\Ctype\\' => 
+        'Symfony\\Polyfill\\Ctype\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-ctype',
         ),
-        'Symfony\\Polyfill\\Apcu\\' => 
+        'Symfony\\Polyfill\\Apcu\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-apcu',
         ),
-        'Symfony\\Contracts\\Translation\\' => 
+        'Symfony\\Contracts\\Translation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/translation-contracts',
         ),
-        'Symfony\\Contracts\\Service\\' => 
+        'Symfony\\Contracts\\Service\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/service-contracts',
         ),
-        'Symfony\\Contracts\\HttpClient\\' => 
+        'Symfony\\Contracts\\HttpClient\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-client-contracts',
         ),
-        'Symfony\\Contracts\\Cache\\' => 
+        'Symfony\\Contracts\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/cache-contracts',
         ),
-        'Symfony\\Component\\String\\' => 
+        'Symfony\\Component\\String\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/string',
         ),
-        'Symfony\\Component\\Mime\\' => 
+        'Symfony\\Component\\Mime\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/symfony-mime',
         ),
-        'Symfony\\Component\\HttpClient\\' => 
+        'Symfony\\Component\\HttpClient\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-client',
         ),
-        'Symfony\\Component\\Cache\\' => 
+        'Symfony\\Component\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/symfony-cache',
         ),
-        'Symfony\\Component\\' => 
+        'Symfony\\Component\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/synergy/src/Symfony/Component',
         ),
-        'Symfony\\Cmf\\Component\\Routing\\' => 
+        'Symfony\\Cmf\\Component\\Routing\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony-cmf/routing/src',
         ),
-        'Symfony\\Bundle\\SwiftmailerBundle\\' => 
+        'Symfony\\Bundle\\SwiftmailerBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/swiftmailer-bundle',
         ),
-        'Symfony\\Bundle\\MonologBundle\\' => 
+        'Symfony\\Bundle\\MonologBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/monolog-bundle',
         ),
-        'Symfony\\Bundle\\AsseticBundle\\' => 
+        'Symfony\\Bundle\\AsseticBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/assetic-bundle',
         ),
-        'Symfony\\Bundle\\' => 
+        'Symfony\\Bundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/synergy/src/Symfony/Bundle',
         ),
-        'Symfony\\Bridge\\Twig\\' => 
+        'Symfony\\Bridge\\Twig\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/synergy/src/Symfony/Bridge/Twig',
         ),
-        'Symfony\\Bridge\\PsrHttpMessage\\' => 
+        'Symfony\\Bridge\\PsrHttpMessage\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/psr-http-message-bridge',
         ),
-        'Symfony\\Bridge\\ProxyManager\\' => 
+        'Symfony\\Bridge\\ProxyManager\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/synergy/src/Symfony/Bridge/ProxyManager',
         ),
-        'Symfony\\Bridge\\PhpUnit\\' => 
+        'Symfony\\Bridge\\PhpUnit\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/phpunit-bridge',
         ),
-        'Symfony\\Bridge\\Monolog\\' => 
+        'Symfony\\Bridge\\Monolog\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/synergy/src/Symfony/Bridge/Monolog',
         ),
-        'Symfony\\Bridge\\Doctrine\\' => 
+        'Symfony\\Bridge\\Doctrine\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/synergy/src/Symfony/Bridge/Doctrine',
         ),
-        'Swaggest\\JsonSchema\\' => 
+        'Swaggest\\JsonSchema\\' =>
         array (
             0 => __DIR__ . '/..' . '/swaggest/json-schema/src',
         ),
-        'Swaggest\\JsonDiff\\' => 
+        'Swaggest\\JsonDiff\\' =>
         array (
             0 => __DIR__ . '/..' . '/swaggest/json-diff/src',
         ),
-        'Snc\\RedisBundle\\' => 
+        'Snc\\RedisBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/snc/redis-bundle',
         ),
-        'Sevenx\\' => 
+        'Smarty\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/smarty/smarty/src',
+        ),
+        'Sevenx\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src/Sevenx',
         ),
-        'Sentry\\SentryBundle\\' => 
+        'Sentry\\SentryBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/sentry/sentry-symfony/src',
         ),
-        'Sentry\\' => 
+        'Sentry\\' =>
         array (
             0 => __DIR__ . '/..' . '/sentry/sentry/src',
         ),
-        'Sensio\\Bundle\\GeneratorBundle\\' => 
+        'Sensio\\Bundle\\GeneratorBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/sensio/generator-bundle',
         ),
-        'Sensio\\Bundle\\FrameworkExtraBundle\\' => 
+        'Sensio\\Bundle\\FrameworkExtraBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/sensio/framework-extra-bundle',
         ),
-        'Sensio\\Bundle\\DistributionBundle\\' => 
+        'Sensio\\Bundle\\DistributionBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/sensio-distribution-bundle',
         ),
-        'SensioLabs\\Security\\' => 
+        'SensioLabs\\Security\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/sensiolabs-security-checker/SensioLabs/Security',
             1 => __DIR__ . '/..' . '/sensiolabs/security-checker/SensioLabs/Security',
         ),
-        'SebastianFeldmann\\Git\\' => 
+        'SebastianFeldmann\\Git\\' =>
         array (
             0 => __DIR__ . '/..' . '/sebastianfeldmann/git/src',
         ),
-        'SebastianFeldmann\\Cli\\' => 
+        'SebastianFeldmann\\Cli\\' =>
         array (
             0 => __DIR__ . '/..' . '/sebastianfeldmann/cli/src',
         ),
-        'SebastianFeldmann\\Camino\\' => 
+        'SebastianFeldmann\\Camino\\' =>
         array (
             0 => __DIR__ . '/..' . '/sebastianfeldmann/camino/src',
         ),
-        'ScssPhp\\ScssPhp\\' => 
+        'ScssPhp\\ScssPhp\\' =>
         array (
             0 => __DIR__ . '/..' . '/scssphp/scssphp/src',
         ),
-        'ReCaptcha\\' => 
+        'ReCaptcha\\' =>
         array (
             0 => __DIR__ . '/..' . '/google/recaptcha/src/ReCaptcha',
         ),
-        'Ramsey\\Uuid\\' => 
+        'Ramsey\\Uuid\\' =>
         array (
             0 => __DIR__ . '/..' . '/ramsey/uuid/src',
         ),
-        'Ramsey\\Collection\\' => 
+        'Ramsey\\Collection\\' =>
         array (
             0 => __DIR__ . '/..' . '/ramsey/collection/src',
         ),
-        'QueryTranslator\\' => 
+        'QueryTranslator\\' =>
         array (
-            0 => __DIR__ . '/..' . '/netgen/query-translator/lib',
+            0 => __DIR__ . '/..' . '/se7enxweb/query-translator/lib',
         ),
-        'Psr\\SimpleCache\\' => 
+        'Psr\\SimpleCache\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/simple-cache/src',
         ),
-        'Psr\\Log\\' => 
+        'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
         ),
-        'Psr\\Link\\' => 
+        'Psr\\Link\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/link/src',
         ),
-        'Psr\\Http\\Message\\' => 
+        'Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-factory/src',
             1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Psr\\Http\\Client\\' => 
+        'Psr\\Http\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-client/src',
         ),
-        'Psr\\Container\\' => 
+        'Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
-        'Psr\\Cache\\' => 
+        'Psr\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/cache/src',
         ),
-        'ProxyManager\\' => 
+        'ProxyManager\\' =>
         array (
             0 => __DIR__ . '/..' . '/ocramius/proxy-manager/src/ProxyManager',
         ),
-        'Prime\\Bundle\\TranslationsBundle\\' => 
+        'Prime\\Bundle\\TranslationsBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/primedigital/translations-bundle/bundle',
         ),
-        'Predis\\' => 
+        'Predis\\' =>
         array (
             0 => __DIR__ . '/..' . '/predis/predis/src',
         ),
-        'PhpParser\\' => 
+        'PhpParser\\' =>
         array (
             0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
         ),
-        'PhpOffice\\PhpSpreadsheet\\' => 
+        'PhpOffice\\WMF\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/phpoffice/wmf/src/WMF',
+        ),
+        'PhpOffice\\PhpSpreadsheet\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpoffice/phpspreadsheet/src/PhpSpreadsheet',
         ),
-        'PhpLang\\' => 
+        'PhpLang\\' =>
         array (
             0 => __DIR__ . '/..' . '/phplang/scope-exit/src',
         ),
-        'Peast\\' => 
+        'Peast\\' =>
         array (
             0 => __DIR__ . '/..' . '/mck89/peast/lib/Peast',
         ),
-        'Pagerfanta\\Twig\\' => 
+        'Pagerfanta\\Twig\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/lib/Twig',
         ),
-        'Pagerfanta\\Solarium\\' => 
+        'Pagerfanta\\Solarium\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/lib/Adapter/Solarium',
         ),
-        'Pagerfanta\\Elastica\\' => 
+        'Pagerfanta\\Elastica\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/lib/Adapter/Elastica',
         ),
-        'Pagerfanta\\Doctrine\\PHPCRODM\\' => 
+        'Pagerfanta\\Doctrine\\PHPCRODM\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/lib/Adapter/Doctrine/PHPCRODM',
         ),
-        'Pagerfanta\\Doctrine\\ORM\\' => 
+        'Pagerfanta\\Doctrine\\ORM\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/lib/Adapter/Doctrine/ORM',
         ),
-        'Pagerfanta\\Doctrine\\MongoDBODM\\' => 
+        'Pagerfanta\\Doctrine\\MongoDBODM\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/lib/Adapter/Doctrine/MongoDBODM',
         ),
-        'Pagerfanta\\Doctrine\\DBAL\\' => 
+        'Pagerfanta\\Doctrine\\DBAL\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/lib/Adapter/Doctrine/DBAL',
         ),
-        'Pagerfanta\\Doctrine\\Collections\\' => 
+        'Pagerfanta\\Doctrine\\Collections\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/lib/Adapter/Doctrine/Collections',
         ),
-        'Pagerfanta\\Adapter\\' => 
+        'Pagerfanta\\Adapter\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/src/Adapter',
         ),
-        'Pagerfanta\\' => 
+        'Pagerfanta\\' =>
         array (
             0 => __DIR__ . '/..' . '/pagerfanta/pagerfanta/lib/Core',
         ),
-        'PackageVersions\\' => 
+        'PackageVersions\\' =>
         array (
             0 => __DIR__ . '/..' . '/composer/package-versions-deprecated/src/PackageVersions',
         ),
-        'PHPStan\\ExtensionInstaller\\' => 
+        'PHPStan\\ExtensionInstaller\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpstan/extension-installer/src',
         ),
-        'PHPStan\\' => 
+        'PHPStan\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpstan/phpstan-symfony/src',
             1 => __DIR__ . '/..' . '/phpstan/phpstan-doctrine/src',
         ),
-        'Overblog\\GraphiQLBundle\\' => 
+        'Overblog\\GraphiQLBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/overblog/graphiql-bundle',
         ),
-        'Overblog\\GraphQLGenerator\\' => 
+        'Overblog\\GraphQLGenerator\\' =>
         array (
             0 => __DIR__ . '/..' . '/overblog/graphql-bundle/lib/generator/src',
         ),
-        'Overblog\\GraphQLBundle\\' => 
+        'Overblog\\GraphQLBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/overblog/graphql-bundle/src',
         ),
-        'Oneup\\FlysystemBundle\\' => 
+        'Oneup\\FlysystemBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/oneup/flysystem-bundle',
         ),
-        'Nyholm\\Psr7\\' => 
+        'Nyholm\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/nyholm/psr7/src',
         ),
-        'Netgen\\TagsBundle\\' => 
+        'Netgen\\TagsBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/tagsbundle/bundle',
         ),
-        'Netgen\\Layouts\\Standard\\' => 
+        'Netgen\\Layouts\\Standard\\' =>
         array (
             0 => __DIR__ . '/..' . '/netgen/layouts-standard/lib',
         ),
-        'Netgen\\Layouts\\RemoteMedia\\' => 
+        'Netgen\\Layouts\\RemoteMedia\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-remote-media/lib',
         ),
-        'Netgen\\Layouts\\Migrations\\' => 
+        'Netgen\\Layouts\\Migrations\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-core/migrations',
         ),
-        'Netgen\\Layouts\\Ez\\TagsQuery\\' => 
+        'Netgen\\Layouts\\Ez\\TagsQuery\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-ezplatform-tags-query/lib',
         ),
-        'Netgen\\Layouts\\Ez\\SiteApi\\' => 
+        'Netgen\\Layouts\\Ez\\SiteApi\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-ezplatform-site-api/lib',
         ),
-        'Netgen\\Layouts\\Ez\\RelationListQuery\\' => 
+        'Netgen\\Layouts\\Ez\\RelationListQuery\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-ezplatform-relation-list-query/lib',
         ),
-        'Netgen\\Layouts\\Ez\\' => 
+        'Netgen\\Layouts\\Ez\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-ezplatform/lib',
         ),
-        'Netgen\\Layouts\\' => 
+        'Netgen\\Layouts\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-core/lib',
         ),
-        'Netgen\\GitHooks\\' => 
+        'Netgen\\GitHooks\\' =>
         array (
             0 => __DIR__ . '/..' . '/netgen/git-hooks/src',
         ),
-        'Netgen\\EzPlatformSiteApi\\' => 
+        'Netgen\\EzPlatformSiteApi\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-site-api/lib',
-            1 => __DIR__ . '/..' . '/netgen/ezplatform-site-api/lib',
         ),
-        'Netgen\\EzPlatformSearchExtra\\' => 
+        'Netgen\\EzPlatformSearchExtra\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-search-extra/lib',
-            1 => __DIR__ . '/..' . '/netgen/ezplatform-search-extra/lib',
         ),
-        'Netgen\\ContentBrowser\\Ez\\' => 
+        'Netgen\\ContentBrowser\\Ez\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/content-browser-ezplatform/lib',
         ),
-        'Netgen\\ContentBrowser\\' => 
+        'Netgen\\ContentBrowser\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/content-browser/lib',
         ),
-        'Netgen\\Bundle\\SiteLegacyBundle\\' => 
+        'Netgen\\Bundle\\SiteLegacyBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/site-legacy-bundle/bundle',
         ),
-        'Netgen\\Bundle\\SiteInstallerBundle\\' => 
+        'Netgen\\Bundle\\SiteInstallerBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/netgen/site-installer-bundle/bundle',
         ),
-        'Netgen\\Bundle\\SiteGeneratorBundle\\' => 
+        'Netgen\\Bundle\\SiteGeneratorBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/netgen/site-generator-bundle/bundle',
         ),
-        'Netgen\\Bundle\\SiteBundle\\' => 
+        'Netgen\\Bundle\\SiteBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/site-bundle/bundle',
         ),
-        'Netgen\\Bundle\\SiteAccessRoutesBundle\\' => 
+        'Netgen\\Bundle\\SiteAccessRoutesBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/netgen/siteaccess-routes-bundle',
+            0 => __DIR__ . '/..' . '/se7enxweb/siteaccess-routes-bundle',
         ),
-        'Netgen\\Bundle\\RichTextDataTypeBundle\\' => 
+        'Netgen\\Bundle\\RichTextDataTypeBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/se7enxweb/richtext-datatype-bundle',
-            1 => __DIR__ . '/..' . '/netgen/richtext-datatype-bundle',
+            0 => __DIR__ . '/..' . '/netgen/richtext-datatype-bundle',
+            1 => __DIR__ . '/..' . '/se7enxweb/richtext-datatype-bundle',
         ),
-        'Netgen\\Bundle\\RemoteMediaBundle\\' => 
+        'Netgen\\Bundle\\RemoteMediaBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/netgen/remote-media-bundle/bundle',
+            0 => __DIR__ . '/..' . '/se7enxweb/remote-media-bundle/bundle',
         ),
-        'Netgen\\Bundle\\OpenGraphBundle\\' => 
+        'Netgen\\Bundle\\OpenGraphBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/netgen/open-graph-bundle/bundle',
+            0 => __DIR__ . '/..' . '/se7enxweb/open-graph-bundle/bundle',
         ),
-        'Netgen\\Bundle\\MetadataBundle\\' => 
+        'Netgen\\Bundle\\MetadataBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/netgen/metadata-bundle/bundle',
+            0 => __DIR__ . '/..' . '/se7enxweb/metadata-bundle/bundle',
         ),
-        'Netgen\\Bundle\\LayoutsUIBundle\\' => 
+        'Netgen\\Bundle\\LayoutsUIBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/netgen/layouts-ui/bundle',
         ),
-        'Netgen\\Bundle\\LayoutsStandardBundle\\' => 
+        'Netgen\\Bundle\\LayoutsStandardBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/netgen/layouts-standard/bundle',
         ),
-        'Netgen\\Bundle\\LayoutsRemoteMediaBundle\\' => 
+        'Netgen\\Bundle\\LayoutsRemoteMediaBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-remote-media/bundle',
         ),
-        'Netgen\\Bundle\\LayoutsEzPlatformTagsQueryBundle\\' => 
+        'Netgen\\Bundle\\LayoutsEzPlatformTagsQueryBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-ezplatform-tags-query/bundle',
         ),
-        'Netgen\\Bundle\\LayoutsEzPlatformSiteApiBundle\\' => 
+        'Netgen\\Bundle\\LayoutsEzPlatformSiteApiBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-ezplatform-site-api/bundle',
         ),
-        'Netgen\\Bundle\\LayoutsEzPlatformRelationListQueryBundle\\' => 
+        'Netgen\\Bundle\\LayoutsEzPlatformRelationListQueryBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-ezplatform-relation-list-query/bundle',
         ),
-        'Netgen\\Bundle\\LayoutsEzPlatformBundle\\' => 
+        'Netgen\\Bundle\\LayoutsEzPlatformBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-ezplatform/bundle',
         ),
-        'Netgen\\Bundle\\LayoutsDebugBundle\\' => 
+        'Netgen\\Bundle\\LayoutsDebugBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-core/bundles/LayoutsDebugBundle',
         ),
-        'Netgen\\Bundle\\LayoutsBundle\\' => 
+        'Netgen\\Bundle\\LayoutsBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-core/bundles/LayoutsBundle',
         ),
-        'Netgen\\Bundle\\LayoutsAdminBundle\\' => 
+        'Netgen\\Bundle\\LayoutsAdminBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/layouts-core/bundles/LayoutsAdminBundle',
         ),
-        'Netgen\\Bundle\\InformationCollectionBundle\\' => 
+        'Netgen\\Bundle\\InformationCollectionBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/information-collection-bundle/bundle',
         ),
-        'Netgen\\Bundle\\EzPlatformSiteApiBundle\\' => 
+        'Netgen\\Bundle\\EzPlatformSiteApiBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-site-api/bundle',
-            1 => __DIR__ . '/..' . '/netgen/ezplatform-site-api/bundle',
         ),
-        'Netgen\\Bundle\\EzPlatformSearchExtraBundle\\' => 
+        'Netgen\\Bundle\\EzPlatformSearchExtraBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-search-extra/bundle',
-            1 => __DIR__ . '/..' . '/netgen/ezplatform-search-extra/bundle',
         ),
-        'Netgen\\Bundle\\EzFormsBundle\\' => 
+        'Netgen\\Bundle\\EzFormsBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/netgen/ez-forms-bundle/bundle',
+            0 => __DIR__ . '/..' . '/se7enxweb/ez-forms-bundle/bundle',
         ),
-        'Netgen\\Bundle\\EnhancedSelectionBundle\\' => 
+        'Netgen\\Bundle\\EnhancedSelectionBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/netgen/enhanced-selection-bundle/bundle',
+            0 => __DIR__ . '/..' . '/se7enxweb/enhanced-selection-bundle/bundle',
         ),
-        'Netgen\\Bundle\\ContentTypeListBundle\\' => 
+        'Netgen\\Bundle\\ContentTypeListBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/netgen/content-type-list-bundle',
+            0 => __DIR__ . '/..' . '/se7enxweb/content-type-list-bundle',
         ),
-        'Netgen\\Bundle\\ContentBrowserUIBundle\\' => 
+        'Netgen\\Bundle\\ContentBrowserUIBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/netgen/content-browser-ui/bundle',
         ),
-        'Netgen\\Bundle\\ContentBrowserEzPlatformBundle\\' => 
+        'Netgen\\Bundle\\ContentBrowserEzPlatformBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/content-browser-ezplatform/bundle',
         ),
-        'Netgen\\Bundle\\ContentBrowserBundle\\' => 
+        'Netgen\\Bundle\\ContentBrowserBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/content-browser/bundle',
         ),
-        'Netgen\\Bundle\\BirthdayBundle\\' => 
+        'Netgen\\Bundle\\BirthdayBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/netgen/birthday-bundle/bundle',
+            0 => __DIR__ . '/..' . '/se7enxweb/birthday-bundle/bundle',
         ),
-        'Netgen\\Bundle\\AdminUIBundle\\' => 
+        'Netgen\\Bundle\\AdminUIBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/admin-ui-bundle/bundle',
         ),
-        'Nelmio\\CorsBundle\\' => 
+        'Nelmio\\CorsBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/nelmio/cors-bundle',
         ),
-        'Monolog\\' => 
+        'Monolog\\' =>
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
-        'Matrix\\' => 
+        'Matrix\\' =>
         array (
             0 => __DIR__ . '/..' . '/markbaker/matrix/classes/src',
         ),
-        'Lolautruche\\EzCoreExtraBundle\\' => 
+        'Lolautruche\\EzCoreExtraBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ez-core-extra-bundle',
         ),
-        'Liuggio\\Fastest\\' => 
+        'Liuggio\\Fastest\\' =>
         array (
             0 => __DIR__ . '/..' . '/liuggio/fastest/src',
             1 => __DIR__ . '/..' . '/liuggio/fastest/adapters',
         ),
-        'Liip\\ImagineBundle\\' => 
+        'Liip\\ImagineBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/liip-imagine-bundle',
         ),
-        'Lexik\\Bundle\\TranslationBundle\\' => 
+        'Lexik\\Bundle\\TranslationBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/lexik/translation-bundle',
         ),
-        'League\\MimeTypeDetection\\' => 
+        'League\\MimeTypeDetection\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/mime-type-detection/src',
         ),
-        'League\\Flysystem\\' => 
+        'League\\Flysystem\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/flysystem/src',
         ),
-        'League\\Csv\\' => 
+        'League\\Csv\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/csv/src',
         ),
-        'Laminas\\ZendFrameworkBridge\\' => 
+        'Laminas\\ZendFrameworkBridge\\' =>
         array (
             0 => __DIR__ . '/..' . '/laminas/laminas-zendframework-bridge/src',
         ),
-        'Laminas\\Code\\' => 
+        'Laminas\\Code\\' =>
         array (
             0 => __DIR__ . '/..' . '/laminas/laminas-code/src',
         ),
-        'Knp\\Menu\\' => 
+        'Knp\\Menu\\' =>
         array (
             0 => __DIR__ . '/..' . '/knplabs/knp-menu/src/Knp/Menu',
         ),
-        'Knp\\Bundle\\MenuBundle\\' => 
+        'Knp\\Bundle\\MenuBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/knplabs/knp-menu-bundle/src',
         ),
-        'Kaliop\\eZMigrationBundle\\' => 
+        'Kaliop\\eZMigrationBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezmigrationbundle',
         ),
-        'JmesPath\\' => 
+        'JmesPath\\' =>
         array (
             0 => __DIR__ . '/..' . '/mtdowling/jmespath.php/src',
         ),
-        'Jean85\\' => 
+        'Jean85\\' =>
         array (
             0 => __DIR__ . '/..' . '/jean85/pretty-package-versions/src',
         ),
-        'JMS\\TranslationBundle\\' => 
+        'JMS\\TranslationBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/jms/translation-bundle',
         ),
-        'Incenteev\\ParameterHandler\\' => 
+        'Incenteev\\ParameterHandler\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/composer-parameter-handler',
             1 => __DIR__ . '/..' . '/incenteev/composer-parameter-handler',
         ),
-        'Imagine\\' => 
+        'Imagine\\' =>
         array (
             0 => __DIR__ . '/..' . '/imagine/imagine/src',
         ),
-        'Ibexa\\GraphQL\\' => 
+        'Ibexa\\GraphQL\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-graphql/src',
         ),
-        'Ibexa\\Core\\' => 
+        'Ibexa\\Core\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel/src/lib',
         ),
-        'Ibexa\\Contracts\\Core\\' => 
+        'Ibexa\\Contracts\\Core\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel/src/contracts',
         ),
-        'Ibexa\\Bundle\\LegacySearchEngine\\' => 
+        'Ibexa\\Bundle\\LegacySearchEngine\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel/src/bundle/LegacySearchEngine',
         ),
-        'Ibexa\\Bundle\\Installer\\' => 
+        'Ibexa\\Bundle\\Installer\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel/src/bundle/Installer',
         ),
-        'Ibexa\\Bundle\\IO\\' => 
+        'Ibexa\\Bundle\\IO\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel/src/bundle/IO',
         ),
-        'Ibexa\\Bundle\\Debug\\' => 
+        'Ibexa\\Bundle\\Debug\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel/src/bundle/Debug',
         ),
-        'Ibexa\\Bundle\\Core\\' => 
+        'Ibexa\\Bundle\\Core\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel/src/bundle/Core',
         ),
-        'Ibexa\\AdminUi\\' => 
+        'Ibexa\\AdminUi\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-admin-ui/src/lib',
         ),
-        'Http\\Promise\\' => 
+        'Http\\Promise\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-http/promise/src',
         ),
-        'Http\\Message\\' => 
+        'Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-http/message-factory/src',
             1 => __DIR__ . '/..' . '/php-http/message/src',
         ),
-        'Http\\HttplugBundle\\' => 
+        'Http\\HttplugBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-http/httplug-bundle/src',
         ),
-        'Http\\Factory\\Guzzle\\' => 
+        'Http\\Factory\\Guzzle\\' =>
         array (
             0 => __DIR__ . '/..' . '/http-interop/http-factory-guzzle/src',
         ),
-        'Http\\Discovery\\' => 
+        'Http\\Discovery\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-http/discovery/src',
         ),
-        'Http\\Client\\Curl\\' => 
+        'Http\\Client\\Curl\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-http/curl-client/src',
         ),
-        'Http\\Client\\Common\\Plugin\\' => 
+        'Http\\Client\\Common\\Plugin\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-http/stopwatch-plugin/src',
             1 => __DIR__ . '/..' . '/php-http/logger-plugin/src',
         ),
-        'Http\\Client\\Common\\' => 
+        'Http\\Client\\Common\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-http/client-common/src',
         ),
-        'Http\\Client\\' => 
+        'Http\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-http/httplug/src',
         ),
-        'Hautelook\\TemplatedUriRouter\\' => 
+        'Hautelook\\TemplatedUriRouter\\' =>
         array (
-            0 => __DIR__ . '/..' . '/ibexa/templated-uri-router',
+            0 => __DIR__ . '/..' . '/se7enxweb/templated-uri-router',
         ),
-        'GuzzleHttp\\Psr7\\' => 
+        'GuzzleHttp\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
         ),
-        'GuzzleHttp\\Promise\\' => 
+        'GuzzleHttp\\Promise\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
         ),
-        'GraphQL\\' => 
+        'GraphQL\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/graphql-php/src',
         ),
-        'Fig\\Link\\' => 
+        'Fig\\Link\\' =>
         array (
             0 => __DIR__ . '/..' . '/fig/link-util/src',
         ),
-        'Faker\\' => 
+        'Faker\\' =>
         array (
             0 => __DIR__ . '/..' . '/fzaninotto/faker/src/Faker',
         ),
-        'FOS\\JsRoutingBundle\\' => 
+        'FOS\\JsRoutingBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/friendsofsymfony-jsrouting-bundle',
         ),
-        'FOS\\HttpCache\\Tests\\' => 
+        'FOS\\HttpCache\\Tests\\' =>
         array (
             0 => __DIR__ . '/..' . '/friendsofsymfony/http-cache/tests',
         ),
-        'FOS\\HttpCache\\' => 
+        'FOS\\HttpCache\\' =>
         array (
             0 => __DIR__ . '/..' . '/friendsofsymfony/http-cache/src',
         ),
-        'FOS\\HttpCacheBundle\\' => 
+        'FOS\\HttpCacheBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/friendsofsymfony/http-cache-bundle',
         ),
-        'EzSystems\\SymfonyTools\\' => 
+        'EzSystems\\SymfonyTools\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib',
         ),
-        'EzSystems\\SymfonyToolsBundle\\' => 
+        'EzSystems\\SymfonyToolsBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/bundle',
         ),
-        'EzSystems\\RepositoryForms\\Features\\' => 
+        'EzSystems\\RepositoryForms\\Features\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/repository-forms/features',
         ),
-        'EzSystems\\RepositoryForms\\' => 
+        'EzSystems\\RepositoryForms\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/repository-forms/lib',
         ),
-        'EzSystems\\RepositoryFormsBundle\\' => 
+        'EzSystems\\RepositoryFormsBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/repository-forms/bundle',
         ),
-        'EzSystems\\PlatformInstallerBundle\\' => 
+        'EzSystems\\PlatformInstallerBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel/eZ/Bundle/PlatformInstallerBundle/src',
         ),
-        'EzSystems\\PlatformHttpCacheBundle\\Tests\\' => 
+        'EzSystems\\PlatformHttpCacheBundle\\Tests\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-http-cache/tests',
         ),
-        'EzSystems\\PlatformHttpCacheBundle\\' => 
+        'EzSystems\\PlatformHttpCacheBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-http-cache/src',
         ),
-        'EzSystems\\PlatformBehatBundle\\' => 
+        'EzSystems\\PlatformBehatBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel/eZ/Bundle/PlatformBehatBundle',
         ),
-        'EzSystems\\EzSupportToolsBundle\\' => 
+        'EzSystems\\EzSupportToolsBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ez-support-tools',
         ),
-        'EzSystems\\EzPlatformXmlTextFieldTypeBundle\\' => 
+        'EzSystems\\EzPlatformXmlTextFieldTypeBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-xmltext-fieldtype/bundle',
         ),
-        'EzSystems\\EzPlatformUser\\' => 
+        'EzSystems\\EzPlatformUser\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-user/src/lib',
         ),
-        'EzSystems\\EzPlatformUserBundle\\' => 
+        'EzSystems\\EzPlatformUserBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-user/src/bundle',
         ),
-        'EzSystems\\EzPlatformStandardDesignBundle\\' => 
+        'EzSystems\\EzPlatformStandardDesignBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-standard-design/src/bundle',
         ),
-        'EzSystems\\EzPlatformSolrSearchEngine\\Tests\\SetupFactory\\' => 
+        'EzSystems\\EzPlatformSolrSearchEngine\\Tests\\SetupFactory\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-solr-search-engine/tests/lib/SetupFactory',
         ),
-        'EzSystems\\EzPlatformSolrSearchEngine\\' => 
+        'EzSystems\\EzPlatformSolrSearchEngine\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-solr-search-engine/lib',
         ),
-        'EzSystems\\EzPlatformSolrSearchEngineBundle\\' => 
+        'EzSystems\\EzPlatformSolrSearchEngineBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-solr-search-engine/bundle',
         ),
-        'EzSystems\\EzPlatformRichText\\' => 
+        'EzSystems\\EzPlatformRichText\\' =>
         array (
-            0 => __DIR__ . '/..' . '/ezsystems/ezplatform-richtext/src/lib',
-            1 => __DIR__ . '/..' . '/se7enxweb/ezplatform-richtext/src/lib',
+            0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-richtext/src/lib',
         ),
-        'EzSystems\\EzPlatformRichTextBundle\\' => 
+        'EzSystems\\EzPlatformRichTextBundle\\' =>
         array (
-            0 => __DIR__ . '/..' . '/ezsystems/ezplatform-richtext/src/bundle',
-            1 => __DIR__ . '/..' . '/se7enxweb/ezplatform-richtext/src/bundle',
+            0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-richtext/src/bundle',
         ),
-        'EzSystems\\EzPlatformMatrixFieldtype\\' => 
+        'EzSystems\\EzPlatformMatrixFieldtype\\' =>
         array (
             0 => __DIR__ . '/..' . '/ezsystems/ezplatform-matrix-fieldtype/src/lib',
         ),
-        'EzSystems\\EzPlatformMatrixFieldtypeBundle\\' => 
+        'EzSystems\\EzPlatformMatrixFieldtypeBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/ezsystems/ezplatform-matrix-fieldtype/src/bundle',
         ),
-        'EzSystems\\EzPlatformGraphQL\\' => 
+        'EzSystems\\EzPlatformGraphQL\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-graphql/src',
         ),
-        'EzSystems\\EzPlatformEncoreBundle\\' => 
+        'EzSystems\\EzPlatformEncoreBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-core/src/EzPlatformEncoreBundle/bundle',
         ),
-        'EzSystems\\EzPlatformDesignEngine\\' => 
+        'EzSystems\\EzPlatformDesignEngine\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-design-engine/lib',
         ),
-        'EzSystems\\EzPlatformDesignEngineBundle\\' => 
+        'EzSystems\\EzPlatformDesignEngineBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-design-engine/bundle',
         ),
-        'EzSystems\\EzPlatformCronBundle\\' => 
+        'EzSystems\\EzPlatformCronBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-cron/src/bundle',
         ),
-        'EzSystems\\EzPlatformCoreBundle\\' => 
+        'EzSystems\\EzPlatformCoreBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-core/src/EzPlatformCoreBundle/bundle',
         ),
-        'EzSystems\\EzPlatformAdminUi\\' => 
+        'EzSystems\\EzPlatformAdminUi\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-admin-ui/src/lib',
         ),
-        'EzSystems\\EzPlatformAdminUiModulesBundle\\' => 
+        'EzSystems\\EzPlatformAdminUiModulesBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-admin-ui-modules',
         ),
-        'EzSystems\\EzPlatformAdminUiBundle\\' => 
+        'EzSystems\\EzPlatformAdminUiBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-admin-ui/src/bundle',
         ),
-        'EzSystems\\EzPlatformAdminUiAssetsBundle\\' => 
+        'EzSystems\\EzPlatformAdminUiAssetsBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/ezplatform-admin-ui-assets',
         ),
-        'EzSystems\\DoctrineSchema\\' => 
+        'EzSystems\\DoctrineSchema\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/doctrine-dbal-schema/src/lib',
         ),
-        'EzSystems\\DoctrineSchemaBundle\\' => 
+        'EzSystems\\DoctrineSchemaBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/doctrine-dbal-schema/src/bundle',
         ),
-        'Egulias\\EmailValidator\\' => 
+        'Egulias\\EmailValidator\\' =>
         array (
             0 => __DIR__ . '/..' . '/egulias/email-validator/src',
         ),
-        'EdiModric\\Twig\\' => 
+        'EdiModric\\Twig\\' =>
         array (
             0 => __DIR__ . '/..' . '/emodric/twig-package-versions/src',
         ),
-        'Doctrine\\Persistence\\' => 
+        'Doctrine\\Persistence\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/persistence/lib/Doctrine/Persistence',
         ),
-        'Doctrine\\ORM\\' => 
+        'Doctrine\\ORM\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/orm/lib/Doctrine/ORM',
         ),
-        'Doctrine\\Migrations\\' => 
+        'Doctrine\\Migrations\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/migrations/lib/Doctrine/Migrations',
         ),
-        'Doctrine\\Instantiator\\' => 
+        'Doctrine\\Instantiator\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/instantiator/src/Doctrine/Instantiator',
         ),
-        'Doctrine\\Inflector\\' => 
+        'Doctrine\\Inflector\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/inflector/lib/Doctrine/Inflector',
         ),
-        'Doctrine\\Deprecations\\' => 
+        'Doctrine\\Deprecations\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/deprecations/src',
         ),
-        'Doctrine\\DBAL\\' => 
+        'Doctrine\\DBAL\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/dbal/lib/Doctrine/DBAL',
         ),
-        'Doctrine\\Common\\Lexer\\' => 
+        'Doctrine\\Common\\Lexer\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/lexer/lib/Doctrine/Common/Lexer',
         ),
-        'Doctrine\\Common\\Inflector\\' => 
+        'Doctrine\\Common\\Inflector\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/inflector/lib/Doctrine/Common/Inflector',
         ),
-        'Doctrine\\Common\\Collections\\' => 
+        'Doctrine\\Common\\Collections\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/collections/lib/Doctrine/Common/Collections',
         ),
-        'Doctrine\\Common\\Cache\\' => 
+        'Doctrine\\Common\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/cache/lib/Doctrine/Common/Cache',
         ),
-        'Doctrine\\Common\\Annotations\\' => 
+        'Doctrine\\Common\\Annotations\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/annotations/lib/Doctrine/Common/Annotations',
         ),
-        'Doctrine\\Common\\' => 
+        'Doctrine\\Common\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/common/lib/Doctrine/Common',
             1 => __DIR__ . '/..' . '/doctrine/persistence/lib/Doctrine/Common',
             2 => __DIR__ . '/..' . '/doctrine/reflection/lib/Doctrine/Common',
             3 => __DIR__ . '/..' . '/doctrine/event-manager/src',
         ),
-        'Doctrine\\Bundle\\MigrationsBundle\\' => 
+        'Doctrine\\Bundle\\MigrationsBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/doctrine-migrations-bundle',
         ),
-        'Doctrine\\Bundle\\DoctrineCacheBundle\\' => 
+        'Doctrine\\Bundle\\DoctrineCacheBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/doctrine-cache-bundle',
         ),
-        'Doctrine\\Bundle\\DoctrineBundle\\' => 
+        'Doctrine\\Bundle\\DoctrineBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/doctrine-bundle',
         ),
-        'DeepCopy\\' => 
+        'DeepCopy\\' =>
         array (
             0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
         ),
-        'Cron\\' => 
+        'Cron\\' =>
         array (
             0 => __DIR__ . '/..' . '/cron/cron/src',
         ),
-        'Composer\\Pcre\\' => 
+        'Composer\\Pcre\\' =>
         array (
             0 => __DIR__ . '/..' . '/composer/pcre/src',
         ),
-        'Complex\\' => 
+        'Complex\\' =>
         array (
             0 => __DIR__ . '/..' . '/markbaker/complex/classes/src',
         ),
-        'Clue\\StreamFilter\\' => 
+        'Clue\\StreamFilter\\' =>
         array (
             0 => __DIR__ . '/..' . '/clue/stream-filter/src',
         ),
-        'Cjw\\' => 
+        'Cjw\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src/Cjw',
         ),
-        'CaptainHook\\Secrets\\' => 
+        'CaptainHook\\Secrets\\' =>
         array (
             0 => __DIR__ . '/..' . '/captainhook/secrets/src',
         ),
-        'CaptainHook\\App\\' => 
+        'CaptainHook\\App\\' =>
         array (
             0 => __DIR__ . '/..' . '/captainhook/captainhook/src',
         ),
-        'CJW\\CJWConfigProcessor\\' => 
+        'CJW\\CJWConfigProcessor\\' =>
         array (
             0 => __DIR__ . '/..' . '/se7enxweb/cjw-config-processor',
             1 => __DIR__ . '/..' . '/se7enxweb/cjw-config-processor',
         ),
-        'Buzz\\' => 
+        'Buzz\\' =>
         array (
             0 => __DIR__ . '/..' . '/kriswallsmith/buzz/lib',
         ),
-        'Brick\\Math\\' => 
+        'Brick\\Math\\' =>
         array (
             0 => __DIR__ . '/..' . '/brick/math/src',
         ),
-        'Bex\\Behat\\ScreenshotExtension\\Driver\\' => 
+        'Bex\\Behat\\ScreenshotExtension\\Driver\\' =>
         array (
             0 => __DIR__ . '/..' . '/ezsystems/behat-screenshot-image-driver-cloudinary/src',
         ),
-        'Behat\\Transliterator\\' => 
+        'Behat\\Transliterator\\' =>
         array (
             0 => __DIR__ . '/..' . '/behat/transliterator/src/Behat/Transliterator',
         ),
-        'Behat\\Testwork\\' => 
+        'Behat\\Testwork\\' =>
         array (
             0 => __DIR__ . '/..' . '/behat/behat/src/Behat/Testwork',
         ),
-        'Behat\\Mink\\Driver\\' => 
+        'Behat\\Mink\\Driver\\' =>
         array (
             0 => __DIR__ . '/..' . '/behat/mink-selenium2-driver/src',
             1 => __DIR__ . '/..' . '/behat/mink-browserkit-driver/src',
         ),
-        'Behat\\Mink\\' => 
+        'Behat\\Mink\\' =>
         array (
             0 => __DIR__ . '/..' . '/behat/mink/src',
         ),
-        'Behat\\Gherkin\\' => 
+        'Behat\\Gherkin\\' =>
         array (
             0 => __DIR__ . '/..' . '/behat/gherkin/src',
         ),
-        'Behat\\Behat\\' => 
+        'Behat\\Behat\\' =>
         array (
             0 => __DIR__ . '/..' . '/behat/behat/src/Behat/Behat',
         ),
-        'Bazinga\\Bundle\\JsTranslationBundle\\' => 
+        'Bazinga\\Bundle\\JsTranslationBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/willdurand/js-translation-bundle',
         ),
-        'Assert\\' => 
+        'Assert\\' =>
         array (
             0 => __DIR__ . '/..' . '/beberlei/assert/lib/Assert',
         ),
-        'AppBundle\\' => 
+        'AppBundle\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src/AppBundle',
         ),
     );
 
     public static $prefixesPsr0 = array (
-        'e' => 
+        'e' =>
         array (
-            'eZ\\Publish\\Composer' => 
+            'eZ\\Publish\\Composer' =>
             array (
                 0 => __DIR__ . '/..' . '/se7enxweb/exponential-legacy-installer/src',
             ),
-            'eZ' => 
+            'eZ' =>
             array (
                 0 => __DIR__ . '/..' . '/se7enxweb/ezpublish-kernel',
             ),
         ),
-        'W' => 
+        'W' =>
         array (
-            'WebDriver' => 
+            'WebDriver' =>
             array (
                 0 => __DIR__ . '/..' . '/instaclick/php-webdriver/lib',
             ),
         ),
-        'T' => 
+        'T' =>
         array (
-            'Twig_Extensions_' => 
+            'Twig_Extensions_' =>
             array (
                 0 => __DIR__ . '/..' . '/twig/extensions/lib',
             ),
-            'Twig_' => 
+            'Twig_' =>
             array (
                 0 => __DIR__ . '/..' . '/se7enxweb/twig/lib',
             ),
         ),
-        'P' => 
+        'P' =>
         array (
-            'Parsedown' => 
+            'Parsedown' =>
             array (
                 0 => __DIR__ . '/..' . '/erusev/parsedown',
             ),
         ),
-        'N' => 
+        'J' =>
         array (
-            'Netgen\\Bundle\\RemoteMediaBundle' => 
-            array (
-                0 => __DIR__ . '/..' . '/se7enxweb/remote-media-bundle',
-            ),
-        ),
-        'J' => 
-        array (
-            'JsonpCallbackValidator' => 
+            'JsonpCallbackValidator' =>
             array (
                 0 => __DIR__ . '/..' . '/willdurand/jsonp-callback-validator/src',
             ),
         ),
-        'H' => 
+        'H' =>
         array (
-            'Hautelook\\TemplatedUriBundle' => 
+            'Hautelook\\TemplatedUriBundle' =>
             array (
-                0 => __DIR__ . '/..' . '/ibexa/templated-uri-bundle',
+                0 => __DIR__ . '/..' . '/se7enxweb/templated-uri-bundle',
             ),
-            'HTMLPurifier' => 
+            'HTMLPurifier' =>
             array (
-                0 => __DIR__ . '/..' . '/ezyang/htmlpurifier/library',
+                0 => __DIR__ . '/..' . '/se7enxweb/htmlpurifier/library',
             ),
         ),
-        'G' => 
+        'G' =>
         array (
-            'Guzzle\\Tests' => 
+            'Guzzle\\Tests' =>
             array (
                 0 => __DIR__ . '/..' . '/guzzle/guzzle/tests',
             ),
-            'Guzzle' => 
+            'Guzzle' =>
             array (
                 0 => __DIR__ . '/..' . '/guzzle/guzzle/src',
             ),
         ),
-        'E' => 
+        'E' =>
         array (
-            'EzSystems\\BehatBundle' => 
+            'EzSystems\\BehatBundle' =>
             array (
                 0 => __DIR__ . '/..' . '/ezsystems/behatbundle',
             ),
         ),
-        'B' => 
+        'B' =>
         array (
-            'Bex\\Behat\\ScreenshotExtension\\' => 
+            'Bex\\Behat\\ScreenshotExtension\\' =>
             array (
                 0 => __DIR__ . '/..' . '/bex/behat-screenshot/src',
             ),
-            'Behat\\Symfony2Extension' => 
+            'Behat\\Symfony2Extension' =>
             array (
                 0 => __DIR__ . '/..' . '/behat/symfony2-extension/src',
             ),
-            'Behat\\MinkExtension' => 
+            'Behat\\MinkExtension' =>
             array (
                 0 => __DIR__ . '/..' . '/behat/mink-extension/src',
             ),
         ),
-        'A' => 
+        'A' =>
         array (
-            'Assetic' => 
+            'Assetic' =>
             array (
                 0 => __DIR__ . '/..' . '/kriswallsmith/assetic/src',
             ),
@@ -1544,6 +1548,7 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
         'AppCache' => __DIR__ . '/../..' . '/app/AppCache.php',
         'AppKernel' => __DIR__ . '/../..' . '/app/AppKernel.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
+        'CURLStringFile' => __DIR__ . '/..' . '/symfony/polyfill-php81/Resources/stubs/CURLStringFile.php',
         'Cloudinary' => __DIR__ . '/..' . '/cloudinary/cloudinary_php/src/Cloudinary.php',
         'CloudinaryField' => __DIR__ . '/..' . '/cloudinary/cloudinary_php/src/CloudinaryField.php',
         'Cloudinary\\Api' => __DIR__ . '/..' . '/cloudinary/cloudinary_php/src/Api.php',
@@ -2057,6 +2062,177 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
         'PharIo\\Version\\VersionConstraintValue' => __DIR__ . '/..' . '/phar-io/version/src/VersionConstraintValue.php',
         'PharIo\\Version\\VersionNumber' => __DIR__ . '/..' . '/phar-io/version/src/VersionNumber.php',
         'PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/PhpToken.php',
+        'Q' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q.php',
+        'Q_Config' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q.php',
+        'Q_Console' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Console.php',
+        'Q_Evented' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Evented.php',
+        'Q_Evented_Driver' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Evented/Driver.php',
+        'Q_Evented_IoPoll' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Evented/IoPoll.php',
+        'Q_Evented_Revolt' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Evented/Revolt.php',
+        'Q_Evented_StreamSelect' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Evented/StreamSelect.php',
+        'Q_FileCache' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/FileCache.php',
+        'Q_HotReload' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/HotReload.php',
+        'Q_PhpInputStream' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q.php',
+        'Q_Request' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q.php',
+        'Q_Response' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q.php',
+        'Q_Room' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q.php',
+        'Q_Sapi' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q.php',
+        'Q_Sapi_Finalizer' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q.php',
+        'Q_Scheduler' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Scheduler.php',
+        'Q_Snapshot' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Snapshot.php',
+        'Q_Socket' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q.php',
+        'Q_Uri' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Uri.php',
+        'Q_Utils' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/Utils.php',
+        'Q_WebServer' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer.php',
+        'Q_WebServer_About' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/About.php',
+        'Q_WebServer_Acme' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Acme.php',
+        'Q_WebServer_Acme_Client' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Acme/Client.php',
+        'Q_WebServer_AppCache' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/AppCache.php',
+        'Q_WebServer_Attestation' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Attestation.php',
+        'Q_WebServer_Autohost' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Autohost.php',
+        'Q_WebServer_Brand' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Brand.php',
+        'Q_WebServer_Cache' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Cache.php',
+        'Q_WebServer_Cache_Components' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Cache/Components.php',
+        'Q_WebServer_Capture' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Capture.php',
+        'Q_WebServer_Certificate' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate.php',
+        'Q_WebServer_Certificate_Admin' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Admin.php',
+        'Q_WebServer_Certificate_Events' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Events.php',
+        'Q_WebServer_Certificate_Factory' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Factory.php',
+        'Q_WebServer_Certificate_History' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/History.php',
+        'Q_WebServer_Certificate_Import' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Import.php',
+        'Q_WebServer_Certificate_Inspector' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Inspector.php',
+        'Q_WebServer_Certificate_Job' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Job.php',
+        'Q_WebServer_Certificate_Observer' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Observer.php',
+        'Q_WebServer_Certificate_Provider' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Provider.php',
+        'Q_WebServer_Certificate_Provider_Openssl' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Provider/Openssl.php',
+        'Q_WebServer_Certificate_Provider_OpensslCli' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Provider/OpensslCli.php',
+        'Q_WebServer_Certificate_Provider_OpensslEcdsa' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Provider/OpensslEcdsa.php',
+        'Q_WebServer_Certificate_Provider_OpensslRsa' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Provider/OpensslRsa.php',
+        'Q_WebServer_Certificate_Provider_Snakeoil' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Provider/Snakeoil.php',
+        'Q_WebServer_Certificate_Reporter' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Reporter.php',
+        'Q_WebServer_Certificate_SelfSigned' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/SelfSigned.php',
+        'Q_WebServer_Certificate_Source' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Source.php',
+        'Q_WebServer_Certificate_Source_Acme' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Source/Acme.php',
+        'Q_WebServer_Certificate_Source_Archive' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Source/Archive.php',
+        'Q_WebServer_Certificate_Source_Base' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Source/Base.php',
+        'Q_WebServer_Certificate_Source_Certbot' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Source/Certbot.php',
+        'Q_WebServer_Certificate_Source_Files' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Source/Files.php',
+        'Q_WebServer_Certificate_Source_Pkcs12' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Source/Pkcs12.php',
+        'Q_WebServer_Certificate_Source_Remote' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Source/Remote.php',
+        'Q_WebServer_Certificate_Store' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certificate/Store.php',
+        'Q_WebServer_Certs' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Certs.php',
+        'Q_WebServer_Cluster' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Cluster.php',
+        'Q_WebServer_Compat' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Compat.php',
+        'Q_WebServer_CompatFileWrapper' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Compat.php',
+        'Q_WebServer_Ctl' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Ctl.php',
+        'Q_WebServer_Dashboard' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Dashboard.php',
+        'Q_WebServer_Database' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Database.php',
+        'Q_WebServer_Design' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Design.php',
+        'Q_WebServer_Distribution_Qbix' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Distribution/Qbix.php',
+        'Q_WebServer_Distribution_Qbix_App' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Distribution/Qbix/App.php',
+        'Q_WebServer_Distribution_Vc' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Distribution/Vc.php',
+        'Q_WebServer_Distribution_Vc_Exponential' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Distribution/Vc/Exponential.php',
+        'Q_WebServer_Distribution_Vc_HostMap' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Distribution/Vc/HostMap.php',
+        'Q_WebServer_Distribution_Vc_SharedPurge' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Distribution/Vc/SharedPurge.php',
+        'Q_WebServer_Distribution_Vc_Shell' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Distribution/Vc/Shell.php',
+        'Q_WebServer_DomainUsage' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/DomainUsage.php',
+        'Q_WebServer_Domains' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Domains.php',
+        'Q_WebServer_ErrorReport' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/ErrorReport.php',
+        'Q_WebServer_ExitSignal' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Compat.php',
+        'Q_WebServer_Extensions' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Extensions.php',
+        'Q_WebServer_ExtensionsCtl' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/ExtensionsCtl.php',
+        'Q_WebServer_Fork' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Fork.php',
+        'Q_WebServer_FormData' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/FormData.php',
+        'Q_WebServer_Framework' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Framework.php',
+        'Q_WebServer_Framework_Builtin' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Framework/Builtin.php',
+        'Q_WebServer_Framework_Detector' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Framework/Detector.php',
+        'Q_WebServer_Framework_VersionFile' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Framework/VersionFile.php',
+        'Q_WebServer_FreshProcess' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/FreshProcess.php',
+        'Q_WebServer_GetAllHeaders' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/GetAllHeaders.php',
+        'Q_WebServer_GitHead' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/GitHead.php',
+        'Q_WebServer_GraphQLWs' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/GraphQLWs.php',
+        'Q_WebServer_Headers' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Headers.php',
+        'Q_WebServer_HostFallback' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/HostFallback.php',
+        'Q_WebServer_HostRules' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/HostRules.php',
+        'Q_WebServer_Http2_Connection' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Http2/Connection.php',
+        'Q_WebServer_Http2_ErrorPage' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Http2/ErrorPage.php',
+        'Q_WebServer_Http2_Frame' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Http2/Frame.php',
+        'Q_WebServer_Http2_Hpack' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Http2/Hpack.php',
+        'Q_WebServer_Http2_HpackException' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Http2/Hpack.php',
+        'Q_WebServer_Identity' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Identity.php',
+        'Q_WebServer_Image' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Image.php',
+        'Q_WebServer_Instances' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Instances.php',
+        'Q_WebServer_Layout' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Layout.php',
+        'Q_WebServer_Log' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Log.php',
+        'Q_WebServer_Mesh' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Mesh.php',
+        'Q_WebServer_MeshBLE' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/MeshBLE.php',
+        'Q_WebServer_MeshRouter' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/MeshRouter.php',
+        'Q_WebServer_MeshSync' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/MeshSync.php',
+        'Q_WebServer_Metrics' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Metrics.php',
+        'Q_WebServer_MiddleOut' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/MiddleOut.php',
+        'Q_WebServer_Minify' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Minify.php',
+        'Q_WebServer_Modes' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Modes.php',
+        'Q_WebServer_Node' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Node.php',
+        'Q_WebServer_OpcacheSweep' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/OpcacheSweep.php',
+        'Q_WebServer_OwnClasses' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/OwnClasses.php',
+        'Q_WebServer_Panel' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel.php',
+        'Q_WebServer_Panel_Auth' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/Auth.php',
+        'Q_WebServer_Panel_Cache' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/Cache.php',
+        'Q_WebServer_Panel_DefaultPasswordObserver' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/DefaultPasswordObserver.php',
+        'Q_WebServer_Panel_Events' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/Events.php',
+        'Q_WebServer_Panel_LockoutObserver' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/LockoutObserver.php',
+        'Q_WebServer_Panel_LogObserver' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/LogObserver.php',
+        'Q_WebServer_Panel_Observer' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/Observer.php',
+        'Q_WebServer_Panel_PasswordPolicy' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/PasswordPolicy.php',
+        'Q_WebServer_Panel_Store' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/Store.php',
+        'Q_WebServer_Panel_Totp' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/Totp.php',
+        'Q_WebServer_Panel_TwoFactorObserver' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Panel/TwoFactorObserver.php',
+        'Q_WebServer_PhpInfo' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/PhpInfo.php',
+        'Q_WebServer_PhpInput' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/PhpInput.php',
+        'Q_WebServer_PhpInputStream' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Pool.php',
+        'Q_WebServer_Pool' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Pool.php',
+        'Q_WebServer_PortablePool' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/PortablePool.php',
+        'Q_WebServer_Precompress' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Precompress.php',
+        'Q_WebServer_Process' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Process.php',
+        'Q_WebServer_ProllyTree' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/ProllyTree.php',
+        'Q_WebServer_Proxy' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Proxy.php',
+        'Q_WebServer_ResponseHeaders' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/ResponseHeaders.php',
+        'Q_WebServer_Router' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Router.php',
+        'Q_WebServer_RunAs' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/RunAs.php',
+        'Q_WebServer_Shell' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell.php',
+        'Q_WebServer_Shell_Api' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Api.php',
+        'Q_WebServer_Shell_Arith' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Arith.php',
+        'Q_WebServer_Shell_BufferIo' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/BufferIo.php',
+        'Q_WebServer_Shell_Builtins' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Builtins.php',
+        'Q_WebServer_Shell_Entry' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Entry.php',
+        'Q_WebServer_Shell_Exec' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Exec.php',
+        'Q_WebServer_Shell_Format' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Format.php',
+        'Q_WebServer_Shell_History' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/History.php',
+        'Q_WebServer_Shell_Interpreter' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Interpreter.php',
+        'Q_WebServer_Shell_Io' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Io.php',
+        'Q_WebServer_Shell_JsonIo' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/JsonIo.php',
+        'Q_WebServer_Shell_Manual' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Manual.php',
+        'Q_WebServer_Shell_Parser' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Parser.php',
+        'Q_WebServer_Shell_Provider' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Provider.php',
+        'Q_WebServer_Shell_Registry' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Registry.php',
+        'Q_WebServer_Shell_Server' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Server.php',
+        'Q_WebServer_Shell_Settings' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Settings.php',
+        'Q_WebServer_Shell_Sink' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Sink.php',
+        'Q_WebServer_Shell_SyntaxError' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/SyntaxError.php',
+        'Q_WebServer_Shell_Threat' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/Threat.php',
+        'Q_WebServer_Shell_TtyIo' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shell/TtyIo.php',
+        'Q_WebServer_Shortcut' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Shortcut.php',
+        'Q_WebServer_Snapshot' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Snapshot.php',
+        'Q_WebServer_StartRecord' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/StartRecord.php',
+        'Q_WebServer_State' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/State.php',
+        'Q_WebServer_Traffic' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Traffic.php',
+        'Q_WebServer_Transport' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Transport.php',
+        'Q_WebServer_Trust' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Trust.php',
+        'Q_WebServer_Upstream' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Upstream.php',
+        'Q_WebServer_WarmupGuard' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/WarmupGuard.php',
+        'Q_WebServer_Watchdog' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebServer/Watchdog.php',
+        'Q_WebSocket' => __DIR__ . '/..' . '/se7enxweb/exponential-velocity/src/Q/WebSocket.php',
+        'ReturnTypeWillChange' => __DIR__ . '/..' . '/symfony/polyfill-php81/Resources/stubs/ReturnTypeWillChange.php',
         'SebastianBergmann\\CliParser\\AmbiguousOptionException' => __DIR__ . '/..' . '/sebastian/cli-parser/src/exceptions/AmbiguousOptionException.php',
         'SebastianBergmann\\CliParser\\Exception' => __DIR__ . '/..' . '/sebastian/cli-parser/src/exceptions/Exception.php',
         'SebastianBergmann\\CliParser\\OptionDoesNotAllowArgumentException' => __DIR__ . '/..' . '/sebastian/cli-parser/src/exceptions/OptionDoesNotAllowArgumentException.php',
@@ -2259,18 +2435,20 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
         'SebastianBergmann\\Version' => __DIR__ . '/..' . '/sebastian/version/src/Version.php',
         'SqlFormatter' => __DIR__ . '/..' . '/jdorn/sql-formatter/lib/SqlFormatter.php',
         'Stringable' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Stringable.php',
-        'Symfony\\Component\\Cache\\Adapter\\TagAware\\AbstractTagAwareAdapter' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Adapter/TagAware/AbstractTagAwareAdapter.php',
+        'Symfony\\Component\\Cache\\Adapter\\AbstractTagAwareAdapter' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Adapter/AbstractTagAwareAdapter.php',
+        'Symfony\\Component\\Cache\\Adapter\\FilesystemTagAwareAdapter' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Adapter/FilesystemTagAwareAdapter.php',
+        'Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Adapter/RedisTagAwareAdapter.php',
         'Symfony\\Component\\Cache\\Adapter\\TagAware\\FilesystemTagAwareAdapter' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Adapter/TagAware/FilesystemTagAwareAdapter.php',
         'Symfony\\Component\\Cache\\Adapter\\TagAware\\RedisTagAwareAdapter' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Adapter/TagAware/RedisTagAwareAdapter.php',
         'Symfony\\Component\\Cache\\Exception\\LogicException' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Exception/LogicException.php',
         'Symfony\\Component\\Cache\\Marshaller\\DefaultMarshaller' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Marshaller/DefaultMarshaller.php',
         'Symfony\\Component\\Cache\\Marshaller\\MarshallerInterface' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Marshaller/MarshallerInterface.php',
-        'Symfony\\Component\\Cache\\Tests\\Adapter\\TagAware\\FilesystemTagAwareAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/TagAware/FilesystemTagAwareAdapterTest.php',
-        'Symfony\\Component\\Cache\\Tests\\Adapter\\TagAware\\PredisTagAwareAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/TagAware/PredisTagAwareAdapterTest.php',
-        'Symfony\\Component\\Cache\\Tests\\Adapter\\TagAware\\PredisTagAwareClusterAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/TagAware/PredisTagAwareClusterAdapterTest.php',
-        'Symfony\\Component\\Cache\\Tests\\Adapter\\TagAware\\RedisTagAwareAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/TagAware/RedisTagAwareAdapterTest.php',
-        'Symfony\\Component\\Cache\\Tests\\Adapter\\TagAware\\RedisTagAwareArrayAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/TagAware/RedisTagAwareArrayAdapterTest.php',
-        'Symfony\\Component\\Cache\\Tests\\Adapter\\TagAware\\RedisTagAwareClusterAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/TagAware/RedisTagAwareClusterAdapterTest.php',
+        'Symfony\\Component\\Cache\\Tests\\Adapter\\FilesystemTagAwareAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/FilesystemTagAwareAdapterTest.php',
+        'Symfony\\Component\\Cache\\Tests\\Adapter\\PredisTagAwareAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/PredisTagAwareAdapterTest.php',
+        'Symfony\\Component\\Cache\\Tests\\Adapter\\PredisTagAwareClusterAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/PredisTagAwareClusterAdapterTest.php',
+        'Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/RedisTagAwareAdapterTest.php',
+        'Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareArrayAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/RedisTagAwareArrayAdapterTest.php',
+        'Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareClusterAdapterTest' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Adapter/RedisTagAwareClusterAdapterTest.php',
         'Symfony\\Component\\Cache\\Tests\\Traits\\TagAwareTestTrait' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/Cache/Tests/Traits/TagAwareTestTrait.php',
         'Symfony\\Component\\HttpFoundation\\Session\\Storage\\Handler\\RedisSessionHandler' => __DIR__ . '/..' . '/se7enxweb/symfony-tools/src/lib/Symfony/Components/HttpFoundation/Session/Storage/Handler/RedisSessionHandler.php',
         'TheSeer\\Tokenizer\\Exception' => __DIR__ . '/..' . '/theseer/tokenizer/src/Exception.php',
@@ -2283,772 +2461,777 @@ class ComposerStaticInite80d6b55f3b1a2f04625611863d9635a
         'TheSeer\\Tokenizer\\XMLSerializer' => __DIR__ . '/..' . '/theseer/tokenizer/src/XMLSerializer.php',
         'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
         'ValueError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
-        'ezcArchive' => __DIR__ . '/..' . '/zetacomponents/archive/src/archive.php',
-        'ezcArchiveBlockFile' => __DIR__ . '/..' . '/zetacomponents/archive/src/file/block_file.php',
-        'ezcArchiveBlockSizeException' => __DIR__ . '/..' . '/zetacomponents/archive/src/exceptions/block_size.php',
-        'ezcArchiveCallback' => __DIR__ . '/..' . '/zetacomponents/archive/src/interfaces/callback.php',
-        'ezcArchiveCentralDirectoryEndHeader' => __DIR__ . '/..' . '/zetacomponents/archive/src/zip/headers/central_directory_end.php',
-        'ezcArchiveCentralDirectoryHeader' => __DIR__ . '/..' . '/zetacomponents/archive/src/zip/headers/central_directory.php',
-        'ezcArchiveCharacterFile' => __DIR__ . '/..' . '/zetacomponents/archive/src/file/character_file.php',
-        'ezcArchiveChecksumException' => __DIR__ . '/..' . '/zetacomponents/archive/src/exceptions/checksum.php',
-        'ezcArchiveChecksums' => __DIR__ . '/..' . '/zetacomponents/archive/src/utils/checksums.php',
-        'ezcArchiveEmptyException' => __DIR__ . '/..' . '/zetacomponents/archive/src/exceptions/empty.php',
-        'ezcArchiveEntry' => __DIR__ . '/..' . '/zetacomponents/archive/src/entry.php',
-        'ezcArchiveEntryPrefixException' => __DIR__ . '/..' . '/zetacomponents/archive/src/exceptions/entry_prefix.php',
-        'ezcArchiveException' => __DIR__ . '/..' . '/zetacomponents/archive/src/exceptions/exception.php',
-        'ezcArchiveFile' => __DIR__ . '/..' . '/zetacomponents/archive/src/file/file.php',
-        'ezcArchiveFileStructure' => __DIR__ . '/..' . '/zetacomponents/archive/src/structs/file.php',
-        'ezcArchiveFileType' => __DIR__ . '/..' . '/zetacomponents/archive/src/utils/file_type.php',
-        'ezcArchiveGnuHeader' => __DIR__ . '/..' . '/zetacomponents/archive/src/tar/headers/gnu.php',
-        'ezcArchiveGnuTar' => __DIR__ . '/..' . '/zetacomponents/archive/src/tar/gnu.php',
-        'ezcArchiveInternalException' => __DIR__ . '/..' . '/zetacomponents/archive/src/exceptions/internal_exception.php',
-        'ezcArchiveIoException' => __DIR__ . '/..' . '/zetacomponents/archive/src/exceptions/io.php',
-        'ezcArchiveLocalFileHeader' => __DIR__ . '/..' . '/zetacomponents/archive/src/zip/headers/local_file.php',
-        'ezcArchiveOptions' => __DIR__ . '/..' . '/zetacomponents/archive/src/options/archive.php',
-        'ezcArchivePaxHeader' => __DIR__ . '/..' . '/zetacomponents/archive/src/tar/headers/pax.php',
-        'ezcArchivePaxTar' => __DIR__ . '/..' . '/zetacomponents/archive/src/tar/pax.php',
-        'ezcArchiveStatMode' => __DIR__ . '/..' . '/zetacomponents/archive/src/utils/stat_mode.php',
-        'ezcArchiveUnknownTypeException' => __DIR__ . '/..' . '/zetacomponents/archive/src/exceptions/unknown_type.php',
-        'ezcArchiveUstarHeader' => __DIR__ . '/..' . '/zetacomponents/archive/src/tar/headers/ustar.php',
-        'ezcArchiveUstarTar' => __DIR__ . '/..' . '/zetacomponents/archive/src/tar/ustar.php',
-        'ezcArchiveV7Header' => __DIR__ . '/..' . '/zetacomponents/archive/src/tar/headers/v7.php',
-        'ezcArchiveV7Tar' => __DIR__ . '/..' . '/zetacomponents/archive/src/tar/v7.php',
-        'ezcArchiveValueException' => __DIR__ . '/..' . '/zetacomponents/archive/src/exceptions/value.php',
-        'ezcArchiveZip' => __DIR__ . '/..' . '/zetacomponents/archive/src/zip/zip.php',
-        'ezcAuthentication' => __DIR__ . '/..' . '/zetacomponents/authentication/src/authentication.php',
-        'ezcAuthenticationBcmathLibrary' => __DIR__ . '/..' . '/zetacomponents/authentication/src/math/bcmath_library.php',
-        'ezcAuthenticationBignumLibrary' => __DIR__ . '/..' . '/zetacomponents/authentication/src/math/bignum_library.php',
-        'ezcAuthenticationCredentials' => __DIR__ . '/..' . '/zetacomponents/authentication/src/credentials/credentials.php',
-        'ezcAuthenticationDataFetch' => __DIR__ . '/..' . '/zetacomponents/authentication/src/interfaces/data_fetch.php',
-        'ezcAuthenticationDatabaseFilter' => __DIR__ . '/..' . '/zetacomponents/authentication-database-tiein/src/filters/database/database_filter.php',
-        'ezcAuthenticationDatabaseInfo' => __DIR__ . '/..' . '/zetacomponents/authentication-database-tiein/src/filters/database/database_info.php',
-        'ezcAuthenticationDatabaseOptions' => __DIR__ . '/..' . '/zetacomponents/authentication-database-tiein/src/options/database_options.php',
-        'ezcAuthenticationException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/authentication_exception.php',
-        'ezcAuthenticationFilter' => __DIR__ . '/..' . '/zetacomponents/authentication/src/interfaces/authentication_filter.php',
-        'ezcAuthenticationFilterOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/filter_options.php',
-        'ezcAuthenticationGmpLibrary' => __DIR__ . '/..' . '/zetacomponents/authentication/src/math/gmp_library.php',
-        'ezcAuthenticationGroupException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/group_exception.php',
-        'ezcAuthenticationGroupFilter' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/group/group_filter.php',
-        'ezcAuthenticationGroupOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/group_options.php',
-        'ezcAuthenticationHtpasswdFilter' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/htpasswd/htpasswd_filter.php',
-        'ezcAuthenticationHtpasswdOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/htpasswd_options.php',
-        'ezcAuthenticationIdCredentials' => __DIR__ . '/..' . '/zetacomponents/authentication/src/credentials/id_credentials.php',
-        'ezcAuthenticationLdapException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/ldap_exception.php',
-        'ezcAuthenticationLdapFilter' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/ldap/ldap_filter.php',
-        'ezcAuthenticationLdapInfo' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/ldap/ldap_info.php',
-        'ezcAuthenticationLdapOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/ldap_options.php',
-        'ezcAuthenticationMath' => __DIR__ . '/..' . '/zetacomponents/authentication/src/math/math.php',
-        'ezcAuthenticationOpenidAssociation' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/openid/openid_association.php',
-        'ezcAuthenticationOpenidConnectionException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/openid_connection_exception.php',
-        'ezcAuthenticationOpenidDbStore' => __DIR__ . '/..' . '/zetacomponents/authentication-database-tiein/src/filters/openid/openid_db_store.php',
-        'ezcAuthenticationOpenidDbStoreOptions' => __DIR__ . '/..' . '/zetacomponents/authentication-database-tiein/src/options/openid_db_store_options.php',
-        'ezcAuthenticationOpenidException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/openid_exception.php',
-        'ezcAuthenticationOpenidFileStore' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/openid/openid_file_store.php',
-        'ezcAuthenticationOpenidFileStoreOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/openid_file_store_options.php',
-        'ezcAuthenticationOpenidFilter' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/openid/openid_filter.php',
-        'ezcAuthenticationOpenidModeNotSupportedException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/openid_mode_exception.php',
-        'ezcAuthenticationOpenidOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/openid_options.php',
-        'ezcAuthenticationOpenidRedirectException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/openid_redirect_exception.php',
-        'ezcAuthenticationOpenidStore' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/openid/openid_store.php',
-        'ezcAuthenticationOpenidStoreOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/openid_store_options.php',
-        'ezcAuthenticationOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/authentication_options.php',
-        'ezcAuthenticationPasswordCredentials' => __DIR__ . '/..' . '/zetacomponents/authentication/src/credentials/password_credentials.php',
-        'ezcAuthenticationSession' => __DIR__ . '/..' . '/zetacomponents/authentication/src/session/authentication_session.php',
-        'ezcAuthenticationSessionOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/session_options.php',
-        'ezcAuthenticationStatus' => __DIR__ . '/..' . '/zetacomponents/authentication/src/status/authentication_status.php',
-        'ezcAuthenticationTokenFilter' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/token/token_filter.php',
-        'ezcAuthenticationTokenOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/token_options.php',
-        'ezcAuthenticationTypekeyException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/typekey_exception.php',
-        'ezcAuthenticationTypekeyFilter' => __DIR__ . '/..' . '/zetacomponents/authentication/src/filters/typekey/typekey_filter.php',
-        'ezcAuthenticationTypekeyOptions' => __DIR__ . '/..' . '/zetacomponents/authentication/src/options/typekey_options.php',
-        'ezcAuthenticationTypekeyPublicKeysInvalidException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/typekey_invalid_exception.php',
-        'ezcAuthenticationTypekeyPublicKeysMissingException' => __DIR__ . '/..' . '/zetacomponents/authentication/src/exceptions/typekey_missing_exception.php',
-        'ezcAuthenticationUrl' => __DIR__ . '/..' . '/zetacomponents/authentication/src/url/url.php',
-        'ezcBase' => __DIR__ . '/..' . '/zetacomponents/base/src/base.php',
-        'ezcBaseAutoloadException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/autoload.php',
-        'ezcBaseAutoloadOptions' => __DIR__ . '/..' . '/zetacomponents/base/src/options/autoload.php',
-        'ezcBaseConfigurationInitializer' => __DIR__ . '/..' . '/zetacomponents/base/src/interfaces/configuration_initializer.php',
-        'ezcBaseDoubleClassRepositoryPrefixException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/double_class_repository_prefix.php',
-        'ezcBaseException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/exception.php',
-        'ezcBaseExportable' => __DIR__ . '/..' . '/zetacomponents/base/src/interfaces/exportable.php',
-        'ezcBaseExtensionNotFoundException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/extension_not_found.php',
-        'ezcBaseFeatures' => __DIR__ . '/..' . '/zetacomponents/base/src/features.php',
-        'ezcBaseFile' => __DIR__ . '/..' . '/zetacomponents/base/src/file.php',
-        'ezcBaseFileException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/file_exception.php',
-        'ezcBaseFileFindContext' => __DIR__ . '/..' . '/zetacomponents/base/src/structs/file_find_context.php',
-        'ezcBaseFileIoException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/file_io.php',
-        'ezcBaseFileNotFoundException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/file_not_found.php',
-        'ezcBaseFilePermissionException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/file_permission.php',
-        'ezcBaseFunctionalityNotSupportedException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/functionality_not_supported.php',
-        'ezcBaseInit' => __DIR__ . '/..' . '/zetacomponents/base/src/init.php',
-        'ezcBaseInitCallbackConfiguredException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/init_callback_configured.php',
-        'ezcBaseInitInvalidCallbackClassException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/invalid_callback_class.php',
-        'ezcBaseInvalidParentClassException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/invalid_parent_class.php',
-        'ezcBaseMetaData' => __DIR__ . '/..' . '/zetacomponents/base/src/metadata.php',
-        'ezcBaseMetaDataPearReader' => __DIR__ . '/..' . '/zetacomponents/base/src/metadata/pear.php',
-        'ezcBaseMetaDataTarballReader' => __DIR__ . '/..' . '/zetacomponents/base/src/metadata/tarball.php',
-        'ezcBaseOptions' => __DIR__ . '/..' . '/zetacomponents/base/src/options.php',
-        'ezcBasePersistable' => __DIR__ . '/..' . '/zetacomponents/base/src/interfaces/persistable.php',
-        'ezcBasePropertyNotFoundException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/property_not_found.php',
-        'ezcBasePropertyPermissionException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/property_permission.php',
-        'ezcBaseRepositoryDirectory' => __DIR__ . '/..' . '/zetacomponents/base/src/structs/repository_directory.php',
-        'ezcBaseSettingNotFoundException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/setting_not_found.php',
-        'ezcBaseSettingValueException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/setting_value.php',
-        'ezcBaseStruct' => __DIR__ . '/..' . '/zetacomponents/base/src/struct.php',
-        'ezcBaseValueException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/value.php',
-        'ezcBaseWhateverException' => __DIR__ . '/..' . '/zetacomponents/base/src/exceptions/whatever.php',
-        'ezcCacheApcBackend' => __DIR__ . '/..' . '/zetacomponents/cache/src/backends/apc/apc_backend.php',
-        'ezcCacheApcException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/apc_exception.php',
-        'ezcCacheException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/exception.php',
-        'ezcCacheInvalidDataException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/invalid_data.php',
-        'ezcCacheInvalidIdException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/invalid_id.php',
-        'ezcCacheInvalidKeyException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/invalid_key.php',
-        'ezcCacheInvalidMetaDataException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/invalid_meta_data.php',
-        'ezcCacheInvalidStorageClassException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/invalid_storage_class.php',
-        'ezcCacheManager' => __DIR__ . '/..' . '/zetacomponents/cache/src/manager.php',
-        'ezcCacheMemcacheBackend' => __DIR__ . '/..' . '/zetacomponents/cache/src/backends/memcache/memcache_backend.php',
-        'ezcCacheMemcacheException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/memcache_exception.php',
-        'ezcCacheMemoryBackend' => __DIR__ . '/..' . '/zetacomponents/cache/src/backends/memory_backend.php',
-        'ezcCacheMemoryVarStruct' => __DIR__ . '/..' . '/zetacomponents/cache/src/structs/memory_var.php',
-        'ezcCacheStack' => __DIR__ . '/..' . '/zetacomponents/cache/src/stack.php',
-        'ezcCacheStackBaseMetaData' => __DIR__ . '/..' . '/zetacomponents/cache/src/interfaces/base_meta_data.php',
-        'ezcCacheStackBaseReplacementStrategy' => __DIR__ . '/..' . '/zetacomponents/cache/src/interfaces/base_replacement_strategy.php',
-        'ezcCacheStackConfigurator' => __DIR__ . '/..' . '/zetacomponents/cache/src/interfaces/stack_configurator.php',
-        'ezcCacheStackIdAlreadyUsedException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/stack_id_already_used.php',
-        'ezcCacheStackLfuMetaData' => __DIR__ . '/..' . '/zetacomponents/cache/src/stack/lfu_meta_data.php',
-        'ezcCacheStackLfuReplacementStrategy' => __DIR__ . '/..' . '/zetacomponents/cache/src/replacement_strategies/lfu.php',
-        'ezcCacheStackLruMetaData' => __DIR__ . '/..' . '/zetacomponents/cache/src/stack/lru_meta_data.php',
-        'ezcCacheStackLruReplacementStrategy' => __DIR__ . '/..' . '/zetacomponents/cache/src/replacement_strategies/lru.php',
-        'ezcCacheStackMetaData' => __DIR__ . '/..' . '/zetacomponents/cache/src/interfaces/meta_data.php',
-        'ezcCacheStackMetaDataStorage' => __DIR__ . '/..' . '/zetacomponents/cache/src/interfaces/meta_data_storage.php',
-        'ezcCacheStackOptions' => __DIR__ . '/..' . '/zetacomponents/cache/src/options/stack.php',
-        'ezcCacheStackReplacementStrategy' => __DIR__ . '/..' . '/zetacomponents/cache/src/interfaces/replacement_strategy.php',
-        'ezcCacheStackStorageConfiguration' => __DIR__ . '/..' . '/zetacomponents/cache/src/stack/storage_configuration.php',
-        'ezcCacheStackStorageUsedTwiceException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/stack_storage_used_twice.php',
-        'ezcCacheStackUnderflowException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/stack_underflow.php',
-        'ezcCacheStackableStorage' => __DIR__ . '/..' . '/zetacomponents/cache/src/interfaces/stackable_storage.php',
-        'ezcCacheStorage' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage.php',
-        'ezcCacheStorageApc' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/apc.php',
-        'ezcCacheStorageApcOptions' => __DIR__ . '/..' . '/zetacomponents/cache/src/options/storage_apc.php',
-        'ezcCacheStorageApcPlain' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/apc/plain.php',
-        'ezcCacheStorageFile' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/file.php',
-        'ezcCacheStorageFileApcArray' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/apc/apc_array.php',
-        'ezcCacheStorageFileApcArrayDataStruct' => __DIR__ . '/..' . '/zetacomponents/cache/src/structs/file_apc_array_data.php',
-        'ezcCacheStorageFileApcArrayOptions' => __DIR__ . '/..' . '/zetacomponents/cache/src/options/storage_apc_array.php',
-        'ezcCacheStorageFileArray' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/file/array.php',
-        'ezcCacheStorageFileEvalArray' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/file/eval_array.php',
-        'ezcCacheStorageFileObject' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/file/object.php',
-        'ezcCacheStorageFileOptions' => __DIR__ . '/..' . '/zetacomponents/cache/src/options/storage_file.php',
-        'ezcCacheStorageFilePlain' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/file/plain.php',
-        'ezcCacheStorageMemcache' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/memcache.php',
-        'ezcCacheStorageMemcacheOptions' => __DIR__ . '/..' . '/zetacomponents/cache/src/options/storage_memcache.php',
-        'ezcCacheStorageMemcachePlain' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/memcache/plain.php',
-        'ezcCacheStorageMemory' => __DIR__ . '/..' . '/zetacomponents/cache/src/storage/memory.php',
-        'ezcCacheStorageMemoryDataStruct' => __DIR__ . '/..' . '/zetacomponents/cache/src/structs/memory_data.php',
-        'ezcCacheStorageMemoryRegisterStruct' => __DIR__ . '/..' . '/zetacomponents/cache/src/structs/memory_register.php',
-        'ezcCacheStorageOptions' => __DIR__ . '/..' . '/zetacomponents/cache/src/options/storage.php',
-        'ezcCacheUsedLocationException' => __DIR__ . '/..' . '/zetacomponents/cache/src/exceptions/used_location.php',
-        'ezcConfiguration' => __DIR__ . '/..' . '/zetacomponents/configuration/src/configuration.php',
-        'ezcConfigurationArrayReader' => __DIR__ . '/..' . '/zetacomponents/configuration/src/array/array_reader.php',
-        'ezcConfigurationArrayWriter' => __DIR__ . '/..' . '/zetacomponents/configuration/src/array/array_writer.php',
-        'ezcConfigurationException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/exception.php',
-        'ezcConfigurationFileReader' => __DIR__ . '/..' . '/zetacomponents/configuration/src/file_reader.php',
-        'ezcConfigurationFileWriter' => __DIR__ . '/..' . '/zetacomponents/configuration/src/file_writer.php',
-        'ezcConfigurationGroupExistsAlreadyException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/group_exists_already.php',
-        'ezcConfigurationIniItem' => __DIR__ . '/..' . '/zetacomponents/configuration/src/structs/ini_item.php',
-        'ezcConfigurationIniParser' => __DIR__ . '/..' . '/zetacomponents/configuration/src/ini/ini_parser.php',
-        'ezcConfigurationIniReader' => __DIR__ . '/..' . '/zetacomponents/configuration/src/ini/ini_reader.php',
-        'ezcConfigurationIniWriter' => __DIR__ . '/..' . '/zetacomponents/configuration/src/ini/ini_writer.php',
-        'ezcConfigurationInvalidReaderClassException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/invalid_reader_class.php',
-        'ezcConfigurationInvalidSuffixException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/invalid_suffix.php',
-        'ezcConfigurationManager' => __DIR__ . '/..' . '/zetacomponents/configuration/src/configuration_manager.php',
-        'ezcConfigurationManagerNotInitializedException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/manager_no_init.php',
-        'ezcConfigurationNoConfigException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/no_config.php',
-        'ezcConfigurationNoConfigObjectException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/no_config_object.php',
-        'ezcConfigurationParseErrorException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/parse_error.php',
-        'ezcConfigurationReadFailedException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/read_failed.php',
-        'ezcConfigurationReader' => __DIR__ . '/..' . '/zetacomponents/configuration/src/interfaces/reader.php',
-        'ezcConfigurationSettingWrongTypeException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/setting_wrong_type.php',
-        'ezcConfigurationSettingnameNotStringException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/settingname_not_string.php',
-        'ezcConfigurationUnknownConfigException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/unknown_config.php',
-        'ezcConfigurationUnknownGroupException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/unknown_group.php',
-        'ezcConfigurationUnknownSettingException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/unknown_setting.php',
-        'ezcConfigurationValidationItem' => __DIR__ . '/..' . '/zetacomponents/configuration/src/structs/validation_item.php',
-        'ezcConfigurationValidationResult' => __DIR__ . '/..' . '/zetacomponents/configuration/src/validation_result.php',
-        'ezcConfigurationWriteFailedException' => __DIR__ . '/..' . '/zetacomponents/configuration/src/exceptions/write_failed.php',
-        'ezcConfigurationWriter' => __DIR__ . '/..' . '/zetacomponents/configuration/src/interfaces/writer.php',
-        'ezcConsoleArgument' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/input/argument.php',
-        'ezcConsoleArgumentAlreadyRegisteredException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/argument_already_registered.php',
-        'ezcConsoleArgumentException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/argument.php',
-        'ezcConsoleArgumentMandatoryViolationException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/argument_mandatory_violation.php',
-        'ezcConsoleArgumentTypeViolationException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/argument_type_violation.php',
-        'ezcConsoleArguments' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/input/arguments.php',
-        'ezcConsoleDialog' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/interfaces/dialog.php',
-        'ezcConsoleDialogAbortException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/dialog_abort.php',
-        'ezcConsoleDialogOptions' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/options/dialog.php',
-        'ezcConsoleDialogValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/interfaces/dialog_validator.php',
-        'ezcConsoleDialogViewer' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/dialog_viewer.php',
-        'ezcConsoleException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/exception.php',
-        'ezcConsoleInput' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/input.php',
-        'ezcConsoleInputHelpGenerator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/interfaces/input_help_generator.php',
-        'ezcConsoleInputStandardHelpGenerator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/input/help_generators/standard.php',
-        'ezcConsoleInputValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/interfaces/input_validator.php',
-        'ezcConsoleInvalidOptionNameException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/invalid_option_name.php',
-        'ezcConsoleInvalidOutputTargetException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/invalid_output_target.php',
-        'ezcConsoleMenuDialog' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/dialog/menu_dialog.php',
-        'ezcConsoleMenuDialogDefaultValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/dialog/validators/menu_dialog_default.php',
-        'ezcConsoleMenuDialogOptions' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/options/menu_dialog.php',
-        'ezcConsoleMenuDialogValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/interfaces/menu_dialog_validator.php',
-        'ezcConsoleNoPositionStoredException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/no_position_stored.php',
-        'ezcConsoleNoValidDialogResultException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/no_valid_dialog_result.php',
-        'ezcConsoleOption' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/input/option.php',
-        'ezcConsoleOptionAlreadyRegisteredException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_already_registered.php',
-        'ezcConsoleOptionArgumentsViolationException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_arguments_violation.php',
-        'ezcConsoleOptionDependencyViolationException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_dependency_violation.php',
-        'ezcConsoleOptionException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option.php',
-        'ezcConsoleOptionExclusionViolationException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_exclusion_violation.php',
-        'ezcConsoleOptionMandatoryViolationException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_mandatory_violation.php',
-        'ezcConsoleOptionMissingValueException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_missing_value.php',
-        'ezcConsoleOptionNoAliasException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_no_alias.php',
-        'ezcConsoleOptionNotExistsException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_not_exists.php',
-        'ezcConsoleOptionRule' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/structs/option_rule.php',
-        'ezcConsoleOptionStringNotWellformedException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_string_not_wellformed.php',
-        'ezcConsoleOptionTooManyValuesException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_too_many_values.php',
-        'ezcConsoleOptionTypeViolationException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/option_type_violation.php',
-        'ezcConsoleOutput' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/output.php',
-        'ezcConsoleOutputFormat' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/structs/output_format.php',
-        'ezcConsoleOutputFormats' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/structs/output_formats.php',
-        'ezcConsoleOutputOptions' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/options/output.php',
-        'ezcConsoleProgressMonitor' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/progressmonitor.php',
-        'ezcConsoleProgressMonitorOptions' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/options/progressmonitor.php',
-        'ezcConsoleProgressbar' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/progressbar.php',
-        'ezcConsoleProgressbarOptions' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/options/progressbar.php',
-        'ezcConsoleQuestionDialog' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/dialog/question_dialog.php',
-        'ezcConsoleQuestionDialogCollectionValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/dialog/validators/question_dialog_collection.php',
-        'ezcConsoleQuestionDialogMappingValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/dialog/validators/question_dialog_mapping.php',
-        'ezcConsoleQuestionDialogOptions' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/options/question_dialog.php',
-        'ezcConsoleQuestionDialogRegexValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/dialog/validators/question_dialog_regex.php',
-        'ezcConsoleQuestionDialogTypeValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/dialog/validators/question_dialog_type.php',
-        'ezcConsoleQuestionDialogValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/interfaces/question_dialog_validator.php',
-        'ezcConsoleStandardInputValidator' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/input/validators/standard.php',
-        'ezcConsoleStatusbar' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/statusbar.php',
-        'ezcConsoleStatusbarOptions' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/options/statusbar.php',
-        'ezcConsoleStringTool' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/tools/string.php',
-        'ezcConsoleTable' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/table.php',
-        'ezcConsoleTableCell' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/table/cell.php',
-        'ezcConsoleTableOptions' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/options/table.php',
-        'ezcConsoleTableRow' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/table/row.php',
-        'ezcConsoleTooManyArgumentsException' => __DIR__ . '/..' . '/zetacomponents/console-tools/src/exceptions/argument_too_many.php',
-        'ezcDbException' => __DIR__ . '/..' . '/zetacomponents/database/src/exceptions/exception.php',
-        'ezcDbFactory' => __DIR__ . '/..' . '/zetacomponents/database/src/factory.php',
-        'ezcDbHandler' => __DIR__ . '/..' . '/zetacomponents/database/src/handler.php',
-        'ezcDbHandlerMssql' => __DIR__ . '/..' . '/zetacomponents/database/src/handlers/mssql.php',
-        'ezcDbHandlerMysql' => __DIR__ . '/..' . '/zetacomponents/database/src/handlers/mysql.php',
-        'ezcDbHandlerNotFoundException' => __DIR__ . '/..' . '/zetacomponents/database/src/exceptions/handler_not_found.php',
-        'ezcDbHandlerOracle' => __DIR__ . '/..' . '/zetacomponents/database/src/handlers/oracle.php',
-        'ezcDbHandlerPgsql' => __DIR__ . '/..' . '/zetacomponents/database/src/handlers/pgsql.php',
-        'ezcDbHandlerSqlite' => __DIR__ . '/..' . '/zetacomponents/database/src/handlers/sqlite.php',
-        'ezcDbInstance' => __DIR__ . '/..' . '/zetacomponents/database/src/instance.php',
-        'ezcDbMissingParameterException' => __DIR__ . '/..' . '/zetacomponents/database/src/exceptions/missing_parameter.php',
-        'ezcDbMssqlOptions' => __DIR__ . '/..' . '/zetacomponents/database/src/options/identifiers.php',
-        'ezcDbTransactionException' => __DIR__ . '/..' . '/zetacomponents/database/src/exceptions/transaction.php',
-        'ezcDbUtilities' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/utilities.php',
-        'ezcDbUtilitiesMysql' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/utilities_mysql.php',
-        'ezcDbUtilitiesOracle' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/utilities_oracle.php',
-        'ezcDbUtilitiesPgsql' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/utilities_pgsql.php',
-        'ezcDbUtilitiesSqlite' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/utilities_sqlite.php',
-        'ezcDebug' => __DIR__ . '/..' . '/zetacomponents/debug/src/debug.php',
-        'ezcDebugException' => __DIR__ . '/..' . '/zetacomponents/debug/src/exceptions/exception.php',
-        'ezcDebugHtmlFormatter' => __DIR__ . '/..' . '/zetacomponents/debug/src/formatters/html_formatter.php',
-        'ezcDebugMemoryWriter' => __DIR__ . '/..' . '/zetacomponents/debug/src/writers/memory_writer.php',
-        'ezcDebugOperationNotPermittedException' => __DIR__ . '/..' . '/zetacomponents/debug/src/exceptions/operation_not_permitted.php',
-        'ezcDebugOptions' => __DIR__ . '/..' . '/zetacomponents/debug/src/options.php',
-        'ezcDebugOutputFormatter' => __DIR__ . '/..' . '/zetacomponents/debug/src/interfaces/formatter.php',
-        'ezcDebugPhpStacktraceIterator' => __DIR__ . '/..' . '/zetacomponents/debug/src/stacktrace/php_iterator.php',
-        'ezcDebugStacktraceIterator' => __DIR__ . '/..' . '/zetacomponents/debug/src/interfaces/stacktrace_iterator.php',
-        'ezcDebugStructure' => __DIR__ . '/..' . '/zetacomponents/debug/src/structs/debug_structure.php',
-        'ezcDebugSwitchTimerStruct' => __DIR__ . '/..' . '/zetacomponents/debug/src/structs/switch_timer.php',
-        'ezcDebugTimer' => __DIR__ . '/..' . '/zetacomponents/debug/src/debug_timer.php',
-        'ezcDebugTimerStruct' => __DIR__ . '/..' . '/zetacomponents/debug/src/structs/timer.php',
-        'ezcDebugVariableDumpTool' => __DIR__ . '/..' . '/zetacomponents/debug/src/tools/dump.php',
-        'ezcDebugXdebugStacktraceIterator' => __DIR__ . '/..' . '/zetacomponents/debug/src/stacktrace/xdebug_iterator.php',
-        'ezcFeed' => __DIR__ . '/..' . '/zetacomponents/feed/src/feed.php',
-        'ezcFeedAtLeastOneItemDataRequiredException' => __DIR__ . '/..' . '/zetacomponents/feed/src/exceptions/one_item_data_required.php',
-        'ezcFeedAtom' => __DIR__ . '/..' . '/zetacomponents/feed/src/processors/atom.php',
-        'ezcFeedCategoryElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/category.php',
-        'ezcFeedCloudElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/cloud.php',
-        'ezcFeedContentElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/content.php',
-        'ezcFeedContentModule' => __DIR__ . '/..' . '/zetacomponents/feed/src/modules/content_module.php',
-        'ezcFeedCreativeCommonsModule' => __DIR__ . '/..' . '/zetacomponents/feed/src/modules/creativecommons_module.php',
-        'ezcFeedDateElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/date.php',
-        'ezcFeedDublinCoreModule' => __DIR__ . '/..' . '/zetacomponents/feed/src/modules/dublincore_module.php',
-        'ezcFeedElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/interfaces/element.php',
-        'ezcFeedEnclosureElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/enclosure.php',
-        'ezcFeedEntryElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/entry.php',
-        'ezcFeedException' => __DIR__ . '/..' . '/zetacomponents/feed/src/exceptions/exception.php',
-        'ezcFeedGeneratorElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/generator.php',
-        'ezcFeedGeoModule' => __DIR__ . '/..' . '/zetacomponents/feed/src/modules/geo_module.php',
-        'ezcFeedGeoRssModule' => __DIR__ . '/..' . '/zetacomponents/feed/src/modules/georss_module.php',
-        'ezcFeedITunesModule' => __DIR__ . '/..' . '/zetacomponents/feed/src/modules/itunes_module.php',
-        'ezcFeedIdElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/id.php',
-        'ezcFeedImageElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/image.php',
-        'ezcFeedLinkElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/link.php',
-        'ezcFeedModule' => __DIR__ . '/..' . '/zetacomponents/feed/src/interfaces/module.php',
-        'ezcFeedOnlyOneValueAllowedException' => __DIR__ . '/..' . '/zetacomponents/feed/src/exceptions/only_one_value_allowed.php',
-        'ezcFeedParseErrorException' => __DIR__ . '/..' . '/zetacomponents/feed/src/exceptions/parse_error.php',
-        'ezcFeedParser' => __DIR__ . '/..' . '/zetacomponents/feed/src/interfaces/parser.php',
-        'ezcFeedPersonElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/person.php',
-        'ezcFeedProcessor' => __DIR__ . '/..' . '/zetacomponents/feed/src/interfaces/processor.php',
-        'ezcFeedRequiredMetaDataMissingException' => __DIR__ . '/..' . '/zetacomponents/feed/src/exceptions/meta_data_missing.php',
-        'ezcFeedRss1' => __DIR__ . '/..' . '/zetacomponents/feed/src/processors/rss1.php',
-        'ezcFeedRss2' => __DIR__ . '/..' . '/zetacomponents/feed/src/processors/rss2.php',
-        'ezcFeedSkipDaysElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/skip_days.php',
-        'ezcFeedSkipHoursElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/skip_hours.php',
-        'ezcFeedSourceElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/source.php',
-        'ezcFeedTextElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/text.php',
-        'ezcFeedTextInputElement' => __DIR__ . '/..' . '/zetacomponents/feed/src/structs/text_input.php',
-        'ezcFeedUndefinedModuleException' => __DIR__ . '/..' . '/zetacomponents/feed/src/exceptions/undefined_module.php',
-        'ezcFeedUnsupportedElementException' => __DIR__ . '/..' . '/zetacomponents/feed/src/exceptions/unsupported_element.php',
-        'ezcFeedUnsupportedModuleException' => __DIR__ . '/..' . '/zetacomponents/feed/src/exceptions/unsupported_module.php',
-        'ezcFeedUnsupportedTypeException' => __DIR__ . '/..' . '/zetacomponents/feed/src/exceptions/unsupported_type.php',
-        'ezcImageAnalyzer' => __DIR__ . '/..' . '/zetacomponents/image-analysis/src/analyzer.php',
-        'ezcImageAnalyzerData' => __DIR__ . '/..' . '/zetacomponents/image-analysis/src/structs/analyzer_data.php',
-        'ezcImageAnalyzerException' => __DIR__ . '/..' . '/zetacomponents/image-analysis/src/exceptions/exception.php',
-        'ezcImageAnalyzerFileNotProcessableException' => __DIR__ . '/..' . '/zetacomponents/image-analysis/src/exceptions/file_not_processable.php',
-        'ezcImageAnalyzerHandler' => __DIR__ . '/..' . '/zetacomponents/image-analysis/src/interfaces/handler.php',
-        'ezcImageAnalyzerImagemagickHandler' => __DIR__ . '/..' . '/zetacomponents/image-analysis/src/handlers/imagemagick.php',
-        'ezcImageAnalyzerInvalidHandlerException' => __DIR__ . '/..' . '/zetacomponents/image-analysis/src/exceptions/invalid_handler.php',
-        'ezcImageAnalyzerPhpHandler' => __DIR__ . '/..' . '/zetacomponents/image-analysis/src/handlers/php.php',
-        'ezcImageColorspaceFilters' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/interfaces/colorspace.php',
-        'ezcImageConverter' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/converter.php',
-        'ezcImageConverterSettings' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/structs/converter_settings.php',
-        'ezcImageEffectFilters' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/interfaces/effect.php',
-        'ezcImageException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/exception.php',
-        'ezcImageFileNameInvalidException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/file_name_invalid.php',
-        'ezcImageFileNotProcessableException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/file_not_processable.php',
-        'ezcImageFilter' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/structs/filter.php',
-        'ezcImageFilterFailedException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/filter_failed.php',
-        'ezcImageFilterNotAvailableException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/filter_not_available.php',
-        'ezcImageGdBaseHandler' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/handlers/gd_base.php',
-        'ezcImageGdHandler' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/handlers/gd.php',
-        'ezcImageGeometryFilters' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/interfaces/geometry.php',
-        'ezcImageHandler' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/interfaces/handler.php',
-        'ezcImageHandlerNotAvailableException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/handler_not_available.php',
-        'ezcImageHandlerSettings' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/structs/handler_settings.php',
-        'ezcImageHandlerSettingsInvalidException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/handler_settings_invalid.php',
-        'ezcImageImagemagickBaseHandler' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/handlers/imagemagick_base.php',
-        'ezcImageImagemagickHandler' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/handlers/imagemagick.php',
-        'ezcImageInvalidFilterParameterException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/invalid_filter_parameter.php',
-        'ezcImageInvalidReferenceException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/invalid_reference.php',
-        'ezcImageMethodcallHandler' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/interfaces/methodcall_handler.php',
-        'ezcImageMimeTypeUnsupportedException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/mime_type_unsupported.php',
-        'ezcImageMissingFilterParameterException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/missing_filter_parameter.php',
-        'ezcImageRotateFilters' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/interfaces/rotate.php',
-        'ezcImageSaveOptions' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/options/save_options.php',
-        'ezcImageThumbnailFilters' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/interfaces/thumbnail.php',
-        'ezcImageTransformation' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/transformation.php',
-        'ezcImageTransformationAlreadyExistsException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/transformation_already_exists.php',
-        'ezcImageTransformationException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/transformation.php',
-        'ezcImageTransformationNotAvailableException' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/exceptions/transformation_not_available.php',
-        'ezcImageWatermarkFilters' => __DIR__ . '/..' . '/zetacomponents/image-conversion/src/interfaces/watermark.php',
-        'ezcLog' => __DIR__ . '/..' . '/zetacomponents/event-log/src/log.php',
-        'ezcLogContext' => __DIR__ . '/..' . '/zetacomponents/event-log/src/context.php',
-        'ezcLogEntry' => __DIR__ . '/..' . '/zetacomponents/event-log/src/structs/log_entry.php',
-        'ezcLogFileWriter' => __DIR__ . '/..' . '/zetacomponents/event-log/src/writers/writer_file.php',
-        'ezcLogFilter' => __DIR__ . '/..' . '/zetacomponents/event-log/src/structs/log_filter.php',
-        'ezcLogFilterRule' => __DIR__ . '/..' . '/zetacomponents/event-log/src/mapper/filter_rule.php',
-        'ezcLogFilterSet' => __DIR__ . '/..' . '/zetacomponents/event-log/src/mapper/filterset.php',
-        'ezcLogMapper' => __DIR__ . '/..' . '/zetacomponents/event-log/src/interfaces/mapper.php',
-        'ezcLogMessage' => __DIR__ . '/..' . '/zetacomponents/event-log/src/log_message.php',
-        'ezcLogStackWriter' => __DIR__ . '/..' . '/zetacomponents/event-log/src/writers/writer_stack.php',
-        'ezcLogSyslogWriter' => __DIR__ . '/..' . '/zetacomponents/event-log/src/writers/writer_syslog.php',
-        'ezcLogUnixFileWriter' => __DIR__ . '/..' . '/zetacomponents/event-log/src/writers/writer_unix_file.php',
-        'ezcLogWriter' => __DIR__ . '/..' . '/zetacomponents/event-log/src/interfaces/writer.php',
-        'ezcLogWriterException' => __DIR__ . '/..' . '/zetacomponents/event-log/src/exceptions/writer_exception.php',
-        'ezcLogWrongSeverityException' => __DIR__ . '/..' . '/zetacomponents/event-log/src/exceptions/wrong_severity.php',
-        'ezcMail' => __DIR__ . '/..' . '/zetacomponents/mail/src/mail.php',
-        'ezcMailAddress' => __DIR__ . '/..' . '/zetacomponents/mail/src/structs/mail_address.php',
-        'ezcMailCharsetConverter' => __DIR__ . '/..' . '/zetacomponents/mail/src/internal/charset_convert.php',
-        'ezcMailComposer' => __DIR__ . '/..' . '/zetacomponents/mail/src/composer.php',
-        'ezcMailComposerOptions' => __DIR__ . '/..' . '/zetacomponents/mail/src/options/composer_options.php',
-        'ezcMailContentDispositionHeader' => __DIR__ . '/..' . '/zetacomponents/mail/src/structs/content_disposition_header.php',
-        'ezcMailDeliveryStatus' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/delivery_status.php',
-        'ezcMailDeliveryStatusParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/delivery_status_parser.php',
-        'ezcMailException' => __DIR__ . '/..' . '/zetacomponents/mail/src/exceptions/mail_exception.php',
-        'ezcMailFile' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/fileparts/disk_file.php',
-        'ezcMailFileParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/file_parser.php',
-        'ezcMailFilePart' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/file.php',
-        'ezcMailFileSet' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/file/file_set.php',
-        'ezcMailHeaderFolder' => __DIR__ . '/..' . '/zetacomponents/mail/src/internal/header_folder.php',
-        'ezcMailHeadersHolder' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/headers_holder.php',
-        'ezcMailImapSet' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/imap/imap_set.php',
-        'ezcMailImapSetOptions' => __DIR__ . '/..' . '/zetacomponents/mail/src/options/imap_set_options.php',
-        'ezcMailImapTransport' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/imap/imap_transport.php',
-        'ezcMailImapTransportOptions' => __DIR__ . '/..' . '/zetacomponents/mail/src/options/imap_options.php',
-        'ezcMailInvalidLimitException' => __DIR__ . '/..' . '/zetacomponents/mail/src/exceptions/invalid_limit.php',
-        'ezcMailMboxSet' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/mbox/mbox_set.php',
-        'ezcMailMboxTransport' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/mbox/mbox_transport.php',
-        'ezcMailMtaTransport' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/mta/mta_transport.php',
-        'ezcMailMultipart' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/multipart.php',
-        'ezcMailMultipartAlternative' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/multiparts/multipart_alternative.php',
-        'ezcMailMultipartAlternativeParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/multipart_alternative_parser.php',
-        'ezcMailMultipartDigest' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/multiparts/multipart_digest.php',
-        'ezcMailMultipartDigestParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/multipart_digest_parser.php',
-        'ezcMailMultipartMixed' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/multiparts/multipart_mixed.php',
-        'ezcMailMultipartMixedParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/multipart_mixed_parser.php',
-        'ezcMailMultipartParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/multipart_parser.php',
-        'ezcMailMultipartRelated' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/multiparts/multipart_related.php',
-        'ezcMailMultipartRelatedParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/multipart_related_parser.php',
-        'ezcMailMultipartReport' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/multiparts/multipart_report.php',
-        'ezcMailMultipartReportParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/multipart_report_parser.php',
-        'ezcMailNoSuchMessageException' => __DIR__ . '/..' . '/zetacomponents/mail/src/exceptions/no_such_message.php',
-        'ezcMailOffsetOutOfRangeException' => __DIR__ . '/..' . '/zetacomponents/mail/src/exceptions/offset_out_of_range.php',
-        'ezcMailOptions' => __DIR__ . '/..' . '/zetacomponents/mail/src/options/mail_options.php',
-        'ezcMailParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parser.php',
-        'ezcMailParserOptions' => __DIR__ . '/..' . '/zetacomponents/mail/src/options/parser_options.php',
-        'ezcMailParserSet' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/interfaces/parser_set.php',
-        'ezcMailParserShutdownHandler' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/shutdown_handler.php',
-        'ezcMailPart' => __DIR__ . '/..' . '/zetacomponents/mail/src/interfaces/part.php',
-        'ezcMailPartParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/interfaces/part_parser.php',
-        'ezcMailPartWalkContext' => __DIR__ . '/..' . '/zetacomponents/mail/src/structs/walk_context.php',
-        'ezcMailPop3Set' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/pop3/pop3_set.php',
-        'ezcMailPop3Transport' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/pop3/pop3_transport.php',
-        'ezcMailPop3TransportOptions' => __DIR__ . '/..' . '/zetacomponents/mail/src/options/pop3_options.php',
-        'ezcMailRfc2231Implementation' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/rfc2231_implementation.php',
-        'ezcMailRfc822Digest' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/rfc822_digest.php',
-        'ezcMailRfc822DigestParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/rfc822_digest_parser.php',
-        'ezcMailRfc822Parser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/rfc822_parser.php',
-        'ezcMailSmtpTransport' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/smtp/smtp_transport.php',
-        'ezcMailSmtpTransportOptions' => __DIR__ . '/..' . '/zetacomponents/mail/src/options/smtp_options.php',
-        'ezcMailStorageSet' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/storage/storage_set.php',
-        'ezcMailStreamFile' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/fileparts/stream_file.php',
-        'ezcMailText' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/text.php',
-        'ezcMailTextParser' => __DIR__ . '/..' . '/zetacomponents/mail/src/parser/parts/text_parser.php',
-        'ezcMailTools' => __DIR__ . '/..' . '/zetacomponents/mail/src/tools.php',
-        'ezcMailTransport' => __DIR__ . '/..' . '/zetacomponents/mail/src/interfaces/transport.php',
-        'ezcMailTransportConnection' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/transport_connection.php',
-        'ezcMailTransportException' => __DIR__ . '/..' . '/zetacomponents/mail/src/exceptions/transport_exception.php',
-        'ezcMailTransportMta' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/mta/transport_mta.php',
-        'ezcMailTransportOptions' => __DIR__ . '/..' . '/zetacomponents/mail/src/options/transport_options.php',
-        'ezcMailTransportSmtp' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/smtp/transport_smtp.php',
-        'ezcMailTransportSmtpException' => __DIR__ . '/..' . '/zetacomponents/mail/src/exceptions/transport_smtp_exception.php',
-        'ezcMailVariableSet' => __DIR__ . '/..' . '/zetacomponents/mail/src/transports/variable/var_set.php',
-        'ezcMailVirtualFile' => __DIR__ . '/..' . '/zetacomponents/mail/src/parts/fileparts/virtual_file.php',
-        'ezcMvcActionNotFoundException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/action_not_found.php',
-        'ezcMvcAuthenticationFilter' => __DIR__ . '/..' . '/zetacomponents/mvc-authentication-tiein/src/filter.php',
-        'ezcMvcAuthenticationFilterOptions' => __DIR__ . '/..' . '/zetacomponents/mvc-authentication-tiein/src/options/filter-options.php',
-        'ezcMvcCatchAllRoute' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/routes/catchall.php',
-        'ezcMvcConfigurableDispatcher' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/dispatchers/configurable.php',
-        'ezcMvcController' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/controller.php',
-        'ezcMvcControllerException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/controller.php',
-        'ezcMvcDispatcher' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/dispatcher.php',
-        'ezcMvcDispatcherConfiguration' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/dispatcher_configuration.php',
-        'ezcMvcExternalRedirect' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/result_types/external_redirect.php',
-        'ezcMvcFatalErrorLoopException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/fatal_error_loop.php',
-        'ezcMvcFilterDefinition' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/filter_definition.php',
-        'ezcMvcFilterHasNoOptionsException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/filter_has_no_options.php',
-        'ezcMvcGzDeflateResponseFilter' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/response_filters/gzdeflate.php',
-        'ezcMvcGzipResponseFilter' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/response_filters/gzip.php',
-        'ezcMvcHttpRawRequest' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/request_raw_http.php',
-        'ezcMvcHttpRequestParser' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/request_parsers/http.php',
-        'ezcMvcHttpResponseWriter' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/response_writers/http.php',
-        'ezcMvcInfiniteLoopException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/infinite_loop.php',
-        'ezcMvcInternalRedirect' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/internal_redirect.php',
-        'ezcMvcInvalidConfiguration' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/invalid_configuration.php',
-        'ezcMvcInvalidEncodingException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/invalid_encoding.php',
-        'ezcMvcJsonViewHandler' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/view_handlers/json.php',
-        'ezcMvcMissingRouteArgumentException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/missing_route_argument.php',
-        'ezcMvcNamedRouteNotFoundException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/named_route_not_found.php',
-        'ezcMvcNamedRouteNotReversableException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/named_route_not_reversable.php',
-        'ezcMvcNoRoutesException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/no_routes.php',
-        'ezcMvcNoZonesException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/no_zones.php',
-        'ezcMvcPhpViewHandler' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/view_handlers/php.php',
-        'ezcMvcRailsRoute' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/routes/rails.php',
-        'ezcMvcRecodeResponseFilter' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/response_filters/recode.php',
-        'ezcMvcRegexpRoute' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/routes/regexp.php',
-        'ezcMvcRegexpRouteException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/regexp_route.php',
-        'ezcMvcRequest' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/request.php',
-        'ezcMvcRequestAccept' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/request_accept.php',
-        'ezcMvcRequestAuthentication' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/request_authentication.php',
-        'ezcMvcRequestCookie' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/request_cookie.php',
-        'ezcMvcRequestFile' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/request_file.php',
-        'ezcMvcRequestFilter' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/request_filter.php',
-        'ezcMvcRequestParser' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/request_parser.php',
-        'ezcMvcRequestUserAgent' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/request_user_agent.php',
-        'ezcMvcResponse' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/response.php',
-        'ezcMvcResponseFilter' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/response_filter.php',
-        'ezcMvcResponseWriter' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/response_writer.php',
-        'ezcMvcResult' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/result.php',
-        'ezcMvcResultCache' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/result_cache.php',
-        'ezcMvcResultContent' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/result_content.php',
-        'ezcMvcResultContentDisposition' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/result_content_disposition.php',
-        'ezcMvcResultCookie' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/result_cookie.php',
-        'ezcMvcResultFilter' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/result_filter.php',
-        'ezcMvcResultStatusObject' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/result_status_object.php',
-        'ezcMvcResultUnauthorized' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/result_types/unauthorized.php',
-        'ezcMvcReversibleRoute' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/reversed_route.php',
-        'ezcMvcRoute' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/route.php',
-        'ezcMvcRouteNotFoundException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/route_not_found.php',
-        'ezcMvcRouter' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/router.php',
-        'ezcMvcRoutingInformation' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/structs/routing_information.php',
-        'ezcMvcToolsException' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/exceptions/exception.php',
-        'ezcMvcView' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/view.php',
-        'ezcMvcViewHandler' => __DIR__ . '/..' . '/zetacomponents/mvc-tools/src/interfaces/view_handler.php',
-        'ezcPersistentBasicIdentityMap' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/identity_maps/basic.php',
-        'ezcPersistentCacheManager' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/managers/cache_manager.php',
-        'ezcPersistentCodeManager' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/managers/code_manager.php',
-        'ezcPersistentDefinitionManager' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/interfaces/definition_manager.php',
-        'ezcPersistentDefinitionMissingIdPropertyException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/definition_missing_id_property.php',
-        'ezcPersistentDefinitionNotFoundException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/definition_not_found.php',
-        'ezcPersistentDeleteHandler' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/handlers/delete_handler.php',
-        'ezcPersistentDoubleTableMap' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/structs/double_table_map.php',
-        'ezcPersistentFindIterator' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/find_iterator.php',
-        'ezcPersistentFindQuery' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/queries/find_query.php',
-        'ezcPersistentFindWithRelationsQuery' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/queries/find_with_relations_query.php',
-        'ezcPersistentGeneratorDefinition' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/structs/generator_definition.php',
-        'ezcPersistentIdentifierGenerationException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/identifier_generation.php',
-        'ezcPersistentIdentifierGenerator' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/interfaces/identifier_generator.php',
-        'ezcPersistentIdentity' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/structs/identity.php',
-        'ezcPersistentIdentityAlreadyExistsException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/identity_already_exists.php',
-        'ezcPersistentIdentityFindIterator' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/session_decorators/identity/find_iterator.php',
-        'ezcPersistentIdentityMap' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/interfaces/identity_map.php',
-        'ezcPersistentIdentityMissingException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/identity_missing.php',
-        'ezcPersistentIdentityRelatedObjectAlreadyExistsException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/identity_related_object_already_exists.php',
-        'ezcPersistentIdentityRelatedObjectsInconsistentException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/identity_related_objects_inconsistent.php',
-        'ezcPersistentIdentityRelationObjectExtractor' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/session_decorators/identity/relation_object_extractor.php',
-        'ezcPersistentIdentityRelationQueryCreator' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/session_decorators/identity/relation_query_creator.php',
-        'ezcPersistentInvalidObjectStateException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/invalid_object_state.php',
-        'ezcPersistentLoadHandler' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/handlers/load_handler.php',
-        'ezcPersistentManualGenerator' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/generators/manual_generator.php',
-        'ezcPersistentManyToManyRelation' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/relations/many_to_many.php',
-        'ezcPersistentManyToOneRelation' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/relations/many_to_one.php',
-        'ezcPersistentMultiManager' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/managers/multi_manager.php',
-        'ezcPersistentNativeGenerator' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/generators/native_generator.php',
-        'ezcPersistentObject' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/interfaces/persistent_object.php',
-        'ezcPersistentObjectAlreadyPersistentException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/already_persistent.php',
-        'ezcPersistentObjectColumns' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/object/persistent_object_columns.php',
-        'ezcPersistentObjectDefinition' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/object/persistent_object_definition.php',
-        'ezcPersistentObjectException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/persistent_object_exception.php',
-        'ezcPersistentObjectIdProperty' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/object/persistent_object_id_property.php',
-        'ezcPersistentObjectNotFoundException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/object_not_found.php',
-        'ezcPersistentObjectNotPersistentException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/not_persistent.php',
-        'ezcPersistentObjectProperties' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/object/persistent_object_properties.php',
-        'ezcPersistentObjectProperty' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/object/persistent_object_property.php',
-        'ezcPersistentObjectRelations' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/object/persistent_object_relations.php',
-        'ezcPersistentOneToManyRelation' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/relations/one_to_many.php',
-        'ezcPersistentOneToOneRelation' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/relations/one_to_one.php',
-        'ezcPersistentPropertyConverter' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/interfaces/property_converter.php',
-        'ezcPersistentPropertyDateTimeConverter' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/object/property_converters/date.php',
-        'ezcPersistentQueryException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/query_exception.php',
-        'ezcPersistentRelatedObjectNotFoundException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/related_object_not_found.php',
-        'ezcPersistentRelation' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/interfaces/relation.php',
-        'ezcPersistentRelationCollection' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/object/relation_collection.php',
-        'ezcPersistentRelationFindDefinition' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/structs/relation_find_definition.php',
-        'ezcPersistentRelationFindQuery' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/queries/relation_find_query.php',
-        'ezcPersistentRelationInvalidException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/relation_invalid.php',
-        'ezcPersistentRelationNotFoundException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/relation_not_found.php',
-        'ezcPersistentRelationOperationNotSupportedException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/relation_operation_not_supported.php',
-        'ezcPersistentSaveHandler' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/handlers/save_handler.php',
-        'ezcPersistentSequenceGenerator' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/generators/sequence_generator.php',
-        'ezcPersistentSession' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/persistent_session.php',
-        'ezcPersistentSessionFoundation' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/interfaces/persistent_session_foundation.php',
-        'ezcPersistentSessionHandler' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/interfaces/handler.php',
-        'ezcPersistentSessionIdentityDecorator' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/session_decorators/identity.php',
-        'ezcPersistentSessionIdentityDecoratorOptions' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/options/identity_session.php',
-        'ezcPersistentSessionInstance' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/persistent_session_instance.php',
-        'ezcPersistentSessionNotFoundException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/session_not_found.php',
-        'ezcPersistentSingleTableMap' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/structs/single_table_map.php',
-        'ezcPersistentStateTransformer' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/internal/state_transformer.php',
-        'ezcPersistentUndeterministicRelationException' => __DIR__ . '/..' . '/zetacomponents/persistent-object/src/exceptions/undeterministic_relation.php',
-        'ezcQuery' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/query.php',
-        'ezcQueryDelete' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/query_delete.php',
-        'ezcQueryException' => __DIR__ . '/..' . '/zetacomponents/database/src/exceptions/query_exception.php',
-        'ezcQueryExpression' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/expression.php',
-        'ezcQueryExpressionMssql' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/expression_mssql.php',
-        'ezcQueryExpressionOracle' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/expression_oracle.php',
-        'ezcQueryExpressionPgsql' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/expression_pgsql.php',
-        'ezcQueryExpressionSqlite' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/expression_sqlite.php',
-        'ezcQueryInsert' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/query_insert.php',
-        'ezcQueryInvalidException' => __DIR__ . '/..' . '/zetacomponents/database/src/exceptions/query/invalid.php',
-        'ezcQueryInvalidParameterException' => __DIR__ . '/..' . '/zetacomponents/database/src/exceptions/query/invalid_parameter.php',
-        'ezcQuerySelect' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/query_select.php',
-        'ezcQuerySelectMssql' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/query_select_mssql.php',
-        'ezcQuerySelectOracle' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/query_select_oracle.php',
-        'ezcQuerySelectSqlite' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/query_select_sqlite.php',
-        'ezcQuerySqliteFunctions' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/implementations/query_sqlite_function_implementations.php',
-        'ezcQuerySubSelect' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/query_subselect.php',
-        'ezcQueryUpdate' => __DIR__ . '/..' . '/zetacomponents/database/src/sqlabstraction/query_update.php',
-        'ezcQueryVariableParameterException' => __DIR__ . '/..' . '/zetacomponents/database/src/exceptions/query/variable_parameter.php',
-        'ezcSignalCallbackComparer' => __DIR__ . '/..' . '/zetacomponents/signal-slot/src/internal/callback_comparer.php',
-        'ezcSignalCollection' => __DIR__ . '/..' . '/zetacomponents/signal-slot/src/signal_collection.php',
-        'ezcSignalCollectionOptions' => __DIR__ . '/..' . '/zetacomponents/signal-slot/src/options/options.php',
-        'ezcSignalSlotException' => __DIR__ . '/..' . '/zetacomponents/signal-slot/src/exceptions/signalslot_exception.php',
-        'ezcSignalStaticConnections' => __DIR__ . '/..' . '/zetacomponents/signal-slot/src/static_connections.php',
-        'ezcSignalStaticConnectionsBase' => __DIR__ . '/..' . '/zetacomponents/signal-slot/src/interfaces/static_connections_base.php',
-        'ezcSystemInfo' => __DIR__ . '/..' . '/zetacomponents/system-information/src/info.php',
-        'ezcSystemInfoAccelerator' => __DIR__ . '/..' . '/zetacomponents/system-information/src/structs/accelerator.php',
-        'ezcSystemInfoException' => __DIR__ . '/..' . '/zetacomponents/system-information/src/exceptions/exception.php',
-        'ezcSystemInfoFreeBsdReader' => __DIR__ . '/..' . '/zetacomponents/system-information/src/readers/freebsd.php',
-        'ezcSystemInfoLinuxReader' => __DIR__ . '/..' . '/zetacomponents/system-information/src/readers/linux.php',
-        'ezcSystemInfoMacReader' => __DIR__ . '/..' . '/zetacomponents/system-information/src/readers/mac.php',
-        'ezcSystemInfoReader' => __DIR__ . '/..' . '/zetacomponents/system-information/src/interfaces/reader.php',
-        'ezcSystemInfoReaderCantScanOSException' => __DIR__ . '/..' . '/zetacomponents/system-information/src/exceptions/reader_cant_scan_os.php',
-        'ezcSystemInfoWindowsReader' => __DIR__ . '/..' . '/zetacomponents/system-information/src/readers/windows.php',
-        'ezcWebdavAnonymousAuth' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/anonymous_auth.php',
-        'ezcWebdavAnonymousAuthenticator' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/anonymous_authenticator.php',
-        'ezcWebdavAuth' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/auth.php',
-        'ezcWebdavAuthorizer' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/authorizer.php',
-        'ezcWebdavAutomaticPathFactory' => __DIR__ . '/..' . '/zetacomponents/webdav/src/path_factories/automatic.php',
-        'ezcWebdavBackend' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/backend.php',
-        'ezcWebdavBackendChange' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/backend/change.php',
-        'ezcWebdavBackendMakeCollection' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/backend/make_collection.php',
-        'ezcWebdavBackendPut' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/backend/put.php',
-        'ezcWebdavBadRequestException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/bad_request.php',
-        'ezcWebdavBasicAuth' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/basic_auth.php',
-        'ezcWebdavBasicAuthenticator' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/basic_authenticator.php',
-        'ezcWebdavBasicPathFactory' => __DIR__ . '/..' . '/zetacomponents/webdav/src/path_factories/basic.php',
-        'ezcWebdavBasicPropertyStorage' => __DIR__ . '/..' . '/zetacomponents/webdav/src/property_storages/basic.php',
-        'ezcWebdavBrokenBaseUriException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/broken_base_uri.php',
-        'ezcWebdavBrokenRequestUriException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/broken_request_uri.php',
-        'ezcWebdavCollection' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/collection.php',
-        'ezcWebdavCopyRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/copy.php',
-        'ezcWebdavCopyResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/copy.php',
-        'ezcWebdavCreationDateProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/creationdate.php',
-        'ezcWebdavDateTime' => __DIR__ . '/..' . '/zetacomponents/webdav/src/tools/date_time.php',
-        'ezcWebdavDeadProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/dead.php',
-        'ezcWebdavDeleteRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/delete.php',
-        'ezcWebdavDeleteResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/delete.php',
-        'ezcWebdavDigestAuth' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/digest_auth.php',
-        'ezcWebdavDigestAuthenticator' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/digest_authenticator.php',
-        'ezcWebdavDigestAuthenticatorBase' => __DIR__ . '/..' . '/zetacomponents/webdav/src/auth/digest_base.php',
-        'ezcWebdavDisplayInformation' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/display_information.php',
-        'ezcWebdavDisplayNameProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/displayname.php',
-        'ezcWebdavEmptyDisplayInformation' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/display_information_empty.php',
-        'ezcWebdavErrorResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/error.php',
-        'ezcWebdavException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/exception.php',
-        'ezcWebdavFileBackend' => __DIR__ . '/..' . '/zetacomponents/webdav/src/backends/file.php',
-        'ezcWebdavFileBackendBrokenStorageException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/broken_storage_exception.php',
-        'ezcWebdavFileBackendOptions' => __DIR__ . '/..' . '/zetacomponents/webdav/src/options/backend_file_options.php',
-        'ezcWebdavFlaggedPropertyStorage' => __DIR__ . '/..' . '/zetacomponents/webdav/src/property_storages/flagged.php',
-        'ezcWebdavGetCollectionResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/get_collection.php',
-        'ezcWebdavGetContentLanguageProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/getcontentlanguage.php',
-        'ezcWebdavGetContentLengthProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/getcontentlength.php',
-        'ezcWebdavGetContentTypeProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/getcontenttype.php',
-        'ezcWebdavGetEtagProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/getetag.php',
-        'ezcWebdavGetLastModifiedProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/getlastmodified.php',
-        'ezcWebdavGetRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/get.php',
-        'ezcWebdavGetResourceResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/get_resource.php',
-        'ezcWebdavHeadRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/head.php',
-        'ezcWebdavHeadResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/head.php',
-        'ezcWebdavHeaderHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/transports/header_handler.php',
-        'ezcWebdavHeadersNotValidatedException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/headers_not_validated.php',
-        'ezcWebdavInconsistencyException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/inconsistency.php',
-        'ezcWebdavInfrastructureBase' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/infrastructure_base.php',
-        'ezcWebdavInvalidCallbackException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/invalid_callback.php',
-        'ezcWebdavInvalidHeaderException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/invalid_header.php',
-        'ezcWebdavInvalidHookException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/invalid_hook.php',
-        'ezcWebdavInvalidRequestBodyException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/invalid_request_body.php',
-        'ezcWebdavInvalidRequestMethodException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/invalid_request_method.php',
-        'ezcWebdavInvalidXmlException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/invalid_xml.php',
-        'ezcWebdavKonquerorCompatibleTransport' => __DIR__ . '/..' . '/zetacomponents/webdav/src/transports/konqueror.php',
-        'ezcWebdavLiveProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/property_live.php',
-        'ezcWebdavLockAccessDeniedException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/exceptions/access_denied.php',
-        'ezcWebdavLockAdministrationException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/exceptions/administration.php',
-        'ezcWebdavLockAdministrator' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/administrator.php',
-        'ezcWebdavLockAuthorizer' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/interfaces/lock_authorizer.php',
-        'ezcWebdavLockBackend' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/interfaces/lock_backend.php',
-        'ezcWebdavLockCheckInfo' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/structs/lock_check_info.php',
-        'ezcWebdavLockCheckObserver' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/interfaces/check_observer.php',
-        'ezcWebdavLockCheckPathCollector' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/check_observers/path_collector.php',
-        'ezcWebdavLockCheckPropertyCollector' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/check_observers/property_collector.php',
-        'ezcWebdavLockCopyRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/copy.php',
-        'ezcWebdavLockDeleteRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/delete.php',
-        'ezcWebdavLockDiscoveryProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/properties/lockdiscovery.php',
-        'ezcWebdavLockDiscoveryPropertyActiveLock' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/properties/lockdiscovery_activelock.php',
-        'ezcWebdavLockHeaderHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/header_handler.php',
-        'ezcWebdavLockIfHeaderCondition' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/header/if_header_condition.php',
-        'ezcWebdavLockIfHeaderList' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/interfaces/if_header_list.php',
-        'ezcWebdavLockIfHeaderListItem' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/header/if_header_list_item.php',
-        'ezcWebdavLockIfHeaderNoTagList' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/header/if_header_no_tag_list.php',
-        'ezcWebdavLockIfHeaderTaggedList' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/header/if_header_tagged_list.php',
-        'ezcWebdavLockLockRequestGenerator' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/check_observers/lock.php',
-        'ezcWebdavLockLockRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/lock.php',
-        'ezcWebdavLockMakeCollectionRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/mkcol.php',
-        'ezcWebdavLockMoveRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/move.php',
-        'ezcWebdavLockMultipleCheckObserver' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/check_observers/multiple.php',
-        'ezcWebdavLockOptionsRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/options.php',
-        'ezcWebdavLockPlugin' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/main.php',
-        'ezcWebdavLockPluginConfiguration' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/config.php',
-        'ezcWebdavLockPluginOptions' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/options.php',
-        'ezcWebdavLockPropFindRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/propfind.php',
-        'ezcWebdavLockPropPatchRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/proppatch.php',
-        'ezcWebdavLockPropertyHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/property_handler.php',
-        'ezcWebdavLockPurger' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/administration/purger.php',
-        'ezcWebdavLockPutRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/put.php',
-        'ezcWebdavLockRefreshRequestGenerator' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/check_observers/lock_refresh.php',
-        'ezcWebdavLockRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/requests/lock.php',
-        'ezcWebdavLockRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/interfaces/handler.php',
-        'ezcWebdavLockResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/responses/lock.php',
-        'ezcWebdavLockTools' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/tools.php',
-        'ezcWebdavLockTransport' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/transport.php',
-        'ezcWebdavLockUnlockRequestResponseHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/handlers/unlock.php',
-        'ezcWebdavMakeCollectionRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/mkcol.php',
-        'ezcWebdavMakeCollectionResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/mkcol.php',
-        'ezcWebdavMemoryBackend' => __DIR__ . '/..' . '/zetacomponents/webdav/src/backends/memory.php',
-        'ezcWebdavMemoryBackendOptions' => __DIR__ . '/..' . '/zetacomponents/webdav/src/options/backend_memory_options.php',
-        'ezcWebdavMicrosoftCompatibleTransport' => __DIR__ . '/..' . '/zetacomponents/webdav/src/transports/microsoft.php',
-        'ezcWebdavMissingHeaderException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/missing_header.php',
-        'ezcWebdavMissingServerVariableException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/misssing_server_variable.php',
-        'ezcWebdavMissingTransportConfigurationException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/missing_transport_configuration.php',
-        'ezcWebdavMoveRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/move.php',
-        'ezcWebdavMoveResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/move.php',
-        'ezcWebdavMultistatusResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/multistatus.php',
-        'ezcWebdavNamespaceRegistry' => __DIR__ . '/..' . '/zetacomponents/webdav/src/namespace_registry.php',
-        'ezcWebdavNautilusCompatibleTransport' => __DIR__ . '/..' . '/zetacomponents/webdav/src/transports/nautilus.php',
-        'ezcWebdavNautilusPropertyHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/transports/property_handlers/nautilus.php',
-        'ezcWebdavNotTransportHandlerException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/no_transport_handler.php',
-        'ezcWebdavOptionsRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/options.php',
-        'ezcWebdavOptionsResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/options.php',
-        'ezcWebdavOutputResult' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/output_result.php',
-        'ezcWebdavPathFactory' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/path_factory.php',
-        'ezcWebdavPluginConfiguration' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugin_configuration.php',
-        'ezcWebdavPluginParameters' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugin_parameters.php',
-        'ezcWebdavPluginPreconditionFailedException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/plugin_precondition_failed.php',
-        'ezcWebdavPluginRegistry' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugin_registry.php',
-        'ezcWebdavPotentialUriContent' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/potential_uri_content.php',
-        'ezcWebdavPropFindRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/propfind.php',
-        'ezcWebdavPropFindResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/propfind.php',
-        'ezcWebdavPropPatchRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/proppatch.php',
-        'ezcWebdavPropPatchResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/proppatch.php',
-        'ezcWebdavPropStatResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/propstat.php',
-        'ezcWebdavProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/property.php',
-        'ezcWebdavPropertyHandler' => __DIR__ . '/..' . '/zetacomponents/webdav/src/transports/property_handler.php',
-        'ezcWebdavPropertyStorage' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/property_storage.php',
-        'ezcWebdavPutRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/put.php',
-        'ezcWebdavPutResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/responses/put.php',
-        'ezcWebdavRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/request.php',
-        'ezcWebdavRequestLockInfoContent' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/requests/content/lock_info.php',
-        'ezcWebdavRequestNotSupportedException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/request_not_supported.php',
-        'ezcWebdavRequestPropertyBehaviourContent' => __DIR__ . '/..' . '/zetacomponents/webdav/src/requests/content/property_behaviour.php',
-        'ezcWebdavResource' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/resource.php',
-        'ezcWebdavResourceTypeProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/resourcetype.php',
-        'ezcWebdavResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/interfaces/response.php',
-        'ezcWebdavServer' => __DIR__ . '/..' . '/zetacomponents/webdav/src/server.php',
-        'ezcWebdavServerConfiguration' => __DIR__ . '/..' . '/zetacomponents/webdav/src/server_configuration.php',
-        'ezcWebdavServerConfigurationManager' => __DIR__ . '/..' . '/zetacomponents/webdav/src/server_configuration_manager.php',
-        'ezcWebdavServerOptions' => __DIR__ . '/..' . '/zetacomponents/webdav/src/options/server.php',
-        'ezcWebdavSimpleBackend' => __DIR__ . '/..' . '/zetacomponents/webdav/src/backends/simple.php',
-        'ezcWebdavSourceProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/source.php',
-        'ezcWebdavSourcePropertyLink' => __DIR__ . '/..' . '/zetacomponents/webdav/src/properties/source_link.php',
-        'ezcWebdavStringDisplayInformation' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/display_information_string.php',
-        'ezcWebdavSupportedLockProperty' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/properties/supportedlock.php',
-        'ezcWebdavSupportedLockPropertyLockentry' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/properties/supportedlock_lockentry.php',
-        'ezcWebdavTransport' => __DIR__ . '/..' . '/zetacomponents/webdav/src/transport.php',
-        'ezcWebdavUnknownHeaderException' => __DIR__ . '/..' . '/zetacomponents/webdav/src/exceptions/unknown_header.php',
-        'ezcWebdavUnlockRequest' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/requests/unlock.php',
-        'ezcWebdavUnlockResponse' => __DIR__ . '/..' . '/zetacomponents/webdav/src/plugins/lock/responses/unlock.php',
-        'ezcWebdavXmlDisplayInformation' => __DIR__ . '/..' . '/zetacomponents/webdav/src/structs/display_information_xml.php',
-        'ezcWebdavXmlTool' => __DIR__ . '/..' . '/zetacomponents/webdav/src/tools/xml.php',
+        'ezcArchive' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/archive.php',
+        'ezcArchiveBlockFile' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/file/block_file.php',
+        'ezcArchiveBlockSizeException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/exceptions/block_size.php',
+        'ezcArchiveCallback' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/interfaces/callback.php',
+        'ezcArchiveCentralDirectoryEndHeader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/zip/headers/central_directory_end.php',
+        'ezcArchiveCentralDirectoryHeader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/zip/headers/central_directory.php',
+        'ezcArchiveCharacterFile' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/file/character_file.php',
+        'ezcArchiveChecksumException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/exceptions/checksum.php',
+        'ezcArchiveChecksums' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/utils/checksums.php',
+        'ezcArchiveEmptyException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/exceptions/empty.php',
+        'ezcArchiveEntry' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/entry.php',
+        'ezcArchiveEntryPrefixException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/exceptions/entry_prefix.php',
+        'ezcArchiveException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/exceptions/exception.php',
+        'ezcArchiveFile' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/file/file.php',
+        'ezcArchiveFileStructure' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/structs/file.php',
+        'ezcArchiveFileType' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/utils/file_type.php',
+        'ezcArchiveGnuHeader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/tar/headers/gnu.php',
+        'ezcArchiveGnuTar' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/tar/gnu.php',
+        'ezcArchiveInternalException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/exceptions/internal_exception.php',
+        'ezcArchiveIoException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/exceptions/io.php',
+        'ezcArchiveLocalFileHeader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/zip/headers/local_file.php',
+        'ezcArchiveOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/options/archive.php',
+        'ezcArchivePaxHeader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/tar/headers/pax.php',
+        'ezcArchivePaxTar' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/tar/pax.php',
+        'ezcArchiveStatMode' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/utils/stat_mode.php',
+        'ezcArchiveUnknownTypeException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/exceptions/unknown_type.php',
+        'ezcArchiveUstarHeader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/tar/headers/ustar.php',
+        'ezcArchiveUstarTar' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/tar/ustar.php',
+        'ezcArchiveV7Header' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/tar/headers/v7.php',
+        'ezcArchiveV7Tar' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/tar/v7.php',
+        'ezcArchiveValueException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/exceptions/value.php',
+        'ezcArchiveZip' => __DIR__ . '/..' . '/se7enxweb/expcomponents-archive/src/zip/zip.php',
+        'ezcAuthentication' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/authentication.php',
+        'ezcAuthenticationBcmathLibrary' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/math/bcmath_library.php',
+        'ezcAuthenticationBignumLibrary' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/math/bignum_library.php',
+        'ezcAuthenticationCredentials' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/credentials/credentials.php',
+        'ezcAuthenticationDataFetch' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/interfaces/data_fetch.php',
+        'ezcAuthenticationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/authentication_exception.php',
+        'ezcAuthenticationFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/interfaces/authentication_filter.php',
+        'ezcAuthenticationFilterOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/filter_options.php',
+        'ezcAuthenticationGmpLibrary' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/math/gmp_library.php',
+        'ezcAuthenticationGroupException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/group_exception.php',
+        'ezcAuthenticationGroupFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/group/group_filter.php',
+        'ezcAuthenticationGroupOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/group_options.php',
+        'ezcAuthenticationHtpasswdFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/htpasswd/htpasswd_filter.php',
+        'ezcAuthenticationHtpasswdOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/htpasswd_options.php',
+        'ezcAuthenticationIdCredentials' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/credentials/id_credentials.php',
+        'ezcAuthenticationLdapException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/ldap_exception.php',
+        'ezcAuthenticationLdapFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/ldap/ldap_filter.php',
+        'ezcAuthenticationLdapInfo' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/ldap/ldap_info.php',
+        'ezcAuthenticationLdapOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/ldap_options.php',
+        'ezcAuthenticationMath' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/math/math.php',
+        'ezcAuthenticationOpenidAssociation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/openid/openid_association.php',
+        'ezcAuthenticationOpenidConnectionException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/openid_connection_exception.php',
+        'ezcAuthenticationOpenidException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/openid_exception.php',
+        'ezcAuthenticationOpenidFileStore' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/openid/openid_file_store.php',
+        'ezcAuthenticationOpenidFileStoreOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/openid_file_store_options.php',
+        'ezcAuthenticationOpenidFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/openid/openid_filter.php',
+        'ezcAuthenticationOpenidModeNotSupportedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/openid_mode_exception.php',
+        'ezcAuthenticationOpenidOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/openid_options.php',
+        'ezcAuthenticationOpenidRedirectException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/openid_redirect_exception.php',
+        'ezcAuthenticationOpenidStore' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/openid/openid_store.php',
+        'ezcAuthenticationOpenidStoreOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/openid_store_options.php',
+        'ezcAuthenticationOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/authentication_options.php',
+        'ezcAuthenticationPasswordCredentials' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/credentials/password_credentials.php',
+        'ezcAuthenticationSession' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/session/authentication_session.php',
+        'ezcAuthenticationSessionOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/session_options.php',
+        'ezcAuthenticationStatus' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/status/authentication_status.php',
+        'ezcAuthenticationTokenFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/token/token_filter.php',
+        'ezcAuthenticationTokenOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/token_options.php',
+        'ezcAuthenticationTypekeyException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/typekey_exception.php',
+        'ezcAuthenticationTypekeyFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/filters/typekey/typekey_filter.php',
+        'ezcAuthenticationTypekeyOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/options/typekey_options.php',
+        'ezcAuthenticationTypekeyPublicKeysInvalidException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/typekey_invalid_exception.php',
+        'ezcAuthenticationTypekeyPublicKeysMissingException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/exceptions/typekey_missing_exception.php',
+        'ezcAuthenticationUrl' => __DIR__ . '/..' . '/se7enxweb/expcomponents-authentication/src/url/url.php',
+        'ezcBase' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/base.php',
+        'ezcBaseAutoloadException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/autoload.php',
+        'ezcBaseAutoloadOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/options/autoload.php',
+        'ezcBaseConfigurationInitializer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/interfaces/configuration_initializer.php',
+        'ezcBaseDoubleClassRepositoryPrefixException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/double_class_repository_prefix.php',
+        'ezcBaseException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/exception.php',
+        'ezcBaseExportable' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/interfaces/exportable.php',
+        'ezcBaseExtensionNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/extension_not_found.php',
+        'ezcBaseFeatures' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/features.php',
+        'ezcBaseFile' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/file.php',
+        'ezcBaseFileException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/file_exception.php',
+        'ezcBaseFileFindContext' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/structs/file_find_context.php',
+        'ezcBaseFileIoException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/file_io.php',
+        'ezcBaseFileNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/file_not_found.php',
+        'ezcBaseFilePermissionException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/file_permission.php',
+        'ezcBaseFunctionalityNotSupportedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/functionality_not_supported.php',
+        'ezcBaseInit' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/init.php',
+        'ezcBaseInitCallbackConfiguredException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/init_callback_configured.php',
+        'ezcBaseInitInvalidCallbackClassException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/invalid_callback_class.php',
+        'ezcBaseInvalidParentClassException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/invalid_parent_class.php',
+        'ezcBaseMetaData' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/metadata.php',
+        'ezcBaseMetaDataPearReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/metadata/pear.php',
+        'ezcBaseMetaDataTarballReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/metadata/tarball.php',
+        'ezcBaseOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/options.php',
+        'ezcBasePersistable' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/interfaces/persistable.php',
+        'ezcBasePropertyNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/property_not_found.php',
+        'ezcBasePropertyPermissionException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/property_permission.php',
+        'ezcBaseRepositoryDirectory' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/structs/repository_directory.php',
+        'ezcBaseSettingNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/setting_not_found.php',
+        'ezcBaseSettingValueException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/setting_value.php',
+        'ezcBaseStruct' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/struct.php',
+        'ezcBaseValueException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/value.php',
+        'ezcBaseWhateverException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-base/src/exceptions/whatever.php',
+        'ezcCacheApcBackend' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/backends/apc/apc_backend.php',
+        'ezcCacheApcException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/apc_exception.php',
+        'ezcCacheApcuBackend' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/backends/apcu/apcu_backend.php',
+        'ezcCacheException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/exception.php',
+        'ezcCacheInvalidDataException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/invalid_data.php',
+        'ezcCacheInvalidIdException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/invalid_id.php',
+        'ezcCacheInvalidKeyException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/invalid_key.php',
+        'ezcCacheInvalidMetaDataException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/invalid_meta_data.php',
+        'ezcCacheInvalidStorageClassException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/invalid_storage_class.php',
+        'ezcCacheManager' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/manager.php',
+        'ezcCacheMemcacheBackend' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/backends/memcache/memcache_backend.php',
+        'ezcCacheMemcacheException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/memcache_exception.php',
+        'ezcCacheMemoryBackend' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/backends/memory_backend.php',
+        'ezcCacheMemoryVarStruct' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/structs/memory_var.php',
+        'ezcCacheStack' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/stack.php',
+        'ezcCacheStackBaseMetaData' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/interfaces/base_meta_data.php',
+        'ezcCacheStackBaseReplacementStrategy' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/interfaces/base_replacement_strategy.php',
+        'ezcCacheStackConfigurator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/interfaces/stack_configurator.php',
+        'ezcCacheStackIdAlreadyUsedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/stack_id_already_used.php',
+        'ezcCacheStackLfuMetaData' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/stack/lfu_meta_data.php',
+        'ezcCacheStackLfuReplacementStrategy' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/replacement_strategies/lfu.php',
+        'ezcCacheStackLruMetaData' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/stack/lru_meta_data.php',
+        'ezcCacheStackLruReplacementStrategy' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/replacement_strategies/lru.php',
+        'ezcCacheStackMetaData' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/interfaces/meta_data.php',
+        'ezcCacheStackMetaDataStorage' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/interfaces/meta_data_storage.php',
+        'ezcCacheStackOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/options/stack.php',
+        'ezcCacheStackReplacementStrategy' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/interfaces/replacement_strategy.php',
+        'ezcCacheStackStorageConfiguration' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/stack/storage_configuration.php',
+        'ezcCacheStackStorageUsedTwiceException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/stack_storage_used_twice.php',
+        'ezcCacheStackUnderflowException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/stack_underflow.php',
+        'ezcCacheStackableStorage' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/interfaces/stackable_storage.php',
+        'ezcCacheStorage' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage.php',
+        'ezcCacheStorageApc' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/apc.php',
+        'ezcCacheStorageApcOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/options/storage_apc.php',
+        'ezcCacheStorageApcPlain' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/apc/plain.php',
+        'ezcCacheStorageApcuPlain' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/apcu/plain.php',
+        'ezcCacheStorageFile' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/file.php',
+        'ezcCacheStorageFileApcArray' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/apc/apc_array.php',
+        'ezcCacheStorageFileApcArrayDataStruct' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/structs/file_apc_array_data.php',
+        'ezcCacheStorageFileApcArrayOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/options/storage_apc_array.php',
+        'ezcCacheStorageFileApcuArray' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/apcu/apcu_array.php',
+        'ezcCacheStorageFileArray' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/file/array.php',
+        'ezcCacheStorageFileEvalArray' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/file/eval_array.php',
+        'ezcCacheStorageFileObject' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/file/object.php',
+        'ezcCacheStorageFileOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/options/storage_file.php',
+        'ezcCacheStorageFilePlain' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/file/plain.php',
+        'ezcCacheStorageMemcache' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/memcache.php',
+        'ezcCacheStorageMemcacheOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/options/storage_memcache.php',
+        'ezcCacheStorageMemcachePlain' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/memcache/plain.php',
+        'ezcCacheStorageMemory' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/storage/memory.php',
+        'ezcCacheStorageMemoryDataStruct' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/structs/memory_data.php',
+        'ezcCacheStorageMemoryRegisterStruct' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/structs/memory_register.php',
+        'ezcCacheStorageOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/options/storage.php',
+        'ezcCacheUsedLocationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-cache/src/exceptions/used_location.php',
+        'ezcConfiguration' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/configuration.php',
+        'ezcConfigurationArrayReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/array/array_reader.php',
+        'ezcConfigurationArrayWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/array/array_writer.php',
+        'ezcConfigurationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/exception.php',
+        'ezcConfigurationFileReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/file_reader.php',
+        'ezcConfigurationFileWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/file_writer.php',
+        'ezcConfigurationGroupExistsAlreadyException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/group_exists_already.php',
+        'ezcConfigurationIniItem' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/structs/ini_item.php',
+        'ezcConfigurationIniParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/ini/ini_parser.php',
+        'ezcConfigurationIniReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/ini/ini_reader.php',
+        'ezcConfigurationIniWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/ini/ini_writer.php',
+        'ezcConfigurationInvalidReaderClassException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/invalid_reader_class.php',
+        'ezcConfigurationInvalidSuffixException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/invalid_suffix.php',
+        'ezcConfigurationManager' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/configuration_manager.php',
+        'ezcConfigurationManagerNotInitializedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/manager_no_init.php',
+        'ezcConfigurationNoConfigException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/no_config.php',
+        'ezcConfigurationNoConfigObjectException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/no_config_object.php',
+        'ezcConfigurationParseErrorException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/parse_error.php',
+        'ezcConfigurationReadFailedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/read_failed.php',
+        'ezcConfigurationReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/interfaces/reader.php',
+        'ezcConfigurationSettingWrongTypeException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/setting_wrong_type.php',
+        'ezcConfigurationSettingnameNotStringException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/settingname_not_string.php',
+        'ezcConfigurationUnknownConfigException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/unknown_config.php',
+        'ezcConfigurationUnknownGroupException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/unknown_group.php',
+        'ezcConfigurationUnknownSettingException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/unknown_setting.php',
+        'ezcConfigurationValidationItem' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/structs/validation_item.php',
+        'ezcConfigurationValidationResult' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/validation_result.php',
+        'ezcConfigurationWriteFailedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/exceptions/write_failed.php',
+        'ezcConfigurationWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-configuration/src/interfaces/writer.php',
+        'ezcConsoleArgument' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/input/argument.php',
+        'ezcConsoleArgumentAlreadyRegisteredException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/argument_already_registered.php',
+        'ezcConsoleArgumentException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/argument.php',
+        'ezcConsoleArgumentMandatoryViolationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/argument_mandatory_violation.php',
+        'ezcConsoleArgumentTypeViolationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/argument_type_violation.php',
+        'ezcConsoleArguments' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/input/arguments.php',
+        'ezcConsoleDialog' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/interfaces/dialog.php',
+        'ezcConsoleDialogAbortException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/dialog_abort.php',
+        'ezcConsoleDialogOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/options/dialog.php',
+        'ezcConsoleDialogValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/interfaces/dialog_validator.php',
+        'ezcConsoleDialogViewer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/dialog_viewer.php',
+        'ezcConsoleException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/exception.php',
+        'ezcConsoleInput' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/input.php',
+        'ezcConsoleInputHelpGenerator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/interfaces/input_help_generator.php',
+        'ezcConsoleInputStandardHelpGenerator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/input/help_generators/standard.php',
+        'ezcConsoleInputValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/interfaces/input_validator.php',
+        'ezcConsoleInvalidOptionNameException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/invalid_option_name.php',
+        'ezcConsoleInvalidOutputTargetException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/invalid_output_target.php',
+        'ezcConsoleMenuDialog' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/dialog/menu_dialog.php',
+        'ezcConsoleMenuDialogDefaultValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/dialog/validators/menu_dialog_default.php',
+        'ezcConsoleMenuDialogOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/options/menu_dialog.php',
+        'ezcConsoleMenuDialogValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/interfaces/menu_dialog_validator.php',
+        'ezcConsoleNoPositionStoredException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/no_position_stored.php',
+        'ezcConsoleNoValidDialogResultException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/no_valid_dialog_result.php',
+        'ezcConsoleOption' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/input/option.php',
+        'ezcConsoleOptionAlreadyRegisteredException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_already_registered.php',
+        'ezcConsoleOptionArgumentsViolationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_arguments_violation.php',
+        'ezcConsoleOptionDependencyViolationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_dependency_violation.php',
+        'ezcConsoleOptionException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option.php',
+        'ezcConsoleOptionExclusionViolationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_exclusion_violation.php',
+        'ezcConsoleOptionMandatoryViolationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_mandatory_violation.php',
+        'ezcConsoleOptionMissingValueException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_missing_value.php',
+        'ezcConsoleOptionNoAliasException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_no_alias.php',
+        'ezcConsoleOptionNotExistsException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_not_exists.php',
+        'ezcConsoleOptionRule' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/structs/option_rule.php',
+        'ezcConsoleOptionStringNotWellformedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_string_not_wellformed.php',
+        'ezcConsoleOptionTooManyValuesException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_too_many_values.php',
+        'ezcConsoleOptionTypeViolationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/option_type_violation.php',
+        'ezcConsoleOutput' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/output.php',
+        'ezcConsoleOutputFormat' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/structs/output_format.php',
+        'ezcConsoleOutputFormats' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/structs/output_formats.php',
+        'ezcConsoleOutputOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/options/output.php',
+        'ezcConsoleProgressMonitor' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/progressmonitor.php',
+        'ezcConsoleProgressMonitorOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/options/progressmonitor.php',
+        'ezcConsoleProgressbar' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/progressbar.php',
+        'ezcConsoleProgressbarOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/options/progressbar.php',
+        'ezcConsoleQuestionDialog' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/dialog/question_dialog.php',
+        'ezcConsoleQuestionDialogCollectionValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/dialog/validators/question_dialog_collection.php',
+        'ezcConsoleQuestionDialogMappingValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/dialog/validators/question_dialog_mapping.php',
+        'ezcConsoleQuestionDialogOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/options/question_dialog.php',
+        'ezcConsoleQuestionDialogRegexValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/dialog/validators/question_dialog_regex.php',
+        'ezcConsoleQuestionDialogTypeValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/dialog/validators/question_dialog_type.php',
+        'ezcConsoleQuestionDialogValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/interfaces/question_dialog_validator.php',
+        'ezcConsoleStandardInputValidator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/input/validators/standard.php',
+        'ezcConsoleStatusbar' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/statusbar.php',
+        'ezcConsoleStatusbarOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/options/statusbar.php',
+        'ezcConsoleStringTool' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/tools/string.php',
+        'ezcConsoleTable' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/table.php',
+        'ezcConsoleTableCell' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/table/cell.php',
+        'ezcConsoleTableOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/options/table.php',
+        'ezcConsoleTableRow' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/table/row.php',
+        'ezcConsoleTooManyArgumentsException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-console-tools/src/exceptions/argument_too_many.php',
+        'ezcDbException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/exceptions/exception.php',
+        'ezcDbFactory' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/factory.php',
+        'ezcDbHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/handler.php',
+        'ezcDbHandlerMssql' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/handlers/mssql.php',
+        'ezcDbHandlerMysql' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/handlers/mysql.php',
+        'ezcDbHandlerNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/exceptions/handler_not_found.php',
+        'ezcDbHandlerOracle' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/handlers/oracle.php',
+        'ezcDbHandlerPgsql' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/handlers/pgsql.php',
+        'ezcDbHandlerSqlite' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/handlers/sqlite.php',
+        'ezcDbInstance' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/instance.php',
+        'ezcDbMissingParameterException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/exceptions/missing_parameter.php',
+        'ezcDbMssqlOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/options/identifiers.php',
+        'ezcDbTransactionException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/exceptions/transaction.php',
+        'ezcDbUtilities' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/utilities.php',
+        'ezcDbUtilitiesMysql' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/utilities_mysql.php',
+        'ezcDbUtilitiesOracle' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/utilities_oracle.php',
+        'ezcDbUtilitiesPgsql' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/utilities_pgsql.php',
+        'ezcDbUtilitiesSqlite' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/utilities_sqlite.php',
+        'ezcDebug' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/debug.php',
+        'ezcDebugException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/exceptions/exception.php',
+        'ezcDebugHtmlFormatter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/formatters/html_formatter.php',
+        'ezcDebugMemoryWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/writers/memory_writer.php',
+        'ezcDebugOperationNotPermittedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/exceptions/operation_not_permitted.php',
+        'ezcDebugOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/options.php',
+        'ezcDebugOutputFormatter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/interfaces/formatter.php',
+        'ezcDebugPhpStacktraceIterator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/stacktrace/php_iterator.php',
+        'ezcDebugStacktraceIterator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/interfaces/stacktrace_iterator.php',
+        'ezcDebugStructure' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/structs/debug_structure.php',
+        'ezcDebugSwitchTimerStruct' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/structs/switch_timer.php',
+        'ezcDebugTimer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/debug_timer.php',
+        'ezcDebugTimerStruct' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/structs/timer.php',
+        'ezcDebugVariableDumpTool' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/tools/dump.php',
+        'ezcDebugXdebugStacktraceIterator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-debug/src/stacktrace/xdebug_iterator.php',
+        'ezcFeed' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/feed.php',
+        'ezcFeedAtLeastOneItemDataRequiredException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/exceptions/one_item_data_required.php',
+        'ezcFeedAtom' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/processors/atom.php',
+        'ezcFeedCategoryElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/category.php',
+        'ezcFeedCloudElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/cloud.php',
+        'ezcFeedContentElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/content.php',
+        'ezcFeedContentModule' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/modules/content_module.php',
+        'ezcFeedCreativeCommonsModule' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/modules/creativecommons_module.php',
+        'ezcFeedDateElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/date.php',
+        'ezcFeedDublinCoreModule' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/modules/dublincore_module.php',
+        'ezcFeedElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/interfaces/element.php',
+        'ezcFeedEnclosureElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/enclosure.php',
+        'ezcFeedEntryElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/entry.php',
+        'ezcFeedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/exceptions/exception.php',
+        'ezcFeedGeneratorElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/generator.php',
+        'ezcFeedGeoModule' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/modules/geo_module.php',
+        'ezcFeedGeoRssModule' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/modules/georss_module.php',
+        'ezcFeedITunesModule' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/modules/itunes_module.php',
+        'ezcFeedIdElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/id.php',
+        'ezcFeedImageElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/image.php',
+        'ezcFeedLinkElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/link.php',
+        'ezcFeedModule' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/interfaces/module.php',
+        'ezcFeedOnlyOneValueAllowedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/exceptions/only_one_value_allowed.php',
+        'ezcFeedParseErrorException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/exceptions/parse_error.php',
+        'ezcFeedParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/interfaces/parser.php',
+        'ezcFeedPersonElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/person.php',
+        'ezcFeedProcessor' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/interfaces/processor.php',
+        'ezcFeedRequiredMetaDataMissingException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/exceptions/meta_data_missing.php',
+        'ezcFeedRss1' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/processors/rss1.php',
+        'ezcFeedRss2' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/processors/rss2.php',
+        'ezcFeedSkipDaysElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/skip_days.php',
+        'ezcFeedSkipHoursElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/skip_hours.php',
+        'ezcFeedSourceElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/source.php',
+        'ezcFeedTextElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/text.php',
+        'ezcFeedTextInputElement' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/structs/text_input.php',
+        'ezcFeedUndefinedModuleException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/exceptions/undefined_module.php',
+        'ezcFeedUnsupportedElementException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/exceptions/unsupported_element.php',
+        'ezcFeedUnsupportedModuleException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/exceptions/unsupported_module.php',
+        'ezcFeedUnsupportedTypeException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-feed/src/exceptions/unsupported_type.php',
+        'ezcImageAnalyzer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-analysis/src/analyzer.php',
+        'ezcImageAnalyzerData' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-analysis/src/structs/analyzer_data.php',
+        'ezcImageAnalyzerException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-analysis/src/exceptions/exception.php',
+        'ezcImageAnalyzerFileNotProcessableException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-analysis/src/exceptions/file_not_processable.php',
+        'ezcImageAnalyzerHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-analysis/src/interfaces/handler.php',
+        'ezcImageAnalyzerImagemagickHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-analysis/src/handlers/imagemagick.php',
+        'ezcImageAnalyzerInvalidHandlerException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-analysis/src/exceptions/invalid_handler.php',
+        'ezcImageAnalyzerPhpHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-analysis/src/handlers/php.php',
+        'ezcImageColorspaceFilters' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/interfaces/colorspace.php',
+        'ezcImageConverter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/converter.php',
+        'ezcImageConverterSettings' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/structs/converter_settings.php',
+        'ezcImageEffectFilters' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/interfaces/effect.php',
+        'ezcImageException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/exception.php',
+        'ezcImageFileNameInvalidException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/file_name_invalid.php',
+        'ezcImageFileNotProcessableException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/file_not_processable.php',
+        'ezcImageFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/structs/filter.php',
+        'ezcImageFilterFailedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/filter_failed.php',
+        'ezcImageFilterNotAvailableException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/filter_not_available.php',
+        'ezcImageGdBaseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/handlers/gd_base.php',
+        'ezcImageGdHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/handlers/gd.php',
+        'ezcImageGeometryFilters' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/interfaces/geometry.php',
+        'ezcImageHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/interfaces/handler.php',
+        'ezcImageHandlerNotAvailableException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/handler_not_available.php',
+        'ezcImageHandlerSettings' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/structs/handler_settings.php',
+        'ezcImageHandlerSettingsInvalidException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/handler_settings_invalid.php',
+        'ezcImageImagemagickBaseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/handlers/imagemagick_base.php',
+        'ezcImageImagemagickHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/handlers/imagemagick.php',
+        'ezcImageInvalidFilterParameterException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/invalid_filter_parameter.php',
+        'ezcImageInvalidReferenceException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/invalid_reference.php',
+        'ezcImageMethodcallHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/interfaces/methodcall_handler.php',
+        'ezcImageMimeTypeUnsupportedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/mime_type_unsupported.php',
+        'ezcImageMissingFilterParameterException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/missing_filter_parameter.php',
+        'ezcImageRotateFilters' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/interfaces/rotate.php',
+        'ezcImageSaveOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/options/save_options.php',
+        'ezcImageThumbnailFilters' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/interfaces/thumbnail.php',
+        'ezcImageTransformation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/transformation.php',
+        'ezcImageTransformationAlreadyExistsException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/transformation_already_exists.php',
+        'ezcImageTransformationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/transformation.php',
+        'ezcImageTransformationNotAvailableException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/exceptions/transformation_not_available.php',
+        'ezcImageWatermarkFilters' => __DIR__ . '/..' . '/se7enxweb/expcomponents-image-conversion/src/interfaces/watermark.php',
+        'ezcLog' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/log.php',
+        'ezcLogContext' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/context.php',
+        'ezcLogEntry' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/structs/log_entry.php',
+        'ezcLogFileWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/writers/writer_file.php',
+        'ezcLogFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/structs/log_filter.php',
+        'ezcLogFilterRule' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/mapper/filter_rule.php',
+        'ezcLogFilterSet' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/mapper/filterset.php',
+        'ezcLogMapper' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/interfaces/mapper.php',
+        'ezcLogMessage' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/log_message.php',
+        'ezcLogStackWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/writers/writer_stack.php',
+        'ezcLogSyslogWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/writers/writer_syslog.php',
+        'ezcLogUnixFileWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/writers/writer_unix_file.php',
+        'ezcLogWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/interfaces/writer.php',
+        'ezcLogWriterException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/exceptions/writer_exception.php',
+        'ezcLogWrongSeverityException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-event-log/src/exceptions/wrong_severity.php',
+        'ezcMail' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/mail.php',
+        'ezcMailAddress' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/structs/mail_address.php',
+        'ezcMailCharsetConverter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/internal/charset_convert.php',
+        'ezcMailComposer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/composer.php',
+        'ezcMailComposerOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/options/composer_options.php',
+        'ezcMailContentDispositionHeader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/structs/content_disposition_header.php',
+        'ezcMailDeliveryStatus' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/delivery_status.php',
+        'ezcMailDeliveryStatusParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/delivery_status_parser.php',
+        'ezcMailDkimOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/options/dkim_options.php',
+        'ezcMailDkimSigner' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/dkim/dkim_signer.php',
+        'ezcMailException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/exceptions/mail_exception.php',
+        'ezcMailFeedbackReport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/feedback_report.php',
+        'ezcMailFeedbackReportParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/feedback_report_parser.php',
+        'ezcMailFile' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/fileparts/disk_file.php',
+        'ezcMailFileParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/file_parser.php',
+        'ezcMailFilePart' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/file.php',
+        'ezcMailFileSet' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/file/file_set.php',
+        'ezcMailHeaderFolder' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/internal/header_folder.php',
+        'ezcMailHeadersHolder' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/headers_holder.php',
+        'ezcMailImapMailboxName' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/imap/imap_mailbox_name.php',
+        'ezcMailImapSet' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/imap/imap_set.php',
+        'ezcMailImapSetOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/options/imap_set_options.php',
+        'ezcMailImapTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/imap/imap_transport.php',
+        'ezcMailImapTransportOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/options/imap_options.php',
+        'ezcMailInvalidLimitException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/exceptions/invalid_limit.php',
+        'ezcMailMboxSet' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/mbox/mbox_set.php',
+        'ezcMailMboxTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/mbox/mbox_transport.php',
+        'ezcMailMtaTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/mta/mta_transport.php',
+        'ezcMailMultipart' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/multipart.php',
+        'ezcMailMultipartAlternative' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/multiparts/multipart_alternative.php',
+        'ezcMailMultipartAlternativeParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/multipart_alternative_parser.php',
+        'ezcMailMultipartDigest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/multiparts/multipart_digest.php',
+        'ezcMailMultipartDigestParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/multipart_digest_parser.php',
+        'ezcMailMultipartMixed' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/multiparts/multipart_mixed.php',
+        'ezcMailMultipartMixedParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/multipart_mixed_parser.php',
+        'ezcMailMultipartParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/multipart_parser.php',
+        'ezcMailMultipartRelated' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/multiparts/multipart_related.php',
+        'ezcMailMultipartRelatedParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/multipart_related_parser.php',
+        'ezcMailMultipartReport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/multiparts/multipart_report.php',
+        'ezcMailMultipartReportParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/multipart_report_parser.php',
+        'ezcMailNoSuchMessageException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/exceptions/no_such_message.php',
+        'ezcMailOffsetOutOfRangeException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/exceptions/offset_out_of_range.php',
+        'ezcMailOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/options/mail_options.php',
+        'ezcMailParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parser.php',
+        'ezcMailParserOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/options/parser_options.php',
+        'ezcMailParserSet' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/interfaces/parser_set.php',
+        'ezcMailParserShutdownHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/shutdown_handler.php',
+        'ezcMailPart' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/interfaces/part.php',
+        'ezcMailPartParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/interfaces/part_parser.php',
+        'ezcMailPartWalkContext' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/structs/walk_context.php',
+        'ezcMailPop3Set' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/pop3/pop3_set.php',
+        'ezcMailPop3Transport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/pop3/pop3_transport.php',
+        'ezcMailPop3TransportOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/options/pop3_options.php',
+        'ezcMailRfc2231Implementation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/rfc2231_implementation.php',
+        'ezcMailRfc822Digest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/rfc822_digest.php',
+        'ezcMailRfc822DigestParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/rfc822_digest_parser.php',
+        'ezcMailRfc822Parser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/rfc822_parser.php',
+        'ezcMailSmtpTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/smtp/smtp_transport.php',
+        'ezcMailSmtpTransportOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/options/smtp_options.php',
+        'ezcMailStorageSet' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/storage/storage_set.php',
+        'ezcMailStreamFile' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/fileparts/stream_file.php',
+        'ezcMailText' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/text.php',
+        'ezcMailTextParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parser/parts/text_parser.php',
+        'ezcMailTools' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/tools.php',
+        'ezcMailTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/interfaces/transport.php',
+        'ezcMailTransportConnection' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/transport_connection.php',
+        'ezcMailTransportException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/exceptions/transport_exception.php',
+        'ezcMailTransportMta' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/mta/transport_mta.php',
+        'ezcMailTransportOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/options/transport_options.php',
+        'ezcMailTransportSmtp' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/smtp/transport_smtp.php',
+        'ezcMailTransportSmtpException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/exceptions/transport_smtp_exception.php',
+        'ezcMailVariableSet' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/transports/variable/var_set.php',
+        'ezcMailVerp' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/verp.php',
+        'ezcMailVirtualFile' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mail/src/parts/fileparts/virtual_file.php',
+        'ezcMvcActionNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/action_not_found.php',
+        'ezcMvcCatchAllRoute' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/routes/catchall.php',
+        'ezcMvcConfigurableDispatcher' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/dispatchers/configurable.php',
+        'ezcMvcController' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/controller.php',
+        'ezcMvcControllerException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/controller.php',
+        'ezcMvcDispatcher' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/dispatcher.php',
+        'ezcMvcDispatcherConfiguration' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/dispatcher_configuration.php',
+        'ezcMvcExternalRedirect' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/result_types/external_redirect.php',
+        'ezcMvcFatalErrorLoopException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/fatal_error_loop.php',
+        'ezcMvcFilterDefinition' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/filter_definition.php',
+        'ezcMvcFilterHasNoOptionsException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/filter_has_no_options.php',
+        'ezcMvcGzDeflateResponseFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/response_filters/gzdeflate.php',
+        'ezcMvcGzipResponseFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/response_filters/gzip.php',
+        'ezcMvcHttpRawRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/request_raw_http.php',
+        'ezcMvcHttpRequestParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/request_parsers/http.php',
+        'ezcMvcHttpResponseWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/response_writers/http.php',
+        'ezcMvcInfiniteLoopException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/infinite_loop.php',
+        'ezcMvcInternalRedirect' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/internal_redirect.php',
+        'ezcMvcInvalidConfiguration' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/invalid_configuration.php',
+        'ezcMvcInvalidEncodingException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/invalid_encoding.php',
+        'ezcMvcJsonViewHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/view_handlers/json.php',
+        'ezcMvcMissingRouteArgumentException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/missing_route_argument.php',
+        'ezcMvcNamedRouteNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/named_route_not_found.php',
+        'ezcMvcNamedRouteNotReversableException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/named_route_not_reversable.php',
+        'ezcMvcNoRoutesException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/no_routes.php',
+        'ezcMvcNoZonesException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/no_zones.php',
+        'ezcMvcPhpViewHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/view_handlers/php.php',
+        'ezcMvcRailsRoute' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/routes/rails.php',
+        'ezcMvcRecodeResponseFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/response_filters/recode.php',
+        'ezcMvcRegexpRoute' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/routes/regexp.php',
+        'ezcMvcRegexpRouteException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/regexp_route.php',
+        'ezcMvcRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/request.php',
+        'ezcMvcRequestAccept' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/request_accept.php',
+        'ezcMvcRequestAuthentication' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/request_authentication.php',
+        'ezcMvcRequestCookie' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/request_cookie.php',
+        'ezcMvcRequestFile' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/request_file.php',
+        'ezcMvcRequestFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/request_filter.php',
+        'ezcMvcRequestParser' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/request_parser.php',
+        'ezcMvcRequestUserAgent' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/request_user_agent.php',
+        'ezcMvcResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/response.php',
+        'ezcMvcResponseFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/response_filter.php',
+        'ezcMvcResponseWriter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/response_writer.php',
+        'ezcMvcResult' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/result.php',
+        'ezcMvcResultCache' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/result_cache.php',
+        'ezcMvcResultContent' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/result_content.php',
+        'ezcMvcResultContentDisposition' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/result_content_disposition.php',
+        'ezcMvcResultCookie' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/result_cookie.php',
+        'ezcMvcResultFilter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/result_filter.php',
+        'ezcMvcResultStatusObject' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/result_status_object.php',
+        'ezcMvcResultUnauthorized' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/result_types/unauthorized.php',
+        'ezcMvcReversibleRoute' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/reversed_route.php',
+        'ezcMvcRoute' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/route.php',
+        'ezcMvcRouteNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/route_not_found.php',
+        'ezcMvcRouter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/router.php',
+        'ezcMvcRoutingInformation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/structs/routing_information.php',
+        'ezcMvcToolsException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/exception.php',
+        'ezcMvcUncaughtErrorException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/exceptions/uncaught_error.php',
+        'ezcMvcView' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/view.php',
+        'ezcMvcViewHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-mvc-tools/src/interfaces/view_handler.php',
+        'ezcPersistentBasicIdentityMap' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/identity_maps/basic.php',
+        'ezcPersistentCacheManager' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/managers/cache_manager.php',
+        'ezcPersistentCodeManager' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/managers/code_manager.php',
+        'ezcPersistentDefinitionManager' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/interfaces/definition_manager.php',
+        'ezcPersistentDefinitionMissingIdPropertyException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/definition_missing_id_property.php',
+        'ezcPersistentDefinitionNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/definition_not_found.php',
+        'ezcPersistentDeleteHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/handlers/delete_handler.php',
+        'ezcPersistentDoubleTableMap' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/structs/double_table_map.php',
+        'ezcPersistentFindIterator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/find_iterator.php',
+        'ezcPersistentFindQuery' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/queries/find_query.php',
+        'ezcPersistentFindWithRelationsQuery' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/queries/find_with_relations_query.php',
+        'ezcPersistentGeneratorDefinition' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/structs/generator_definition.php',
+        'ezcPersistentIdentifierGenerationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/identifier_generation.php',
+        'ezcPersistentIdentifierGenerator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/interfaces/identifier_generator.php',
+        'ezcPersistentIdentity' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/structs/identity.php',
+        'ezcPersistentIdentityAlreadyExistsException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/identity_already_exists.php',
+        'ezcPersistentIdentityFindIterator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/session_decorators/identity/find_iterator.php',
+        'ezcPersistentIdentityMap' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/interfaces/identity_map.php',
+        'ezcPersistentIdentityMissingException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/identity_missing.php',
+        'ezcPersistentIdentityRelatedObjectAlreadyExistsException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/identity_related_object_already_exists.php',
+        'ezcPersistentIdentityRelatedObjectsInconsistentException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/identity_related_objects_inconsistent.php',
+        'ezcPersistentIdentityRelationObjectExtractor' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/session_decorators/identity/relation_object_extractor.php',
+        'ezcPersistentIdentityRelationQueryCreator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/session_decorators/identity/relation_query_creator.php',
+        'ezcPersistentInvalidObjectStateException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/invalid_object_state.php',
+        'ezcPersistentLoadHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/handlers/load_handler.php',
+        'ezcPersistentManualGenerator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/generators/manual_generator.php',
+        'ezcPersistentManyToManyRelation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/relations/many_to_many.php',
+        'ezcPersistentManyToOneRelation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/relations/many_to_one.php',
+        'ezcPersistentMultiManager' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/managers/multi_manager.php',
+        'ezcPersistentNativeGenerator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/generators/native_generator.php',
+        'ezcPersistentObject' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/interfaces/persistent_object.php',
+        'ezcPersistentObjectAlreadyPersistentException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/already_persistent.php',
+        'ezcPersistentObjectColumns' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/object/persistent_object_columns.php',
+        'ezcPersistentObjectDefinition' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/object/persistent_object_definition.php',
+        'ezcPersistentObjectException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/persistent_object_exception.php',
+        'ezcPersistentObjectIdProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/object/persistent_object_id_property.php',
+        'ezcPersistentObjectNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/object_not_found.php',
+        'ezcPersistentObjectNotPersistentException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/not_persistent.php',
+        'ezcPersistentObjectProperties' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/object/persistent_object_properties.php',
+        'ezcPersistentObjectProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/object/persistent_object_property.php',
+        'ezcPersistentObjectRelations' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/object/persistent_object_relations.php',
+        'ezcPersistentOneToManyRelation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/relations/one_to_many.php',
+        'ezcPersistentOneToOneRelation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/relations/one_to_one.php',
+        'ezcPersistentPropertyConverter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/interfaces/property_converter.php',
+        'ezcPersistentPropertyDateTimeConverter' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/object/property_converters/date.php',
+        'ezcPersistentQueryException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/query_exception.php',
+        'ezcPersistentRelatedObjectNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/related_object_not_found.php',
+        'ezcPersistentRelation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/interfaces/relation.php',
+        'ezcPersistentRelationCollection' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/object/relation_collection.php',
+        'ezcPersistentRelationFindDefinition' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/structs/relation_find_definition.php',
+        'ezcPersistentRelationFindQuery' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/queries/relation_find_query.php',
+        'ezcPersistentRelationInvalidException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/relation_invalid.php',
+        'ezcPersistentRelationNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/relation_not_found.php',
+        'ezcPersistentRelationOperationNotSupportedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/relation_operation_not_supported.php',
+        'ezcPersistentSaveHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/handlers/save_handler.php',
+        'ezcPersistentSequenceGenerator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/generators/sequence_generator.php',
+        'ezcPersistentSession' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/persistent_session.php',
+        'ezcPersistentSessionFoundation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/interfaces/persistent_session_foundation.php',
+        'ezcPersistentSessionHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/interfaces/handler.php',
+        'ezcPersistentSessionIdentityDecorator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/session_decorators/identity.php',
+        'ezcPersistentSessionIdentityDecoratorOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/options/identity_session.php',
+        'ezcPersistentSessionInstance' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/persistent_session_instance.php',
+        'ezcPersistentSessionNotFoundException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/session_not_found.php',
+        'ezcPersistentSingleTableMap' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/structs/single_table_map.php',
+        'ezcPersistentStateTransformer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/internal/state_transformer.php',
+        'ezcPersistentUndeterministicRelationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-persistent-object/src/exceptions/undeterministic_relation.php',
+        'ezcQuery' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/query.php',
+        'ezcQueryDelete' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/query_delete.php',
+        'ezcQueryException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/exceptions/query_exception.php',
+        'ezcQueryExpression' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/expression.php',
+        'ezcQueryExpressionMssql' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/expression_mssql.php',
+        'ezcQueryExpressionOracle' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/expression_oracle.php',
+        'ezcQueryExpressionPgsql' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/expression_pgsql.php',
+        'ezcQueryExpressionSqlite' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/expression_sqlite.php',
+        'ezcQueryInsert' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/query_insert.php',
+        'ezcQueryInvalidException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/exceptions/query/invalid.php',
+        'ezcQueryInvalidParameterException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/exceptions/query/invalid_parameter.php',
+        'ezcQuerySelect' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/query_select.php',
+        'ezcQuerySelectMssql' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/query_select_mssql.php',
+        'ezcQuerySelectOracle' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/query_select_oracle.php',
+        'ezcQuerySelectSqlite' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/query_select_sqlite.php',
+        'ezcQuerySqliteFunctions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/implementations/query_sqlite_function_implementations.php',
+        'ezcQuerySubSelect' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/query_subselect.php',
+        'ezcQueryUpdate' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/sqlabstraction/query_update.php',
+        'ezcQueryVariableParameterException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-database/src/exceptions/query/variable_parameter.php',
+        'ezcSignalCallbackComparer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-signal-slot/src/internal/callback_comparer.php',
+        'ezcSignalCollection' => __DIR__ . '/..' . '/se7enxweb/expcomponents-signal-slot/src/signal_collection.php',
+        'ezcSignalCollectionOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-signal-slot/src/options/options.php',
+        'ezcSignalSlotException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-signal-slot/src/exceptions/signalslot_exception.php',
+        'ezcSignalStaticConnections' => __DIR__ . '/..' . '/se7enxweb/expcomponents-signal-slot/src/static_connections.php',
+        'ezcSignalStaticConnectionsBase' => __DIR__ . '/..' . '/se7enxweb/expcomponents-signal-slot/src/interfaces/static_connections_base.php',
+        'ezcSystemInfo' => __DIR__ . '/..' . '/se7enxweb/expcomponents-system-information/src/info.php',
+        'ezcSystemInfoAccelerator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-system-information/src/structs/accelerator.php',
+        'ezcSystemInfoException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-system-information/src/exceptions/exception.php',
+        'ezcSystemInfoFreeBsdReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-system-information/src/readers/freebsd.php',
+        'ezcSystemInfoLinuxReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-system-information/src/readers/linux.php',
+        'ezcSystemInfoMacReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-system-information/src/readers/mac.php',
+        'ezcSystemInfoReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-system-information/src/interfaces/reader.php',
+        'ezcSystemInfoReaderCantScanOSException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-system-information/src/exceptions/reader_cant_scan_os.php',
+        'ezcSystemInfoWindowsReader' => __DIR__ . '/..' . '/se7enxweb/expcomponents-system-information/src/readers/windows.php',
+        'ezcWebdavAnonymousAuth' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/anonymous_auth.php',
+        'ezcWebdavAnonymousAuthenticator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/anonymous_authenticator.php',
+        'ezcWebdavAuth' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/auth.php',
+        'ezcWebdavAuthorizer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/authorizer.php',
+        'ezcWebdavAutomaticPathFactory' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/path_factories/automatic.php',
+        'ezcWebdavBackend' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/backend.php',
+        'ezcWebdavBackendChange' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/backend/change.php',
+        'ezcWebdavBackendMakeCollection' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/backend/make_collection.php',
+        'ezcWebdavBackendPut' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/backend/put.php',
+        'ezcWebdavBadRequestException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/bad_request.php',
+        'ezcWebdavBasicAuth' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/basic_auth.php',
+        'ezcWebdavBasicAuthenticator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/basic_authenticator.php',
+        'ezcWebdavBasicPathFactory' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/path_factories/basic.php',
+        'ezcWebdavBasicPropertyStorage' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/property_storages/basic.php',
+        'ezcWebdavBrokenBaseUriException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/broken_base_uri.php',
+        'ezcWebdavBrokenRequestUriException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/broken_request_uri.php',
+        'ezcWebdavCollection' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/collection.php',
+        'ezcWebdavCopyRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/copy.php',
+        'ezcWebdavCopyResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/copy.php',
+        'ezcWebdavCreationDateProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/creationdate.php',
+        'ezcWebdavDateTime' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/tools/date_time.php',
+        'ezcWebdavDeadProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/dead.php',
+        'ezcWebdavDeleteRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/delete.php',
+        'ezcWebdavDeleteResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/delete.php',
+        'ezcWebdavDestinationNotLocalException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/destination_not_local.php',
+        'ezcWebdavDigestAuth' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/digest_auth.php',
+        'ezcWebdavDigestAuthenticator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/digest_authenticator.php',
+        'ezcWebdavDigestAuthenticatorBase' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/auth/digest_base.php',
+        'ezcWebdavDisplayInformation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/display_information.php',
+        'ezcWebdavDisplayNameProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/displayname.php',
+        'ezcWebdavEmptyDisplayInformation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/display_information_empty.php',
+        'ezcWebdavErrorResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/error.php',
+        'ezcWebdavException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/exception.php',
+        'ezcWebdavFileBackend' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/backends/file.php',
+        'ezcWebdavFileBackendBrokenStorageException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/broken_storage_exception.php',
+        'ezcWebdavFileBackendOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/options/backend_file_options.php',
+        'ezcWebdavFlaggedPropertyStorage' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/property_storages/flagged.php',
+        'ezcWebdavGetCollectionResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/get_collection.php',
+        'ezcWebdavGetContentLanguageProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/getcontentlanguage.php',
+        'ezcWebdavGetContentLengthProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/getcontentlength.php',
+        'ezcWebdavGetContentTypeProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/getcontenttype.php',
+        'ezcWebdavGetEtagProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/getetag.php',
+        'ezcWebdavGetLastModifiedProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/getlastmodified.php',
+        'ezcWebdavGetRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/get.php',
+        'ezcWebdavGetResourceResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/get_resource.php',
+        'ezcWebdavHeadRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/head.php',
+        'ezcWebdavHeadResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/head.php',
+        'ezcWebdavHeaderHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/transports/header_handler.php',
+        'ezcWebdavHeadersNotValidatedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/headers_not_validated.php',
+        'ezcWebdavInconsistencyException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/inconsistency.php',
+        'ezcWebdavInfrastructureBase' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/infrastructure_base.php',
+        'ezcWebdavInvalidCallbackException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/invalid_callback.php',
+        'ezcWebdavInvalidHeaderException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/invalid_header.php',
+        'ezcWebdavInvalidHookException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/invalid_hook.php',
+        'ezcWebdavInvalidRequestBodyException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/invalid_request_body.php',
+        'ezcWebdavInvalidRequestMethodException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/invalid_request_method.php',
+        'ezcWebdavInvalidXmlException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/invalid_xml.php',
+        'ezcWebdavKonquerorCompatibleTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/transports/konqueror.php',
+        'ezcWebdavLiveProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/property_live.php',
+        'ezcWebdavLockAccessDeniedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/exceptions/access_denied.php',
+        'ezcWebdavLockAdministrationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/exceptions/administration.php',
+        'ezcWebdavLockAdministrator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/administrator.php',
+        'ezcWebdavLockAuthorizer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/interfaces/lock_authorizer.php',
+        'ezcWebdavLockBackend' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/interfaces/lock_backend.php',
+        'ezcWebdavLockCheckInfo' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/structs/lock_check_info.php',
+        'ezcWebdavLockCheckObserver' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/interfaces/check_observer.php',
+        'ezcWebdavLockCheckPathCollector' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/check_observers/path_collector.php',
+        'ezcWebdavLockCheckPropertyCollector' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/check_observers/property_collector.php',
+        'ezcWebdavLockCopyRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/copy.php',
+        'ezcWebdavLockDeleteRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/delete.php',
+        'ezcWebdavLockDiscoveryProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/properties/lockdiscovery.php',
+        'ezcWebdavLockDiscoveryPropertyActiveLock' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/properties/lockdiscovery_activelock.php',
+        'ezcWebdavLockHeaderHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/header_handler.php',
+        'ezcWebdavLockIfHeaderCondition' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/header/if_header_condition.php',
+        'ezcWebdavLockIfHeaderList' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/interfaces/if_header_list.php',
+        'ezcWebdavLockIfHeaderListItem' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/header/if_header_list_item.php',
+        'ezcWebdavLockIfHeaderNoTagList' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/header/if_header_no_tag_list.php',
+        'ezcWebdavLockIfHeaderTaggedList' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/header/if_header_tagged_list.php',
+        'ezcWebdavLockLockRequestGenerator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/check_observers/lock.php',
+        'ezcWebdavLockLockRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/lock.php',
+        'ezcWebdavLockMakeCollectionRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/mkcol.php',
+        'ezcWebdavLockMoveRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/move.php',
+        'ezcWebdavLockMultipleCheckObserver' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/check_observers/multiple.php',
+        'ezcWebdavLockOptionsRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/options.php',
+        'ezcWebdavLockPlugin' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/main.php',
+        'ezcWebdavLockPluginConfiguration' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/config.php',
+        'ezcWebdavLockPluginOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/options.php',
+        'ezcWebdavLockPropFindRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/propfind.php',
+        'ezcWebdavLockPropPatchRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/proppatch.php',
+        'ezcWebdavLockPropertyHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/property_handler.php',
+        'ezcWebdavLockPurger' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/administration/purger.php',
+        'ezcWebdavLockPutRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/put.php',
+        'ezcWebdavLockRefreshRequestGenerator' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/check_observers/lock_refresh.php',
+        'ezcWebdavLockRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/requests/lock.php',
+        'ezcWebdavLockRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/interfaces/handler.php',
+        'ezcWebdavLockResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/responses/lock.php',
+        'ezcWebdavLockTools' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/tools.php',
+        'ezcWebdavLockTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/transport.php',
+        'ezcWebdavLockUnlockRequestResponseHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/handlers/unlock.php',
+        'ezcWebdavMakeCollectionRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/mkcol.php',
+        'ezcWebdavMakeCollectionResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/mkcol.php',
+        'ezcWebdavMemoryBackend' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/backends/memory.php',
+        'ezcWebdavMemoryBackendOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/options/backend_memory_options.php',
+        'ezcWebdavMicrosoftCompatibleTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/transports/microsoft.php',
+        'ezcWebdavMissingHeaderException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/missing_header.php',
+        'ezcWebdavMissingServerVariableException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/misssing_server_variable.php',
+        'ezcWebdavMissingTransportConfigurationException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/missing_transport_configuration.php',
+        'ezcWebdavMoveRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/move.php',
+        'ezcWebdavMoveResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/move.php',
+        'ezcWebdavMultistatusResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/multistatus.php',
+        'ezcWebdavNamespaceRegistry' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/namespace_registry.php',
+        'ezcWebdavNautilusCompatibleTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/transports/nautilus.php',
+        'ezcWebdavNautilusPropertyHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/transports/property_handlers/nautilus.php',
+        'ezcWebdavNotTransportHandlerException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/no_transport_handler.php',
+        'ezcWebdavOptionsRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/options.php',
+        'ezcWebdavOptionsResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/options.php',
+        'ezcWebdavOutputResult' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/output_result.php',
+        'ezcWebdavPathFactory' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/path_factory.php',
+        'ezcWebdavPathTools' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/tools/path.php',
+        'ezcWebdavPluginConfiguration' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugin_configuration.php',
+        'ezcWebdavPluginParameters' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugin_parameters.php',
+        'ezcWebdavPluginPreconditionFailedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/plugin_precondition_failed.php',
+        'ezcWebdavPluginRegistry' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugin_registry.php',
+        'ezcWebdavPotentialUriContent' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/potential_uri_content.php',
+        'ezcWebdavPropFindRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/propfind.php',
+        'ezcWebdavPropFindResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/propfind.php',
+        'ezcWebdavPropPatchRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/proppatch.php',
+        'ezcWebdavPropPatchResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/proppatch.php',
+        'ezcWebdavPropStatResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/propstat.php',
+        'ezcWebdavProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/property.php',
+        'ezcWebdavPropertyHandler' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/transports/property_handler.php',
+        'ezcWebdavPropertyStorage' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/property_storage.php',
+        'ezcWebdavPutRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/put.php',
+        'ezcWebdavPutResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/responses/put.php',
+        'ezcWebdavRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/request.php',
+        'ezcWebdavRequestLockInfoContent' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/requests/content/lock_info.php',
+        'ezcWebdavRequestNotSupportedException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/request_not_supported.php',
+        'ezcWebdavRequestPropertyBehaviourContent' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/requests/content/property_behaviour.php',
+        'ezcWebdavResource' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/resource.php',
+        'ezcWebdavResourceTypeProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/resourcetype.php',
+        'ezcWebdavResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/interfaces/response.php',
+        'ezcWebdavServer' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/server.php',
+        'ezcWebdavServerConfiguration' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/server_configuration.php',
+        'ezcWebdavServerConfigurationManager' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/server_configuration_manager.php',
+        'ezcWebdavServerOptions' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/options/server.php',
+        'ezcWebdavSimpleBackend' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/backends/simple.php',
+        'ezcWebdavSourceProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/source.php',
+        'ezcWebdavSourcePropertyLink' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/properties/source_link.php',
+        'ezcWebdavStringDisplayInformation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/display_information_string.php',
+        'ezcWebdavSupportedLockProperty' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/properties/supportedlock.php',
+        'ezcWebdavSupportedLockPropertyLockentry' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/properties/supportedlock_lockentry.php',
+        'ezcWebdavTransport' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/transport.php',
+        'ezcWebdavUnknownHeaderException' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/exceptions/unknown_header.php',
+        'ezcWebdavUnlockRequest' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/requests/unlock.php',
+        'ezcWebdavUnlockResponse' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/plugins/lock/responses/unlock.php',
+        'ezcWebdavXmlDisplayInformation' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/structs/display_information_xml.php',
+        'ezcWebdavXmlTool' => __DIR__ . '/..' . '/se7enxweb/expcomponents-webdav/src/tools/xml.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

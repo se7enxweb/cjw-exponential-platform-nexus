@@ -14,14 +14,21 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class ReferenceHelper
 {
-    /**    Constants                */
     /**    Regular Expressions      */
-    private const SHEETNAME_PART = '((\w*|\'[^!]*\')!)';
-    private const SHEETNAME_PART_WITH_SLASHES = '/' . self::SHEETNAME_PART . '/';
-    const REFHELPER_REGEXP_CELLREF = self::SHEETNAME_PART . '?(?<![:a-z1-9_\.\$])(\$?[a-z]{1,3}\$?\d+)(?=[^:!\d\'])';
-    const REFHELPER_REGEXP_CELLRANGE = self::SHEETNAME_PART . '?(\$?[a-z]{1,3}\$?\d+):(\$?[a-z]{1,3}\$?\d+)';
-    const REFHELPER_REGEXP_ROWRANGE = self::SHEETNAME_PART . '?(\$?\d+):(\$?\d+)';
-    const REFHELPER_REGEXP_COLRANGE = self::SHEETNAME_PART . '?(\$?[a-z]{1,3}):(\$?[a-z]{1,3})';
+    private const UNQUOTED_SHEETNAME_CHARACTER = "[^\\s,!'&%^\\/\\*+<>=:({?\\[\\]\\\\-]";
+    private const SHEETNAME = '(?<!' . self::UNQUOTED_SHEETNAME_CHARACTER . ")(?<![\\[\\]'])(?:(?:\\[[^\\[\\]]++\\])?"
+        . self::UNQUOTED_SHEETNAME_CHARACTER . "++|'(?:[^']++|'')*+')";
+    private const SHEETNAME_PART = '((' . self::SHEETNAME . ')!)';
+    private const REFERENCE_BEGIN = '(?<![A-Za-z0-9_.$?\\\])(?<![^\x00-\x7F])';
+    private const REFERENCE_END = '(?![\w.?$!\'\\\]|[^\x00-\x7F])';
+    private const CELL = '\$?[a-z]{1,3}\$?\d+';
+    private const ROW = '\$?\d+';
+    private const COLUMN = '\$?[a-z]{1,3}';
+    private const QUALIFIED_REFERENCE = self::SHEETNAME_PART . '?' . self::REFERENCE_BEGIN;
+    const REFHELPER_REGEXP_CELLREF = self::QUALIFIED_REFERENCE . '(' . self::CELL . ')' . self::REFERENCE_END;
+    const REFHELPER_REGEXP_CELLRANGE = self::QUALIFIED_REFERENCE . '(' . self::CELL . '):(' . self::CELL . ')' . self::REFERENCE_END;
+    const REFHELPER_REGEXP_ROWRANGE = self::QUALIFIED_REFERENCE . '(' . self::ROW . '):(' . self::ROW . ')' . self::REFERENCE_END;
+    const REFHELPER_REGEXP_COLRANGE = self::QUALIFIED_REFERENCE . '(' . self::COLUMN . '):(' . self::COLUMN . ')' . self::REFERENCE_END;
 
     /**
      * Instance of this class.
@@ -195,8 +202,10 @@ class ReferenceHelper
             if ($cellReferenceHelper->cellAddressInDeleteRange($cellAddress) === true) {
                 $worksheet->setHyperlink($cellAddress, null);
             } elseif ($cellAddress !== $newReference) {
-                $worksheet->setHyperlink($newReference, $value);
                 $worksheet->setHyperlink($cellAddress, null);
+                if ($newReference) {
+                    $worksheet->setHyperlink($newReference, $value);
+                }
             }
         }
     }
@@ -249,21 +258,100 @@ class ReferenceHelper
      * @param int $numberOfColumns Number of columns to insert/delete (negative values indicate deletion)
      * @param int $numberOfRows Number of rows to insert/delete (negative values indicate deletion)
      */
-    protected function adjustDataValidations(Worksheet $worksheet, int $numberOfColumns, int $numberOfRows): void
+    protected function adjustDataValidations(Worksheet $worksheet, int $numberOfColumns, int $numberOfRows, string $beforeCellAddress): void
     {
         $aDataValidationCollection = $worksheet->getDataValidationCollection();
         ($numberOfColumns > 0 || $numberOfRows > 0)
             ? uksort($aDataValidationCollection, [self::class, 'cellReverseSort'])
             : uksort($aDataValidationCollection, [self::class, 'cellSort']);
+        $remove = $numberOfColumns < 0 || $numberOfRows < 0;
 
         foreach ($aDataValidationCollection as $cellAddress => $dataValidation) {
-            $newReference = $this->updateCellReference($cellAddress);
+            $formula = $dataValidation->getFormula1();
+            if ($formula !== '') {
+                $dataValidation->setFormula1(
+                    $this->updateFormulaReferences(
+                        $formula,
+                        $beforeCellAddress,
+                        $numberOfColumns,
+                        $numberOfRows,
+                        $worksheet->getTitle(),
+                        true
+                    )
+                );
+            }
+            $formula = $dataValidation->getFormula2();
+            if ($formula !== '') {
+                $dataValidation->setFormula2(
+                    $this->updateFormulaReferences(
+                        $formula,
+                        $beforeCellAddress,
+                        $numberOfColumns,
+                        $numberOfRows,
+                        $worksheet->getTitle(),
+                        true
+                    )
+                );
+            }
+            $newReferences = [];
+            foreach (explode(' ', $cellAddress) as $addressPart) {
+                $newReference = $remove
+                    ? $this->updateDataValidationReferenceForRemove($addressPart)
+                    : $this->updateCellReference($addressPart);
+                if ($newReference !== '') {
+                    $newReferences[] = $newReference;
+                }
+            }
+            $newReference = implode(' ', $newReferences);
             if ($cellAddress !== $newReference) {
-                $dataValidation->setSqref($newReference);
-                $worksheet->setDataValidation($newReference, $dataValidation);
                 $worksheet->setDataValidation($cellAddress, null);
+                if ($newReference !== '') {
+                    $worksheet->setDataValidation($newReference, $dataValidation);
+                }
             }
         }
+    }
+
+    /**
+     * Update a data validation cell or range when removing rows/columns.
+     * Removed rows/columns are taken out of the range,
+     * and an empty string is returned when nothing of the range is left.
+     */
+    private function updateDataValidationReferenceForRemove(string $reference): string
+    {
+        /** @var CellReferenceHelper */
+        $cellReferenceHelper = $this->cellReferenceHelper;
+        if (!Coordinate::coordinateIsRange($reference)) {
+            return $cellReferenceHelper->cellAddressInDeleteRange($reference)
+                ? ''
+                : $cellReferenceHelper->updateCellReference($reference);
+        }
+
+        [$rangeStart] = Coordinate::splitRange($reference)[0];
+        [[$startColumn, $startRow], [$endColumn, $endRow]] = Coordinate::rangeBoundaries($reference);
+        $startColumn = $cellReferenceHelper->computeNewColumnIndex($startColumn, true);
+        $endColumn = $cellReferenceHelper->computeNewColumnIndex($endColumn, false);
+        $startRow = $cellReferenceHelper->computeNewRowIndex($startRow, true);
+        $endRow = $cellReferenceHelper->computeNewRowIndex($endRow, false);
+
+        if (ctype_digit($rangeStart)) {
+            // Whole row(s), e.g. 2:3
+            return ($endRow < $startRow) ? '' : "$startRow:$endRow";
+        }
+        if ($endColumn < $startColumn) {
+            return '';
+        }
+        $startColumnString = Coordinate::stringFromColumnIndex($startColumn);
+        $endColumnString = Coordinate::stringFromColumnIndex($endColumn);
+        if (ctype_alpha($rangeStart)) {
+            // Whole column(s), e.g. B:C
+            return "$startColumnString:$endColumnString";
+        }
+        if ($endRow < $startRow) {
+            return '';
+        }
+
+        return "$startColumnString$startRow:$endColumnString$endRow";
     }
 
     /**
@@ -277,7 +365,9 @@ class ReferenceHelper
         $aNewMergeCells = []; // the new array of all merge cells
         foreach ($aMergeCells as $cellAddress => &$value) {
             $newReference = $this->updateCellReference($cellAddress);
-            $aNewMergeCells[$newReference] = $newReference;
+            if ($newReference) {
+                $aNewMergeCells[$newReference] = $newReference;
+            }
         }
         $worksheet->setMergeCells($aNewMergeCells); // replace the merge cells array
     }
@@ -291,15 +381,39 @@ class ReferenceHelper
      */
     protected function adjustProtectedCells(Worksheet $worksheet, int $numberOfColumns, int $numberOfRows): void
     {
-        $aProtectedCells = $worksheet->getProtectedCells();
-        ($numberOfColumns > 0 || $numberOfRows > 0)
-            ? uksort($aProtectedCells, [self::class, 'cellReverseSort'])
-            : uksort($aProtectedCells, [self::class, 'cellSort']);
-        foreach ($aProtectedCells as $cellAddress => $value) {
-            $newReference = $this->updateCellReference($cellAddress);
-            if ($cellAddress !== $newReference) {
-                $worksheet->protectCells($newReference, $value, true);
-                $worksheet->unprotectCells($cellAddress);
+        $aProtectedCells = $worksheet->getProtectedCellRanges();
+        /** @var CellReferenceHelper */
+        $cellReferenceHelper = $this->cellReferenceHelper;
+        if ($numberOfRows >= 0 && $numberOfColumns >= 0) {
+            foreach ($aProtectedCells as $key2 => $value) {
+                $ranges = $value->allRanges();
+                $newKey = $separator = '';
+                foreach ($ranges as $range) {
+                    $oldKey = $range[0] . (array_key_exists(1, $range) ? (':' . $range[1]) : '');
+                    $newKey .= $separator . $this->updateCellReference($oldKey);
+                    $separator = ' ';
+                }
+                if ($key2 !== $newKey) {
+                    $worksheet->unprotectCells($key2);
+                    $worksheet->protectCells($newKey, $value->getPassword(), true, $value->getName(), $value->getSecurityDescriptor());
+                }
+            }
+        } else {
+            foreach ($aProtectedCells as $key2 => $value) {
+                $range = str_replace([' ', ',', "\0"], ["\0", ' ', ','], $key2);
+                $extracted = Coordinate::extractAllCellReferencesInRange($range);
+                $outArray = [];
+                foreach ($extracted as $cellAddress) {
+                    if (!$cellReferenceHelper->cellAddressInDeleteRange($cellAddress)) {
+                        $outArray[$this->updateCellReference($cellAddress)] = 'x';
+                    }
+                }
+                $outArray2 = Coordinate::mergeRangesInCollection($outArray);
+                $newKey = implode(' ', array_keys($outArray2));
+                if ($key2 !== $newKey) {
+                    $worksheet->unprotectCells($key2);
+                    $worksheet->protectCells($newKey, $value->getPassword(), true, $value->getName(), $value->getSecurityDescriptor());
+                }
             }
         }
     }
@@ -427,36 +541,61 @@ class ReferenceHelper
             $cell = $worksheet->getCell($coordinate);
             $cellIndex = Coordinate::columnIndexFromString($cell->getColumn());
 
-            if ($cellIndex - 1 + $numberOfColumns < 0) {
+            // Don't update cells that are being removed
+            if ($numberOfColumns < 0 && $cellIndex >= $beforeColumn + $numberOfColumns && $cellIndex < $beforeColumn) {
                 continue;
             }
 
-            // New coordinate
-            $newCoordinate = Coordinate::stringFromColumnIndex($cellIndex + $numberOfColumns) . ($cell->getRow() + $numberOfRows);
-
             // Should the cell be updated? Move value and cellXf index from one cell to another.
             if (($cellIndex >= $beforeColumn) && ($cell->getRow() >= $beforeRow)) {
-                // Update cell styles
-                $worksheet->getCell($newCoordinate)->setXfIndex($cell->getXfIndex());
-
-                // Insert this cell at its new location
-                if ($cell->getDataType() === DataType::TYPE_FORMULA) {
-                    // Formula should be adjusted
+                // New coordinate
+                $newColumn = $cellIndex + $numberOfColumns;
+                $newRow = $cell->getRow() + $numberOfRows;
+                if ($newColumn > 0 && $newRow > 0 && $newColumn <= AddressRange::MAX_COLUMN_INT && $newRow <= AddressRange::MAX_ROW) {
+                    $newCoordinate = Coordinate::stringFromColumnIndex($newColumn) . $newRow;
+                    // Update cell styles
                     $worksheet->getCell($newCoordinate)
-                        ->setValue($this->updateFormulaReferences($cell->getValueString(), $beforeCellAddress, $numberOfColumns, $numberOfRows, $worksheet->getTitle(), true));
-                } else {
-                    // Cell value should not be adjusted
-                    $worksheet->getCell($newCoordinate)->setValueExplicit($cell->getValue(), $cell->getDataType());
+                        ->setXfIndex($cell->getXfIndex());
+
+                    // Insert this cell at its new location
+                    if ($cell->getDataType() === DataType::TYPE_FORMULA) {
+                        // Formula should be adjusted
+                        $worksheet->getCell($newCoordinate)
+                            ->setValue(
+                                $this->updateFormulaReferences(
+                                    $cell->getValueString(),
+                                    $beforeCellAddress,
+                                    $numberOfColumns,
+                                    $numberOfRows,
+                                    $worksheet->getTitle(),
+                                    true
+                                )
+                            );
+                    } else {
+                        // Cell value should not be adjusted
+                        $worksheet->getCell($newCoordinate)
+                            ->setValueExplicit($cell->getValue(), $cell->getDataType());
+                    }
                 }
 
                 // Clear the original cell
-                $worksheet->getCellCollection()->delete($coordinate);
+                $worksheet->getCellCollection()
+                    ->delete($coordinate);
             } else {
                 /*    We don't need to update styles for rows/columns before our insertion position,
                         but we do still need to adjust any formulae in those cells                    */
                 if ($cell->getDataType() === DataType::TYPE_FORMULA) {
                     // Formula should be adjusted
-                    $cell->setValue($this->updateFormulaReferences($cell->getValueString(), $beforeCellAddress, $numberOfColumns, $numberOfRows, $worksheet->getTitle(), true));
+                    $cell->setValue(
+                        $this->updateFormulaReferences(
+                            $cell->getValueString(),
+                            $beforeCellAddress,
+                            $numberOfColumns,
+                            $numberOfRows,
+                            $worksheet->getTitle(),
+                            true
+                        )
+                    );
                 }
             }
         }
@@ -465,7 +604,7 @@ class ReferenceHelper
         $highestColumn = $worksheet->getHighestColumn();
         $highestRow = $worksheet->getHighestRow();
 
-        if ($numberOfColumns > 0 && $beforeColumn - 2 > 0) {
+        if ($numberOfColumns > 0 && $beforeColumn > 1) {
             $this->duplicateStylesByColumn($worksheet, $beforeColumn, $beforeRow, $highestRow, $numberOfColumns);
         }
 
@@ -492,7 +631,7 @@ class ReferenceHelper
         $this->adjustConditionalFormatting($worksheet, $numberOfColumns, $numberOfRows);
 
         // Update worksheet: data validations
-        $this->adjustDataValidations($worksheet, $numberOfColumns, $numberOfRows);
+        $this->adjustDataValidations($worksheet, $numberOfColumns, $numberOfRows, $beforeCellAddress);
 
         // Update worksheet: merge cells
         $this->adjustMergeCells($worksheet);
@@ -517,12 +656,7 @@ class ReferenceHelper
             $worksheet->freezePane($splitCell, $topLeftCell);
         }
 
-        // Page setup
-        if ($worksheet->getPageSetup()->isPrintAreaSet()) {
-            $worksheet->getPageSetup()->setPrintArea(
-                $this->updateCellReference($worksheet->getPageSetup()->getPrintArea())
-            );
-        }
+        $this->updatePrintAreas($worksheet, $beforeCellAddress, $numberOfColumns, $numberOfRows);
 
         // Update worksheet: drawings
         $aDrawings = $worksheet->getDrawingCollection();
@@ -548,16 +682,153 @@ class ReferenceHelper
         $worksheet->garbageCollect();
     }
 
-    private static function matchSheetName(?string $match, string $worksheetName): bool
+    private function updatePrintAreas(Worksheet $worksheet, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): void
     {
-        return $match === null || $match === '' || $match === "'\u{fffc}'" || $match === "'\u{fffb}'" || strcasecmp(trim($match, "'"), $worksheetName) === 0;
+        $pageSetup = $worksheet->getPageSetup();
+        if (!$pageSetup->isPrintAreaSet()) {
+            return;
+        }
+        $printAreas = explode(',', $pageSetup->getPrintArea());
+        $newPrintAreas = [];
+        foreach ($printAreas as $printArea) {
+            $result = $this->updatePrintArea($printArea, $beforeCellAddress, $numberOfColumns, $numberOfRows);
+            if ($result !== '') {
+                $newPrintAreas[] = $result;
+            }
+        }
+        $result = implode(',', $newPrintAreas);
+        if ($result === '') {
+            $pageSetup->clearPrintArea();
+        } else {
+            $pageSetup->setPrintArea($result);
+        }
     }
 
-    private static function sheetnameBeforeCells(string $match, string $worksheetName, string $cells): string
+    private function updatePrintArea(string $printArea, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): string
     {
-        $toString = ($match > '') ? "$match!" : '';
+        $coordinates = Coordinate::indexesFromString($beforeCellAddress);
+        if (preg_match('/^([A-Z]{1,3})(\d{1,7}):([A-Z]{1,3})(\d{1,7})$/i', $printArea, $matches) === 1) {
+            $firstRow = (int) $matches[2];
+            $lastRow = (int) $matches[4];
+            $firstColumnString = $matches[1];
+            $lastColumnString = $matches[3];
+            if ($numberOfRows < 0) {
+                $affectedRow = $coordinates[1] + $numberOfRows - 1;
+                $lastAffectedRow = $coordinates[1] - 1;
+                if ($affectedRow >= $firstRow && $affectedRow <= $lastRow) {
+                    $newLastRow = max($affectedRow, $lastRow + $numberOfRows);
+                    if ($newLastRow >= $firstRow) {
+                        return $matches[1] . $matches[2] . ':' . $matches[3] . $newLastRow;
+                    }
 
-        return str_replace(["\u{fffc}", "'\u{fffb}'"], $worksheetName, $toString) . $cells;
+                    return '';
+                }
+                if ($lastAffectedRow >= $firstRow && $affectedRow <= $lastRow) {
+                    $newFirstRow = $affectedRow + 1;
+                    $newLastRow = $lastRow + $numberOfRows;
+                    if ($newFirstRow >= 1 && $newLastRow >= $newFirstRow) {
+                        return $matches[1] . $newFirstRow . ':' . $matches[3] . $newLastRow;
+                    }
+
+                    return '';
+                }
+            }
+            if ($numberOfColumns < 0) {
+                $firstColumnInt = Coordinate::columnIndexFromString($firstColumnString);
+                $lastColumnInt = Coordinate::columnIndexFromString($lastColumnString);
+                $affectedColumn = $coordinates[0] + $numberOfColumns - 1;
+                $lastAffectedColumn = $coordinates[0] - 1;
+                if ($affectedColumn >= $firstColumnInt && $affectedColumn <= $lastColumnInt) {
+                    $newLastColumnInt = max($affectedColumn, $lastColumnInt + $numberOfColumns);
+                    if ($newLastColumnInt >= $firstColumnInt) {
+                        $newLastColumnString = Coordinate::stringFromColumnIndex($newLastColumnInt);
+
+                        return $matches[1] . $matches[2] . ':' . $newLastColumnString . $matches[4];
+                    }
+
+                    return '';
+                }
+                if ($affectedColumn < $firstColumnInt && $lastAffectedColumn > $lastColumnInt) {
+                    return '';
+                }
+                if ($lastAffectedColumn >= $firstColumnInt && $lastAffectedColumn <= $lastColumnInt) {
+                    $newFirstColumn = $affectedColumn + 1;
+                    $newLastColumn = $lastColumnInt + $numberOfColumns;
+                    if ($newFirstColumn >= 1 && $newLastColumn >= $newFirstColumn) {
+                        $firstString = Coordinate::stringFromColumnIndex($newFirstColumn);
+                        $lastString = Coordinate::stringFromColumnIndex($newLastColumn);
+
+                        return $firstString . $matches[2] . ':' . $lastString . $matches[4];
+                    }
+
+                    return '';
+                }
+            }
+        }
+
+        return $this->updateCellReference($printArea);
+    }
+
+    /** @return string[] */
+    private static function splitFormulaBlocks(string $formula): array
+    {
+        if (strpbrk($formula, '"([') === false) {
+            return [$formula];
+        }
+
+        // Only the named outer capture is returned by preg_split. Existing
+        // function-pattern captures must not add extra alternating blocks.
+        $function = self::REFERENCE_BEGIN . '(?<!!)' . Calculation::CALCULATION_REGEXP_FUNCTION;
+        $brackets = "\\[(?:[^\\[\\]']++|'[\\[\\]#'])*+\\]";
+        $pattern = '/(?n)(?<protected>"(?:[^"]++|"")*+(?:"|$)|' . $function
+            . '|(?!' . self::SHEETNAME . '!)' . $brackets . ')|'
+            . self::SHEETNAME . '!(*SKIP)(*F)/ui';
+
+        return preg_split($pattern, $formula, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$formula];
+    }
+
+    private static function isCellFunctionCall(string $block): bool
+    {
+        if (!str_ends_with($block, '(')) {
+            return false;
+        }
+        $name = strtoupper(ltrim(rtrim(substr($block, 0, -1)), '@'));
+
+        return self::isValidCellReference($name) && !isset(Calculation::getFunctions()[$name]);
+    }
+
+    private static function isValidCellReference(string $reference): bool
+    {
+        if (preg_match('/^\$?([A-Z]{1,3})\$?([1-9][0-9]{0,6})$/iD', $reference, $parts) !== 1) {
+            return false;
+        }
+
+        return (strlen($parts[1]) < strlen(AddressRange::MAX_COLUMN) || strcmp(strtoupper($parts[1]), AddressRange::MAX_COLUMN) <= 0)
+            && (int) $parts[2] <= AddressRange::MAX_ROW;
+    }
+
+    private function updateFormulaRange(string $from, string $to, bool $includeAbsoluteReferences, bool $onlyAbsoluteReferences): string
+    {
+        if (ctype_digit(ltrim($from, '$'))) {
+            if (self::isValidCellReference('A' . $from) && self::isValidCellReference('A' . $to)) {
+                $from = substr($this->updateCellReference('$A' . $from, $includeAbsoluteReferences, $onlyAbsoluteReferences, true), 2);
+                $to = substr($this->updateCellReference('$A' . $to, $includeAbsoluteReferences, $onlyAbsoluteReferences, false), 2);
+            }
+        } elseif (ctype_alpha(ltrim($from, '$'))) {
+            if (self::isValidCellReference($from . '1') && self::isValidCellReference($to . '1')) {
+                $from = substr($this->updateCellReference($from . '$1', $includeAbsoluteReferences, $onlyAbsoluteReferences, true), 0, -2);
+                $to = substr($this->updateCellReference($to . '$1', $includeAbsoluteReferences, $onlyAbsoluteReferences, false), 0, -2);
+            }
+        } else {
+            if (self::isValidCellReference($from)) {
+                $from = $this->updateCellReference($from, $includeAbsoluteReferences, $onlyAbsoluteReferences, true);
+            }
+            if (self::isValidCellReference($to)) {
+                $to = $this->updateCellReference($to, $includeAbsoluteReferences, $onlyAbsoluteReferences, false);
+            }
+        }
+
+        return "$from:$to";
     }
 
     /**
@@ -580,7 +851,13 @@ class ReferenceHelper
         bool $includeAbsoluteReferences = false,
         bool $onlyAbsoluteReferences = false
     ): string {
-        $callback = fn (array $matches): string => (strcasecmp(trim($matches[2], "'"), $worksheetName) === 0) ? (($matches[2][0] === "'") ? "'\u{fffc}'!" : "'\u{fffb}'!") : "'\u{fffd}'!";
+        $formulaLength = mb_strlen($formula);
+        if (str_starts_with($formula, '=')) {
+            --$formulaLength;
+        }
+        if ($formulaLength > Calculation::MAX_FORMULA_LENGTH) {
+            throw new Exception('Formula exceeds the maximum supported length');
+        }
         if (
             $this->cellReferenceHelper === null
             || $this->cellReferenceHelper->refreshRequired($beforeCellAddress, $numberOfColumns, $numberOfRows)
@@ -588,132 +865,67 @@ class ReferenceHelper
             $this->cellReferenceHelper = new CellReferenceHelper($beforeCellAddress, $numberOfColumns, $numberOfRows);
         }
 
-        //    Update cell references in the formula
-        $formulaBlocks = explode('"', $formula);
-        $i = false;
-        foreach ($formulaBlocks as &$formulaBlock) {
-            //    Ignore blocks that were enclosed in quotes (alternating entries in the $formulaBlocks array after the explode)
-            $i = $i === false;
-            if ($i) {
-                $adjustCount = 0;
-                $newCellTokens = $cellTokens = [];
-                //    Search for row ranges (e.g. 'Sheet1'!3:5 or 3:5) with or without $ absolutes (e.g. $3:5)
-                $formulaBlockx = ' ' . (preg_replace_callback(self::SHEETNAME_PART_WITH_SLASHES, $callback, $formulaBlock) ?? $formulaBlock) . ' ';
-                $matchCount = preg_match_all('/' . self::REFHELPER_REGEXP_ROWRANGE . '/mui', $formulaBlockx, $matches, PREG_SET_ORDER);
-                if ($matchCount > 0) {
-                    foreach ($matches as $match) {
-                        $fromString = self::sheetnameBeforeCells($match[2], $worksheetName, "{$match[3]}:{$match[4]}");
-                        $modified3 = substr($this->updateCellReference('$A' . $match[3], $includeAbsoluteReferences, $onlyAbsoluteReferences), 2);
-                        $modified4 = substr($this->updateCellReference('$A' . $match[4], $includeAbsoluteReferences, $onlyAbsoluteReferences), 2);
+        $referencePattern = self::REFERENCE_BEGIN . '(?<reference>' . self::CELL . '(?::' . self::CELL . ')?|'
+            . self::ROW . ':' . self::ROW . '|' . self::COLUMN . ':' . self::COLUMN . ')' . self::REFERENCE_END;
+        $sheetNameUpper = StringHelper::strToUpper($worksheetName);
+        $formulaBlocks = self::splitFormulaBlocks($formula);
+        foreach ($formulaBlocks as $index => $formulaBlock) {
+            if ($index % 2 === 1 && !self::isCellFunctionCall($formulaBlock)) {
+                continue;
+            }
+            $pattern = $referencePattern;
+            if (str_contains($formulaBlock, '!')) {
+                // Skip the whole sheet prefix even when it qualifies a defined name.
+                $pattern = '(?:(?<sheet>' . self::SHEETNAME . ')!)?' . $pattern . '|' . self::SHEETNAME . '!(*SKIP)(*F)';
+            }
+            preg_match_all('/' . $pattern . '/mui', $formulaBlock, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+            $offset = 0;
+            $updated = '';
+            foreach ($matches as $match) {
+                [$token, $start] = $match[0];
+                $sheetName = $match['sheet'][0] ?? '';
+                if ($sheetName !== '' && StringHelper::strToUpper(Worksheet::unApostrophizeTitle($sheetName)) !== $sheetNameUpper) {
+                    continue;
+                }
 
-                        if ($match[3] . ':' . $match[4] !== $modified3 . ':' . $modified4) {
-                            if (self::matchSheetName($match[2], $worksheetName)) {
-                                $toString = self::sheetnameBeforeCells($match[2], $worksheetName, "$modified3:$modified4");
-                                //    Max worksheet size is 1,048,576 rows by 16,384 columns in Excel 2007, so our adjustments need to be at least one digit more
-                                $column = 100000;
-                                $row = 10000000 + (int) trim($match[3], '$');
-                                $cellIndex = "{$column}{$row}";
-
-                                $newCellTokens[$cellIndex] = preg_quote($toString, '/');
-                                $cellTokens[$cellIndex] = '/(?<!\d\$\!)' . preg_quote($fromString, '/') . '(?!\d)/i';
-                                ++$adjustCount;
-                            }
-                        }
+                $reference = $match['reference'][0];
+                if (str_contains($reference, ':')) {
+                    [$from, $to] = explode(':', $reference, 2);
+                    $replacement = $this->updateFormulaRange($from, $to, $includeAbsoluteReferences, $onlyAbsoluteReferences);
+                } else {
+                    if (!self::isValidCellReference($reference)) {
+                        continue;
                     }
-                }
-                //    Search for column ranges (e.g. 'Sheet1'!C:E or C:E) with or without $ absolutes (e.g. $C:E)
-                $formulaBlockx = ' ' . (preg_replace_callback(self::SHEETNAME_PART_WITH_SLASHES, $callback, $formulaBlock) ?? $formulaBlock) . ' ';
-                $matchCount = preg_match_all('/' . self::REFHELPER_REGEXP_COLRANGE . '/mui', $formulaBlockx, $matches, PREG_SET_ORDER);
-                if ($matchCount > 0) {
-                    foreach ($matches as $match) {
-                        $fromString = self::sheetnameBeforeCells($match[2], $worksheetName, "{$match[3]}:{$match[4]}");
-                        $modified3 = substr($this->updateCellReference($match[3] . '$1', $includeAbsoluteReferences, $onlyAbsoluteReferences), 0, -2);
-                        $modified4 = substr($this->updateCellReference($match[4] . '$1', $includeAbsoluteReferences, $onlyAbsoluteReferences), 0, -2);
-
-                        if ($match[3] . ':' . $match[4] !== $modified3 . ':' . $modified4) {
-                            if (self::matchSheetName($match[2], $worksheetName)) {
-                                $toString = self::sheetnameBeforeCells($match[2], $worksheetName, "$modified3:$modified4");
-                                //    Max worksheet size is 1,048,576 rows by 16,384 columns in Excel 2007, so our adjustments need to be at least one digit more
-                                $column = Coordinate::columnIndexFromString(trim($match[3], '$')) + 100000;
-                                $row = 10000000;
-                                $cellIndex = "{$column}{$row}";
-
-                                $newCellTokens[$cellIndex] = preg_quote($toString, '/');
-                                $cellTokens[$cellIndex] = '/(?<![A-Z\$\!])' . preg_quote($fromString, '/') . '(?![A-Z])/i';
-                                ++$adjustCount;
-                            }
-                        }
+                    // A cell can also be one end of a range whose other end is a defined name.
+                    $previous = $start - 1;
+                    while ($previous >= 0 && ctype_space($formulaBlock[$previous])) {
+                        --$previous;
                     }
-                }
-                //    Search for cell ranges (e.g. 'Sheet1'!A3:C5 or A3:C5) with or without $ absolutes (e.g. $A1:C$5)
-                $formulaBlockx = ' ' . (preg_replace_callback(self::SHEETNAME_PART_WITH_SLASHES, $callback, "$formulaBlock") ?? "$formulaBlock") . ' ';
-                $matchCount = preg_match_all('/' . self::REFHELPER_REGEXP_CELLRANGE . '/mui', $formulaBlockx, $matches, PREG_SET_ORDER);
-                if ($matchCount > 0) {
-                    foreach ($matches as $match) {
-                        $fromString = self::sheetnameBeforeCells($match[2], $worksheetName, "{$match[3]}:{$match[4]}");
-                        $modified3 = $this->updateCellReference($match[3], $includeAbsoluteReferences, $onlyAbsoluteReferences);
-                        $modified4 = $this->updateCellReference($match[4], $includeAbsoluteReferences, $onlyAbsoluteReferences);
-
-                        if ($match[3] . $match[4] !== $modified3 . $modified4) {
-                            if (self::matchSheetName($match[2], $worksheetName)) {
-                                $toString = self::sheetnameBeforeCells($match[2], $worksheetName, "$modified3:$modified4");
-                                [$column, $row] = Coordinate::coordinateFromString($match[3]);
-                                //    Max worksheet size is 1,048,576 rows by 16,384 columns in Excel 2007, so our adjustments need to be at least one digit more
-                                $column = Coordinate::columnIndexFromString(trim($column, '$')) + 100000;
-                                $row = (int) trim($row, '$') + 10000000;
-                                $cellIndex = "{$column}{$row}";
-
-                                $newCellTokens[$cellIndex] = preg_quote($toString, '/');
-                                $cellTokens[$cellIndex] = '/(?<![A-Z]\$\!)' . preg_quote($fromString, '/') . '(?!\d)/i';
-                                ++$adjustCount;
-                            }
-                        }
+                    $next = $start + strlen($token);
+                    while (isset($formulaBlock[$next]) && ctype_space($formulaBlock[$next])) {
+                        ++$next;
                     }
+                    $topLeft = ($formulaBlock[$next] ?? '') === ':' ? true
+                        : (($previous >= 0 && $formulaBlock[$previous] === ':') ? false : null);
+                    $replacement = $this->updateCellReference($reference, $includeAbsoluteReferences, $onlyAbsoluteReferences, $topLeft);
                 }
-                //    Search for cell references (e.g. 'Sheet1'!A3 or C5) with or without $ absolutes (e.g. $A1 or C$5)
-
-                $formulaBlockx = ' ' . (preg_replace_callback(self::SHEETNAME_PART_WITH_SLASHES, $callback, $formulaBlock) ?? $formulaBlock) . ' ';
-                $matchCount = preg_match_all('/' . self::REFHELPER_REGEXP_CELLREF . '/mui', $formulaBlockx, $matches, PREG_SET_ORDER);
-
-                if ($matchCount > 0) {
-                    foreach ($matches as $match) {
-                        $fromString = self::sheetnameBeforeCells($match[2], $worksheetName, "{$match[3]}");
-
-                        $modified3 = $this->updateCellReference($match[3], $includeAbsoluteReferences, $onlyAbsoluteReferences);
-                        if ($match[3] !== $modified3) {
-                            if (self::matchSheetName($match[2], $worksheetName)) {
-                                $toString = self::sheetnameBeforeCells($match[2], $worksheetName, "$modified3");
-                                [$column, $row] = Coordinate::coordinateFromString($match[3]);
-                                $columnAdditionalIndex = $column[0] === '$' ? 1 : 0;
-                                $rowAdditionalIndex = $row[0] === '$' ? 1 : 0;
-                                //    Max worksheet size is 1,048,576 rows by 16,384 columns in Excel 2007, so our adjustments need to be at least one digit more
-                                $column = Coordinate::columnIndexFromString(trim($column, '$')) + 100000;
-                                $row = (int) trim($row, '$') + 10000000;
-                                $cellIndex = $row . $rowAdditionalIndex . $column . $columnAdditionalIndex;
-
-                                $newCellTokens[$cellIndex] = preg_quote($toString, '/');
-                                $cellTokens[$cellIndex] = '/(?<![A-Z\$\!])' . preg_quote($fromString, '/') . '(?!\d)/i';
-                                ++$adjustCount;
-                            }
-                        }
-                    }
+                if ($replacement === $reference) {
+                    continue;
                 }
-                if ($adjustCount > 0) {
-                    if ($numberOfColumns > 0 || $numberOfRows > 0) {
-                        krsort($cellTokens);
-                        krsort($newCellTokens);
-                    } else {
-                        ksort($cellTokens);
-                        ksort($newCellTokens);
-                    }   //  Update cell references in the formula
-                    $formulaBlock = str_replace('\\', '', (string) preg_replace($cellTokens, $newCellTokens, $formulaBlock));
+                if ($sheetName !== '') {
+                    $prefix = $sheetName[0] === "'" ? "'" . str_replace("'", "''", $worksheetName) . "'" : $worksheetName;
+                    $replacement = $prefix . '!' . $replacement;
                 }
+                $updated .= substr($formulaBlock, $offset, $start - $offset) . $replacement;
+                $offset = $start + strlen($token);
+            }
+            if ($offset !== 0) {
+                $formulaBlocks[$index] = $updated . substr($formulaBlock, $offset);
             }
         }
-        unset($formulaBlock);
 
         //    Then rebuild the formula string
-        return implode('"', $formulaBlocks);
+        return implode('', $formulaBlocks);
     }
 
     /**
@@ -860,7 +1072,7 @@ class ReferenceHelper
      *
      * @return string Updated cell range
      */
-    private function updateCellReference(string $cellReference = 'A1', bool $includeAbsoluteReferences = false, bool $onlyAbsoluteReferences = false): string
+    private function updateCellReference(string $cellReference = 'A1', bool $includeAbsoluteReferences = false, bool $onlyAbsoluteReferences = false, ?bool $topLeft = null)
     {
         // Is it in another worksheet? Will not have to update anything.
         if (str_contains($cellReference, '!')) {
@@ -872,7 +1084,7 @@ class ReferenceHelper
             /** @var CellReferenceHelper */
             $cellReferenceHelper = $this->cellReferenceHelper;
 
-            return $cellReferenceHelper->updateCellReference($cellReference, $includeAbsoluteReferences, $onlyAbsoluteReferences);
+            return $cellReferenceHelper->updateCellReference($cellReference, $includeAbsoluteReferences, $onlyAbsoluteReferences, $topLeft);
         }
 
         // Range
@@ -921,7 +1133,6 @@ class ReferenceHelper
     private function updateNamedRange(DefinedName $definedName, Worksheet $worksheet, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): void
     {
         $cellAddress = $definedName->getValue();
-        $asFormula = ($cellAddress[0] === '=');
         if ($definedName->getWorksheet() === $worksheet) {
             /**
              * If we delete the entire range that is referenced by a Named Range, MS Excel sets the value to #REF!
@@ -930,12 +1141,10 @@ class ReferenceHelper
              * TODO Can we work out a method to identify Named Ranges that cease to be valid, so that we can replace
              *      them with a #REF!
              */
-            if ($asFormula === true) {
-                $formula = $this->updateFormulaReferences($cellAddress, $beforeCellAddress, $numberOfColumns, $numberOfRows, $worksheet->getTitle(), true, true);
-                $definedName->setValue($formula);
-            } else {
-                $definedName->setValue($this->updateCellReference(ltrim($cellAddress, '='), true));
-            }
+            // The value may or may not start with '=' (the Xlsx reader loads it without one,
+            // usually prefixed with the sheet name); both forms are updated the same way.
+            $formula = $this->updateFormulaReferences($cellAddress, $beforeCellAddress, $numberOfColumns, $numberOfRows, $worksheet->getTitle(), true, true);
+            $definedName->setValue($formula);
         }
     }
 
@@ -978,14 +1187,14 @@ class ReferenceHelper
                 $cellReferenceHelper = $this->cellReferenceHelper;
                 if (ctype_alpha($range[$i][$j])) {
                     $range[$i][$j] = Coordinate::coordinateFromString(
-                        $cellReferenceHelper->updateCellReference($range[$i][$j] . '1', $includeAbsoluteReferences, $onlyAbsoluteReferences)
+                        $cellReferenceHelper->updateCellReference($range[$i][$j] . '1', $includeAbsoluteReferences, $onlyAbsoluteReferences, null)
                     )[0];
                 } elseif (ctype_digit($range[$i][$j])) {
                     $range[$i][$j] = Coordinate::coordinateFromString(
-                        $cellReferenceHelper->updateCellReference('A' . $range[$i][$j], $includeAbsoluteReferences, $onlyAbsoluteReferences)
+                        $cellReferenceHelper->updateCellReference('A' . $range[$i][$j], $includeAbsoluteReferences, $onlyAbsoluteReferences, null)
                     )[1];
                 } else {
-                    $range[$i][$j] = $cellReferenceHelper->updateCellReference($range[$i][$j], $includeAbsoluteReferences, $onlyAbsoluteReferences);
+                    $range[$i][$j] = $cellReferenceHelper->updateCellReference($range[$i][$j], $includeAbsoluteReferences, $onlyAbsoluteReferences, null);
                 }
             }
         }
@@ -1023,7 +1232,7 @@ class ReferenceHelper
     private function clearStripCell(Worksheet $worksheet, string $coordinate): void
     {
         $worksheet->removeConditionalStyles($coordinate);
-        $worksheet->setHyperlink($coordinate);
+        $worksheet->setHyperlink($coordinate, null, false);
         $worksheet->setDataValidation($coordinate);
         $worksheet->removeComment($coordinate);
 
@@ -1068,6 +1277,7 @@ class ReferenceHelper
         }
     }
 
+    /** @param mixed[] $autoFilterColumns */
     private function adjustAutoFilterDeleteRules(int $columnIndex, int $numberOfColumns, array $autoFilterColumns, AutoFilter $autoFilter): void
     {
         // If we're actually deleting any columns that fall within the autofilter range,
@@ -1109,8 +1319,8 @@ class ReferenceHelper
 
         do {
             $autoFilter->shiftColumn($startColID, $toColID);
-            StringHelper::stringIncrement($startColID);
             StringHelper::stringIncrement($toColID);
+            StringHelper::stringIncrement($startColID);
         } while ($startColID !== $endColID);
     }
 
@@ -1150,6 +1360,7 @@ class ReferenceHelper
         }
     }
 
+    /** @param mixed[] $tableColumns */
     private function adjustTableDeleteRules(int $columnIndex, int $numberOfColumns, array $tableColumns, Table $table): void
     {
         // If we're actually deleting any columns that fall within the table range,
@@ -1191,15 +1402,15 @@ class ReferenceHelper
 
         do {
             $table->shiftColumn($startColID, $toColID);
-            StringHelper::stringIncrement($startColID);
             StringHelper::stringIncrement($toColID);
+            StringHelper::stringIncrement($startColID);
         } while ($startColID !== $endColID);
     }
 
     private function duplicateStylesByColumn(Worksheet $worksheet, int $beforeColumn, int $beforeRow, int $highestRow, int $numberOfColumns): void
     {
         $beforeColumnName = Coordinate::stringFromColumnIndex($beforeColumn - 1);
-        for ($i = $beforeRow; $i <= $highestRow - 1; ++$i) {
+        for ($i = $beforeRow; $i <= $highestRow; ++$i) {
             // Style
             $coordinate = $beforeColumnName . $i;
             if ($worksheet->cellExists($coordinate)) {
