@@ -55,7 +55,7 @@
         "doctrine/collections": "^1.8 || ^2.1",
         "ramsey/uuid": "^3.9 || ^4.2",
         "egulias/email-validator": "^2.1.25 || ^3.2",
-        "ezyang/htmlpurifier": "^4.16",
+        "se7enxweb/htmlpurifier": "~4.19.2",
         "xemlock/htmlpurifier-html5": ">=0.1.11, <1.0",
         "knplabs/knp-menu-bundle": "^2.3 || ^3.2",
         "swaggest/json-schema": "^0.12.41",

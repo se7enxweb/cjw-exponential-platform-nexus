@@ -84,7 +84,7 @@ class EzLinkDirectDownload implements Converter
             if ($content !== null && $content->hasField('file')) {
                 $field = $content->getField('file');
                 if (!$field->isEmpty()) {
-                    $url = $this->router->generate('ngsite_download', ['contentId' => $content->id, 'fieldId' => $field->id, 'isInline' => $link->hasAttribute('custom:inline')]);
+                    $url = $this->router->generate('ngsite_download', ['contentId' => $content->id, 'fieldId' => $field->id, 'isInline' => (int) $link->hasAttribute('custom:inline')]);
                 }
             }
 

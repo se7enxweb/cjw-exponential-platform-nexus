@@ -60,7 +60,7 @@ final class JsonValidatorTest extends TestCase
     public function testValidateJsonThrowsJsonValidationExceptionWithParseError(): void
     {
         $this->expectException(JsonValidationException::class);
-        $this->expectExceptionMessage('Provided data is not a valid JSON string: Syntax error (error code 4)');
+        $this->expectExceptionMessageMatches('/^Provided data is not a valid JSON string: Syntax error( near location \d+:\d+)? \(error code 4\)$/');
 
         $this->validator->validateJson('INVALID', '{ "type": "array" }');
     }

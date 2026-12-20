@@ -1,0 +1,49 @@
+name: CI
+
+# Validates composer.json and lints every PHP file on every supported PHP version. The bundle is
+# resolved with its 7x requirements in the projects that use it (Exponential Platform Nexus and the
+# 2.5 line of se7enxweb/exponential-platform-dxp), with Composer's security blocking on.
+
+on:
+    push:
+        branches:
+            - master
+            - '[0-9]+.[0-9]+'
+    pull_request: ~
+    workflow_dispatch: ~
+
+permissions:
+    contents: read
+
+jobs:
+    lint:
+        name: PHP ${{ matrix.php }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+
+        strategy:
+            fail-fast: false
+            matrix:
+                php:
+                    - '7.4'
+                    - '8.0'
+                    - '8.1'
+                    - '8.3'
+                    - '8.5'
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: intl, xsl, gd
+                  tools: composer:v2
+
+            - name: Validate composer.json
+              run: composer validate --no-check-lock --no-check-publish
+
+            - name: Lint PHP files
+              run: find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null

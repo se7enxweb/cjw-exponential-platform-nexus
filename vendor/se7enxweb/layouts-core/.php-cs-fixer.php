@@ -9,6 +9,13 @@ return (new Netgen\Layouts\CodingStandard\PhpCsFixer\Config())
         // tests working by overriding the function, which would not be possible
         // if function was imported from global namespace
         'native_function_invocation' => ['include' => ['@all'], 'exclude' => ['time']],
+
+        // This line supports PHP 7.4, which does not allow trailing commas
+        // in parameter lists, closure use lists or match expressions
+        'trailing_comma_in_multiline' => ['elements' => ['arrays', 'arguments']],
+
+        // mb_trim() and mb_rtrim() exist only from PHP 8.4
+        'mb_str_functions' => false,
     ])
     ->setFinder(
         PhpCsFixer\Finder::create()

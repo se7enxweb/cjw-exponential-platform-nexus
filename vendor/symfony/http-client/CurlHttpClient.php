@@ -189,6 +189,10 @@ final class CurlHttpClient implements HttpClientInterface, LoggerAwareInterface,
             }
 
             foreach ($options['resolve'] as $resolveHost => $ip) {
+                if (null !== $ip && str_starts_with((string) $resolveHost, '-')) {
+                    throw new InvalidArgumentException(sprintf('Cannot resolve host "%s": curl would read it as the removal of an entry.', $resolveHost));
+                }
+
                 $resolve[] = null === $ip ? "-$resolveHost:$port" : "$resolveHost:$port:$ip";
                 $multi->dnsCache->hostnames[$resolveHost] = $ip;
                 $multi->dnsCache->removals["-$resolveHost:$port"] = "-$resolveHost:$port";
@@ -363,7 +367,7 @@ final class CurlHttpClient implements HttpClientInterface, LoggerAwareInterface,
             return false;
         }
 
-        foreach (['proxy', 'no_proxy', 'bindto', 'local_cert', 'local_pk'] as $k) {
+        foreach (['proxy', 'no_proxy', 'bindto', 'local_cert', 'local_pk', 'verify_peer', 'verify_host', 'cafile', 'capath', 'ciphers', 'peer_fingerprint', 'extra'] as $k) {
             if ($options[$k] !== $pushedResponse->parentOptions[$k]) {
                 return false;
             }
@@ -446,10 +450,11 @@ final class CurlHttpClient implements HttpClientInterface, LoggerAwareInterface,
 
             if ($redirectHeaders && isset($location['authority'])) {
                 // Authorization and Cookie headers MUST NOT follow except for the initial scheme and authority
-                $requestHeaders = $url['scheme'] === $redirectHeaders['scheme'] && $location['authority'] === $redirectHeaders['authority'] ? $redirectHeaders['with_auth'] : $redirectHeaders['no_auth'];
-                curl_setopt($ch, \CURLOPT_HTTPHEADER, $requestHeaders);
+                $redirectHeaders['current'] = $url['scheme'] === $redirectHeaders['scheme'] && $location['authority'] === $redirectHeaders['authority'] ? 'with_auth' : 'no_auth';
+                curl_setopt($ch, \CURLOPT_HTTPHEADER, $redirectHeaders[$redirectHeaders['current']]);
             } elseif ($noContent && $redirectHeaders) {
-                curl_setopt($ch, \CURLOPT_HTTPHEADER, $redirectHeaders['with_auth']);
+                // A relative redirect stays on the origin of the previous request
+                curl_setopt($ch, \CURLOPT_HTTPHEADER, $redirectHeaders[$redirectHeaders['current'] ?? 'with_auth']);
             }
 
             $proxy = self::getProxyUrl($options['proxy'], $url);
@@ -542,6 +547,7 @@ final class CurlHttpClient implements HttpClientInterface, LoggerAwareInterface,
             \CURLOPT_CERTINFO => 'capture_peer_cert_chain',
             \CURLOPT_USERAGENT => 'normalized_headers',
             \CURLOPT_REFERER => 'headers',
+            \CURLOPT_COOKIE => 'headers',
             // options used in CurlResponse
             \CURLOPT_NOPROGRESS => 'on_progress',
             \CURLOPT_PROGRESSFUNCTION => 'on_progress',
@@ -573,6 +579,7 @@ final class CurlHttpClient implements HttpClientInterface, LoggerAwareInterface,
             \CURLOPT_PROTOCOLS,
             \CURLOPT_REDIR_PROTOCOLS,
             \CURLOPT_COOKIEFILE,
+            \CURLOPT_UNRESTRICTED_AUTH,
             \CURLINFO_REDIRECT_COUNT,
         ];
 

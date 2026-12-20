@@ -11,8 +11,11 @@ namespace EzSystems\PlatformInstallerBundle\Installer;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DBALException;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Platforms\MySqlPlatform;
+use Doctrine\DBAL\Platforms\SqlitePlatform;
 use Doctrine\DBAL\Schema\Schema;
 use EzSystems\DoctrineSchema\API\Builder\SchemaBuilder;
+use EzSystems\DoctrineSchema\Database\DbPlatform\SqliteDbPlatform;
 use Symfony\Component\Console\Helper\ProgressBar;
 
 /**
@@ -49,6 +52,13 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         // note: schema is built using Schema Builder event-driven API
         $schema = $this->schemaBuilder->buildSchema();
         $databasePlatform = $this->db->getDatabasePlatform();
+        // Use SqliteDbPlatform for SQLite so composite PKs are generated correctly.
+        // The base SqlitePlatform drops composite PKs when any column has autoincrement;
+        // SqliteDbPlatform overrides getCreateTableSQL to disable autoincrement on
+        // composite-PK tables first, producing the correct PRIMARY KEY(id, version) DDL.
+        if ($databasePlatform instanceof SqlitePlatform && !($databasePlatform instanceof SqliteDbPlatform)) {
+            $databasePlatform = new SqliteDbPlatform();
+        }
         $queries = array_merge(
             $this->getDropSqlStatementsForExistingSchema($schema, $databasePlatform),
             // generate schema DDL queries
@@ -67,15 +77,25 @@ class CoreInstaller extends DbBasedInstaller implements Installer
         $progressBar = new ProgressBar($this->output);
         $progressBar->start($queriesCount);
 
+        // MySQL and MariaDB commit implicitly on every DDL statement, so a transaction around the schema
+        // is gone after the first CREATE TABLE, and from PHP 8.0 on PDO throws "There is no active
+        // transaction" on the commit. Only platforms with transactional DDL get one.
+        $transactional = !$databasePlatform instanceof MySqlPlatform;
         try {
-            $this->db->beginTransaction();
+            if ($transactional) {
+                $this->db->beginTransaction();
+            }
             foreach ($queries as $query) {
                 $this->db->exec($query);
                 $progressBar->advance(1);
             }
-            $this->db->commit();
+            if ($transactional) {
+                $this->db->commit();
+            }
         } catch (DBALException $e) {
-            $this->db->rollBack();
+            if ($transactional && $this->db->isTransactionActive()) {
+                $this->db->rollBack();
+            }
             throw $e;
         }
 

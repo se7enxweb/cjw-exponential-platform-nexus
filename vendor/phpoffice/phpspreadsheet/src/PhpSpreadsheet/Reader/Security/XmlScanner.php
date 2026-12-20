@@ -14,14 +14,17 @@ class XmlScanner
     /** @var ?callable */
     private $callback;
 
-    public function __construct(string $pattern = '<!DOCTYPE')
+    public const HTML_PATTERN = '<!ENTITY';
+    public const XML_PATTERN = '<!DOCTYPE';
+
+    public function __construct(string $pattern = self::XML_PATTERN)
     {
         $this->pattern = $pattern;
     }
 
     public static function getInstance(Reader\IReader $reader): self
     {
-        $pattern = ($reader instanceof Reader\Html) ? '<!ENTITY' : '<!DOCTYPE';
+        $pattern = ($reader instanceof Reader\Html) ? self::HTML_PATTERN : self::XML_PATTERN;
 
         return new self($pattern);
     }
@@ -69,7 +72,7 @@ class XmlScanner
 
     private function findCharSet(string $xml): string
     {
-        if (substr($xml, 0, 4) === "\x4c\x6f\xa7\x94") {
+        if (str_starts_with($xml, "\x4c\x6f\xa7\x94")) {
             throw new Reader\Exception('EBCDIC encoding not permitted');
         }
         $encoding = Reader\Csv::guessEncodingBom('', $xml);
@@ -92,7 +95,7 @@ class XmlScanner
     public function scan($xml): string
     {
         // Don't rely purely on libxml_disable_entity_loader()
-        $pattern = '/\0*' . implode('\0*', str_split($this->pattern)) . '\0*/';
+        $pattern = '/\0*' . implode('\0*', mb_str_split($this->pattern, 1, 'UTF-8')) . '\0*/';
 
         $xml = "$xml";
         if (preg_match($pattern, $xml)) {
@@ -107,6 +110,7 @@ class XmlScanner
         if ($this->callback !== null) {
             $xml = call_user_func($this->callback, $xml);
         }
+        /** @var string $xml */
 
         return $xml;
     }

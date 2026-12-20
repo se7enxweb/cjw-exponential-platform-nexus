@@ -19,7 +19,7 @@
         }
     ],
     "require": {
-        "php": "^7.4",
+        "php": "^7.4 || ^8.0",
         "se7enxweb/ezpublish-kernel": "^7.5",
         "se7enxweb/ez-core-extra-bundle": "^3.0",
         "netgen/ngsymfonytools": "^1.3"

@@ -23,6 +23,15 @@ abstract class AbstractHeader implements HeaderInterface
 {
     public const PHRASE_PATTERN = '(?:(?:(?:(?:(?:(?:(?:[ \t]*(?:\r\n))?[ \t])?(\((?:(?:(?:[ \t]*(?:\r\n))?[ \t])|(?:(?:[\x01-\x08\x0B\x0C\x0E-\x19\x7F]|[\x21-\x27\x2A-\x5B\x5D-\x7E])|(?:\\[\x00-\x08\x0B\x0C\x0E-\x7F])|(?1)))*(?:(?:[ \t]*(?:\r\n))?[ \t])?\)))*(?:(?:(?:(?:[ \t]*(?:\r\n))?[ \t])?(\((?:(?:(?:[ \t]*(?:\r\n))?[ \t])|(?:(?:[\x01-\x08\x0B\x0C\x0E-\x19\x7F]|[\x21-\x27\x2A-\x5B\x5D-\x7E])|(?:\\[\x00-\x08\x0B\x0C\x0E-\x7F])|(?1)))*(?:(?:[ \t]*(?:\r\n))?[ \t])?\)))|(?:(?:[ \t]*(?:\r\n))?[ \t])))?[a-zA-Z0-9!#\$%&\'\*\+\-\/=\?\^_`\{\}\|~]+(?:(?:(?:(?:[ \t]*(?:\r\n))?[ \t])?(\((?:(?:(?:[ \t]*(?:\r\n))?[ \t])|(?:(?:[\x01-\x08\x0B\x0C\x0E-\x19\x7F]|[\x21-\x27\x2A-\x5B\x5D-\x7E])|(?:\\[\x00-\x08\x0B\x0C\x0E-\x7F])|(?1)))*(?:(?:[ \t]*(?:\r\n))?[ \t])?\)))*(?:(?:(?:(?:[ \t]*(?:\r\n))?[ \t])?(\((?:(?:(?:[ \t]*(?:\r\n))?[ \t])|(?:(?:[\x01-\x08\x0B\x0C\x0E-\x19\x7F]|[\x21-\x27\x2A-\x5B\x5D-\x7E])|(?:\\[\x00-\x08\x0B\x0C\x0E-\x7F])|(?1)))*(?:(?:[ \t]*(?:\r\n))?[ \t])?\)))|(?:(?:[ \t]*(?:\r\n))?[ \t])))?)|(?:(?:(?:(?:(?:[ \t]*(?:\r\n))?[ \t])?(\((?:(?:(?:[ \t]*(?:\r\n))?[ \t])|(?:(?:[\x01-\x08\x0B\x0C\x0E-\x19\x7F]|[\x21-\x27\x2A-\x5B\x5D-\x7E])|(?:\\[\x00-\x08\x0B\x0C\x0E-\x7F])|(?1)))*(?:(?:[ \t]*(?:\r\n))?[ \t])?\)))*(?:(?:(?:(?:[ \t]*(?:\r\n))?[ \t])?(\((?:(?:(?:[ \t]*(?:\r\n))?[ \t])|(?:(?:[\x01-\x08\x0B\x0C\x0E-\x19\x7F]|[\x21-\x27\x2A-\x5B\x5D-\x7E])|(?:\\[\x00-\x08\x0B\x0C\x0E-\x7F])|(?1)))*(?:(?:[ \t]*(?:\r\n))?[ \t])?\)))|(?:(?:[ \t]*(?:\r\n))?[ \t])))?"((?:(?:[ \t]*(?:\r\n))?[ \t])?(?:(?:[\x01-\x08\x0B\x0C\x0E-\x19\x7F]|[\x21\x23-\x5B\x5D-\x7E])|(?:\\[\x00-\x08\x0B\x0C\x0E-\x7F])))*(?:(?:[ \t]*(?:\r\n))?[ \t])?"(?:(?:(?:(?:[ \t]*(?:\r\n))?[ \t])?(\((?:(?:(?:[ \t]*(?:\r\n))?[ \t])|(?:(?:[\x01-\x08\x0B\x0C\x0E-\x19\x7F]|[\x21-\x27\x2A-\x5B\x5D-\x7E])|(?:\\[\x00-\x08\x0B\x0C\x0E-\x7F])|(?1)))*(?:(?:[ \t]*(?:\r\n))?[ \t])?\)))*(?:(?:(?:(?:[ \t]*(?:\r\n))?[ \t])?(\((?:(?:(?:[ \t]*(?:\r\n))?[ \t])|(?:(?:[\x01-\x08\x0B\x0C\x0E-\x19\x7F]|[\x21-\x27\x2A-\x5B\x5D-\x7E])|(?:\\[\x00-\x08\x0B\x0C\x0E-\x7F])|(?1)))*(?:(?:[ \t]*(?:\r\n))?[ \t])?\)))|(?:(?:[ \t]*(?:\r\n))?[ \t])))?))+?)';
 
+    // Same grammar as PHRASE_PATTERN, with possessive quantifiers
+    // PHRASE_PATTERN is kept for BC, but it can backtrack exponentially
+    private const PHRASE_REGEX = '/(?(DEFINE)'
+        .'(?<fws>(?:[ \t]*+\r\n)?[ \t])'
+        .'(?<comment>\((?:[\x01-\x08\x0B\x0C\x0E-\x19\x21-\x27\x2A-\x5B\x5D-\x7F \t]++|\r\n[ \t]|(?&comment))*+\))'
+        .'(?<cfws>(?:(?&fws)?+(?&comment))*+(?&fws)?+)'
+        .'(?<word>(?&cfws)(?:[a-zA-Z0-9!#$%&\'*+\-\/=?^_`{}|~]++|"(?:(?&fws)?+[\x01-\x08\x0B\x0C\x0E-\x19\x21\x23-\x5B\x5D-\x7F])*+(?&fws)?+")(?&cfws))'
+        .')^(?&word)++$/D';
+
     private static $encoder;
 
     private $name;
@@ -96,7 +105,7 @@ abstract class AbstractHeader implements HeaderInterface
         $phraseStr = $string;
 
         // If it's not valid
-        if (!preg_match('/^'.self::PHRASE_PATTERN.'$/D', $phraseStr)) {
+        if (!preg_match(self::PHRASE_REGEX, $phraseStr)) {
             // .. but it is just ascii text, try escaping some characters
             // and make it a quoted-string
             if (preg_match('/^[\x00-\x08\x0B\x0C\x0E-\x7F]*$/D', $phraseStr)) {
@@ -185,21 +194,25 @@ abstract class AbstractHeader implements HeaderInterface
             $tokens[] = $encodedToken;
         }
 
+        $mergedTokens = $tokens;
+        // neighbours are read at the positions they would have if the merged tokens had been removed from the list
+        $offset = 0;
         foreach ($tokens as $i => $token) {
             // whitespace(s) between 2 encoded tokens
             if (
                 0 < $i
-                && isset($tokens[$i + 1])
+                && isset($tokens[$i + $offset + 1])
                 && preg_match('~^[\t ]+$~', $token)
-                && $this->tokenNeedsEncoding($tokens[$i - 1])
-                && $this->tokenNeedsEncoding($tokens[$i + 1])
+                && $this->tokenNeedsEncoding($tokens[$i + $offset - 1])
+                && $this->tokenNeedsEncoding($tokens[$i + $offset + 1])
             ) {
-                $tokens[$i - 1] .= $token.$tokens[$i + 1];
-                array_splice($tokens, $i, 2);
+                $mergedTokens[$i + $offset - 1] .= $token.$tokens[$i + $offset + 1];
+                unset($mergedTokens[$i + $offset], $mergedTokens[$i + $offset + 1]);
+                $offset += 2;
             }
         }
 
-        return $tokens;
+        return array_values($mergedTokens);
     }
 
     /**

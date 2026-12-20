@@ -44,6 +44,8 @@ class Averages extends AggregateBase
                 return ExcelError::VALUE();
             }
             if (self::isAcceptedCountable($arg, $k)) {
+                /** @var float|int|numeric-string $arg */
+                /** @var float|int|numeric-string $aMean */
                 $returnValue += abs($arg - $aMean);
                 ++$aCount;
             }
@@ -83,6 +85,7 @@ class Averages extends AggregateBase
                 return ExcelError::VALUE();
             }
             if (self::isAcceptedCountable($arg, $k)) {
+                /** @var float|int|numeric-string $arg */
                 $returnValue += $arg;
                 ++$aCount;
             }
@@ -115,7 +118,17 @@ class Averages extends AggregateBase
         $aCount = 0;
         // Loop through arguments
         foreach (Functions::flattenArrayIndexed($args) as $k => $arg) {
-            if (is_numeric($arg)) {
+            if (Functions::isCellValue($k)) {
+                // Cell references: empty cells are ignored, text counts as 0
+                if ($arg === null) {
+                    continue;
+                }
+                if (is_bool($arg)) {
+                    $arg = (int) $arg;
+                } elseif (!is_int($arg) && !is_float($arg)) {
+                    $arg = 0;
+                }
+            } elseif (is_numeric($arg)) {
                 // do nothing
             } elseif (is_bool($arg)) {
                 $arg = (int) $arg;
@@ -153,15 +166,17 @@ class Averages extends AggregateBase
 
         $returnValue = ExcelError::NAN();
 
+        /** @var array<float|int> */
         $aArgs = self::filterArguments($aArgs);
         $valueCount = count($aArgs);
         if ($valueCount > 0) {
             sort($aArgs, SORT_NUMERIC);
             $valueCount = $valueCount / 2;
             if ($valueCount == floor($valueCount)) {
+                $valueCount = (int) $valueCount;
                 $returnValue = ($aArgs[$valueCount--] + $aArgs[$valueCount]) / 2;
             } else {
-                $valueCount = floor($valueCount);
+                $valueCount = (int) floor($valueCount);
                 $returnValue = $aArgs[$valueCount];
             }
         }
@@ -196,6 +211,11 @@ class Averages extends AggregateBase
         return $returnValue;
     }
 
+    /**
+     * @param mixed[] $args
+     *
+     * @return mixed[]
+     */
     protected static function filterArguments(array $args): array
     {
         return array_filter(
@@ -210,6 +230,8 @@ class Averages extends AggregateBase
     /**
      * Special variant of array_count_values that isn't limited to strings and integers,
      * but can work with floating point numbers as values.
+     *
+     * @param mixed[] $data
      */
     private static function modeCalc(array $data): float|string
     {
@@ -219,9 +241,11 @@ class Averages extends AggregateBase
         $maxfreqkey = '';
         $maxfreqdatum = '';
         foreach ($data as $datum) {
+            /** @var float|string $datum */
             $found = false;
             ++$index;
             foreach ($frequencyArray as $key => $value) {
+                /** @var string[] $value */
                 if ((string) $value['value'] == (string) $datum) {
                     ++$frequencyArray[$key]['frequency'];
                     $freq = $frequencyArray[$key]['frequency'];
@@ -230,7 +254,7 @@ class Averages extends AggregateBase
                         $maxfreqkey = $key;
                         $maxfreqdatum = $datum;
                     } elseif ($freq == $maxfreq) {
-                        if ($frequencyArray[$key]['index'] < $frequencyArray[$maxfreqkey]['index']) {
+                        if ($frequencyArray[$key]['index'] < $frequencyArray[$maxfreqkey]['index']) { //* @phpstan-ignore offsetAccess.notFound (not sure what phpstan wants)
                             $maxfreqkey = $key;
                             $maxfreqdatum = $datum;
                         }

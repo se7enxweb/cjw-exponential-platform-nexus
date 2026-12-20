@@ -3,7 +3,8 @@
 /*
  * This file is part of the Predis package.
  *
- * (c) Daniele Alessandri <suppakilla@gmail.com>
+ * (c) 2009-2020 Daniele Alessandri
+ * (c) 2021-2026 Till Krüss
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -13,22 +14,18 @@ namespace Predis\Transaction;
 
 /**
  * Utility class used to track the state of a MULTI / EXEC transaction.
- *
- * @author Daniele Alessandri <suppakilla@gmail.com>
  */
 class MultiExecState
 {
-    const INITIALIZED = 1;    // 0b00001
-    const INSIDEBLOCK = 2;    // 0b00010
-    const DISCARDED = 4;    // 0b00100
-    const CAS = 8;    // 0b01000
-    const WATCH = 16;   // 0b10000
+    public const INITIALIZED = 1;    // 0b00001
+    public const INSIDEBLOCK = 2;    // 0b00010
+    public const DISCARDED = 4;    // 0b00100
+    public const CAS = 8;    // 0b01000
+    public const WATCH = 16;   // 0b10000
+    public const ABORTED = 32;   // 0b100000
 
     private $flags;
 
-    /**
-     *
-     */
     public function __construct()
     {
         $this->flags = 0;
@@ -162,5 +159,15 @@ class MultiExecState
     public function isDiscarded()
     {
         return $this->check(self::DISCARDED);
+    }
+
+    /**
+     * Returns the state of the ABORTED flag.
+     *
+     * @return bool
+     */
+    public function isAborted()
+    {
+        return $this->check(self::ABORTED);
     }
 }

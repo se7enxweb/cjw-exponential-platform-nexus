@@ -131,8 +131,7 @@ final class RangeTypeTest extends TestCase
                 [
                     'undefined_value' => 'Value',
                 ],
-                [
-                ],
+                [],
                 [
                     'max' => 5,
                 ],

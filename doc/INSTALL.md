@@ -11,9 +11,9 @@
 
    PHP 8.0 or later. The latest version of the 8.5 branch is recommended.
 
-   Composer installs the Exponential legacy kernel that fits the PHP version: on PHP 8.1
-   and later the latest release (6.0.14), on PHP 8.0 the 6.0.x line (6.0.15), which is the
-   kernel line that runs on PHP 8.0.
+   The Exponential legacy kernel always comes from its main branch: the project requires
+   se7enxweb/exponential as dev-main (aliased 6.0.x-dev) on every PHP version, never a
+   kernel release.
 
    Note that you will have to increase the default "memory_limit" setting
    which is located in the "php.ini" configuration file to 464 MB or larger. (Don't

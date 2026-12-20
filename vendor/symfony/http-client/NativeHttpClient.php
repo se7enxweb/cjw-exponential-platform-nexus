@@ -258,6 +258,9 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
                 $url['authority'] = substr_replace($url['authority'], $ip, -\strlen($host) - \strlen($port), \strlen($host));
             }
 
+            // the fragment is for the client only, but the full URL is sent to proxies
+            unset($url['fragment']);
+
             return [self::createRedirectResolver($options, $url['scheme'], $authority, $proxy, $info, $onProgress), implode('', $url)];
         };
 
@@ -442,6 +445,8 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
                 $url['authority'] = substr_replace($url['authority'], $ip, -\strlen($host) - \strlen($port), \strlen($host));
             }
 
+            unset($url['fragment']);
+
             return implode('', $url);
         };
     }
@@ -470,8 +475,18 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
             }
         }
 
-        if (null !== $proxy['auth']) {
-            $requestHeaders[] = 'Proxy-Authorization: '.$proxy['auth'];
+        // PHP removes Proxy-Authorization from requests sent through a tunnel only when no other header contains this name before it
+        $proxyAuth = null;
+
+        foreach ($requestHeaders as $i => $h) {
+            if (0 === stripos($h, 'Proxy-Authorization:')) {
+                $proxyAuth = $proxyAuth ?? $h;
+                unset($requestHeaders[$i]);
+            }
+        }
+
+        if (null !== $proxyAuth || null !== $proxy['auth']) {
+            array_unshift($requestHeaders, $proxyAuth ?? 'Proxy-Authorization: '.$proxy['auth']);
         }
 
         stream_context_set_option($context, 'http', 'proxy', $proxy['url']);

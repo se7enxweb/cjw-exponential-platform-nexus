@@ -14,11 +14,12 @@ jobs:
   tests:
     name: ${{ matrix.php }} / ${{ matrix.symfony }} / ${{ matrix.script }} / ${{ matrix.db }}
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental == true }}
 
     strategy:
       fail-fast: false
       matrix:
-        php: ['7.4', '8.4']
+        php: ['7.4', '8.4', '8.6']
         symfony: ['~5.4.0', '~6.4.0']
         script: ['test', 'test-api']
         db: ['sqlite']
@@ -61,8 +62,16 @@ jobs:
             script: 'test-api-legacy'
             db: 'sqlite'
             deps: 'low'
+          - php: '8.7'
+            symfony: '~6.4.0'
+            script: 'test'
+            db: 'sqlite'
+            deps: 'normal'
+            experimental: true
         exclude:
           - php: '8.4'
+            symfony: '~3.4.0'
+          - php: '8.6'
             symfony: '~3.4.0'
           - php: '7.4'
             symfony: '~6.4.0'
@@ -114,6 +123,27 @@ jobs:
 
       - run: composer config extra.symfony.require ${{ matrix.symfony }}
 
+      # The PHP 7.4 legs use 7x Synergy, the maintained fork of Symfony that
+      # replaces symfony/*, and the 7x fork of Twig instead of the upstream
+      # packages, which have no release for PHP 7.4 that Composer accepts.
+      # Composer matches advisories by the names a package replaces, so the
+      # advisories the forks fix are ignored by id. Every id in
+      # .github/audit-ignore names the fork release that carries the fix, and
+      # the conflict files keep the vulnerable upstream versions out.
+      - run: |
+          composer require --no-update se7enxweb/synergy:3.4.62 se7enxweb/twig:2.16.6
+          # symfony/runtime is only needed by the Symfony 5.4 and 6.4 test application
+          # and conflicts with the dotenv component Synergy 3.4 ships
+          composer remove --dev --no-update symfony/runtime
+          jq --slurpfile i .github/audit-ignore/synergy-3.4.json --slurpfile c .github/audit-ignore/synergy-3.4-conflict.json '.config.audit.ignore = $i[0] | .conflict = ((.conflict // {}) + $c[0])' composer.json > composer.json.new
+          mv composer.json.new composer.json
+        if: ${{ matrix.php == '7.4' && matrix.symfony == '~3.4.0' }}
+      - run: |
+          composer require --no-update se7enxweb/synergy:5.4.60 se7enxweb/twig:3.11.6
+          jq --slurpfile i .github/audit-ignore/twig-3.11.json --slurpfile c .github/audit-ignore/twig-3.11-conflict.json '.config.audit.ignore = $i[0] | .conflict = ((.conflict // {}) + $c[0])' composer.json > composer.json.new
+          mv composer.json.new composer.json
+        if: ${{ matrix.php == '7.4' && matrix.symfony == '~5.4.0' }}
+
       # Adds a dependency required for Symfony 3.4 script due to incompatibility
       # of symfony/proxy-manager-bridge and laminas/laminas-code
       - run: composer require --dev --no-update laminas/laminas-zendframework-bridge
@@ -126,5 +156,13 @@ jobs:
       -
         run: composer update --prefer-dist --prefer-lowest --prefer-stable
         if: ${{ matrix.deps == 'low' }}
+
+      # No upstream copy of a package the forks replace may be installed on the legs that ignore advisories
+      - run: |
+          if composer show -N | grep -E '^(symfony/(symfony|config|cache|doctrine-bridge|dom-crawler|expression-language|form|framework-bundle|http-foundation|http-kernel|monolog-bridge|routing|security-bundle|security-core|security-http|security-csrf|serializer|twig-bridge|twig-bundle|validator|yaml)|twig/twig)$'; then
+            echo 'An upstream Symfony or Twig package is installed next to the forks'
+            exit 1
+          fi
+        if: ${{ matrix.php == '7.4' && matrix.symfony != '~6.4.0' }}
 
       - run: composer ${{ matrix.script }}

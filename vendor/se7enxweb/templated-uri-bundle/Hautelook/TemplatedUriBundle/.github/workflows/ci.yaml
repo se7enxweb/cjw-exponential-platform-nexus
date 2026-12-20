@@ -1,0 +1,58 @@
+name: CI
+
+on:
+    push:
+        branches:
+            - main
+            - '[0-9]+.[0-9]+'
+    pull_request: ~
+    workflow_dispatch: ~
+
+jobs:
+    tests:
+        name: Tests (PHP ${{ matrix.php }}, Synergy ${{ matrix.synergy }})
+        runs-on: "ubuntu-latest"
+        timeout-minutes: 10
+
+        strategy:
+            fail-fast: false
+            matrix:
+                php:
+                    - '7.4'
+                    - '8.1'
+                    - '8.3'
+                    - '8.6'
+                synergy:
+                    - '5.4'
+                # Synergy 3.4 (the Symfony 3.4 line of eZ Platform 2.5 and kernel 7.5) on the lowest and highest PHP.
+                include:
+                    - php: '7.4'
+                      synergy: '3.4'
+                    - php: '8.6'
+                      synergy: '3.4'
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  tools: composer:v2
+
+            - name: Composer update (default security blocking)
+              run: |
+                  export COMPOSER_ROOT_VERSION=3.3.x-dev
+                  if [ "${{ matrix.synergy }}" = "3.4" ]; then composer require --no-update --no-interaction "se7enxweb/synergy:~3.4.62"; fi
+                  if php -r 'exit(PHP_VERSION_ID < 80002 ? 0 : 1);'; then composer require --no-update --no-interaction "se7enxweb/flysystem:^2.5.1"; fi
+                  if php -r 'exit(PHP_VERSION_ID < 80200 ? 0 : 1);'; then composer require --no-update --no-interaction "se7enxweb/jwt:4.3.1"; fi
+                  if php -r 'exit(PHP_VERSION_ID < 80100 ? 0 : 1);'; then composer require --no-update --no-interaction "se7enxweb/graphql-php:^14.11.12"; fi
+                  if [ "${{ matrix.synergy }}" != "3.4" ] && php -r 'exit(PHP_VERSION_ID < 80100 ? 0 : 1);'; then composer require --no-update --no-interaction "se7enxweb/twig:~3.11.5 || ~3.19.2"; fi
+                  composer update --no-progress --no-interaction
+
+            - name: Setup problem matchers for PHPUnit
+              run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
+
+            - name: Run test suite
+              run: ./vendor/bin/phpunit

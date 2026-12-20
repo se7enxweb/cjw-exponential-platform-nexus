@@ -22,6 +22,12 @@ parameters:
             message: '#Cannot call method fetchAllAssociative\(\) on Doctrine\\DBAL\\Result\|int#'
             path: tests/lib/Persistence/Doctrine/Helper/PositionHelperTest.php
 
+        # The rollback tests keep their handler mocks in properties typed as the handler interfaces
+        -
+            identifier: method.notFound
+            paths:
+                - tests/lib/Core/Service/TransactionRollback/*
+
         # Compatibility with Symfony 3.4
 
         - '#Method .+::createRequestEvent\(\) should return .+\\RequestEvent but returns .+\\GetResponseEvent.#'

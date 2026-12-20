@@ -33,6 +33,17 @@ final class Address
      */
     private const FROM_STRING_PATTERN = '~(?<displayName>[^<]*)<(?<addrSpec>.*)>[^>]*~';
 
+    /**
+     * Specials (RFC 5322, 3.2.3) other than "." and the "@" separator can only appear in quoted strings,
+     * comments and a domain-literal.
+     */
+    private const ADDR_SPEC_STRUCTURE_PATTERN = '/^
+        (?(DEFINE)(?<comment>\((?:[^()\\\\]++|\\\\.)*+\)))
+        (?:"(?:[^"\\\\]++|\\\\.)*+"|(?&comment)|[^"()<>\[\]@,;:\\\\]++)++
+        @
+        (?:(?:(?&comment)|[^"()<>\[\]@,;:\\\\]++)++|(?:(?&comment)|[ ])*+\[[^\[\]\\\\]*+\](?:(?&comment)|[ ])*+)
+    $/xD';
+
     private static $validator;
     private static $encoder;
 
@@ -91,7 +102,7 @@ final class Address
             return '';
         }
 
-        return sprintf('"%s"', preg_replace('/"/u', '\"', $this->getName()));
+        return sprintf('"%s"', preg_replace('/["\\\\]/', '\\\\$0', $this->getName()));
     }
 
     /**
@@ -113,6 +124,11 @@ final class Address
 
         if (!preg_match(self::FROM_STRING_PATTERN, $address, $matches)) {
             throw new InvalidArgumentException(sprintf('Could not parse "%s" to a "%s" instance.', $address, self::class));
+        }
+
+        // an addr-spec can hold "<" and ">" in a quoted string, a comment or a domain-literal, but never ends with ">"
+        if ('>' !== substr(rtrim($address), -1) && substr_count($address, '@') !== substr_count($matches['addrSpec'], '@')) {
+            return new self($address);
         }
 
         return new self($matches['addrSpec'], trim($matches['displayName'], ' \'"'));
@@ -148,11 +164,19 @@ final class Address
             throw new InvalidArgumentException(sprintf('Could not parse "%s" to a "%s" instance.', $string, self::class));
         }
 
+        if ('>' !== substr(rtrim($string), -1) && substr_count($string, '@') !== substr_count($matches['addrSpec'], '@')) {
+            return new self($string);
+        }
+
         return new self($matches['addrSpec'], trim($matches['displayName'], ' \'"'));
     }
 
     private static function isValidAddrSpec(string $address): bool
     {
+        if (!preg_match(self::ADDR_SPEC_STRUCTURE_PATTERN, $address)) {
+            return false;
+        }
+
         // the message id validation is needed as this class also holds the ids of the Message-ID,
         // In-Reply-To and References headers, but it accepts an unquoted "@" in the local part
         if (!self::$validator->isValid($address, class_exists(MessageIDValidation::class) ? new MessageIDValidation() : new RFCValidation())) {
