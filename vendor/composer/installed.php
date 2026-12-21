@@ -3358,9 +3358,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/twig' => array(
-            'pretty_version' => 'v2.16.6',
-            'version' => '2.16.6.0',
-            'reference' => '67f4fa2f6d8f416765dc0f180db2abd6b6113dd9',
+            'pretty_version' => 'v2.16.7',
+            'version' => '2.16.7.0',
+            'reference' => '70a818e34c9ba8d50dc527d865f07605b2aaf085',
             'type' => 'library',
             'install_path' => __DIR__ . '/../se7enxweb/twig',
             'aliases' => array(),
@@ -4263,7 +4263,7 @@
         'twig/twig' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v2.16.6',
+                0 => 'v2.16.7',
             ),
         ),
         'webimpress/safe-writer' => array(

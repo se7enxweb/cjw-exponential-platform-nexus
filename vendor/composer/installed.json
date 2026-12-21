@@ -22555,17 +22555,17 @@
         },
         {
             "name": "se7enxweb/twig",
-            "version": "v2.16.6",
-            "version_normalized": "2.16.6.0",
+            "version": "v2.16.7",
+            "version_normalized": "2.16.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/Twig.git",
-                "reference": "67f4fa2f6d8f416765dc0f180db2abd6b6113dd9"
+                "reference": "70a818e34c9ba8d50dc527d865f07605b2aaf085"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/Twig/zipball/67f4fa2f6d8f416765dc0f180db2abd6b6113dd9",
-                "reference": "67f4fa2f6d8f416765dc0f180db2abd6b6113dd9",
+                "url": "https://api.github.com/repos/se7enxweb/Twig/zipball/70a818e34c9ba8d50dc527d865f07605b2aaf085",
+                "reference": "70a818e34c9ba8d50dc527d865f07605b2aaf085",
                 "shasum": ""
             },
             "require": {
@@ -22581,8 +22581,8 @@
                 "psr/container": "^1.0",
                 "symfony/phpunit-bridge": "^5.4.9|^6.3"
             },
-            "time": "2026-11-25T08:37:25+00:00",
-            "published-time": "2026-11-25T08:40:53+00:00",
+            "time": "2026-12-21T09:59:57+00:00",
+            "published-time": "2026-12-21T10:00:34+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -22626,7 +22626,7 @@
                 "templating"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/Twig/tree/v2.16.6"
+                "source": "https://github.com/se7enxweb/Twig/tree/v2.16.7"
             },
             "funding": [
                 {
