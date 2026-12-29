@@ -8,6 +8,7 @@ use InvalidArgumentException as BaseInvalidArgumentException;
 use Netgen\Layouts\Exception\BadStateException;
 use Netgen\Layouts\Exception\InvalidArgumentException;
 use Netgen\Layouts\Exception\NotFoundException;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\Exception\Validation\ValidationException;
 use Netgen\Layouts\Utils\BackwardsCompatibility\ExceptionEventThrowableTrait;
 use Netgen\Layouts\Utils\BackwardsCompatibility\MainRequestEventTrait;
@@ -35,6 +36,7 @@ final class ExceptionConversionListener implements EventSubscriberInterface
         InvalidArgumentException::class => BadRequestHttpException::class,
         ValidationException::class => BadRequestHttpException::class,
         BadStateException::class => UnprocessableEntityHttpException::class,
+        ReadOnlyStorageException::class => UnprocessableEntityHttpException::class,
         // Various other useful exceptions
         AccessDeniedException::class => AccessDeniedHttpException::class,
         BaseInvalidArgumentException::class => BadRequestHttpException::class,

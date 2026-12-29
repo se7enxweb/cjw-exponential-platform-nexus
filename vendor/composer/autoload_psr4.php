@@ -228,7 +228,7 @@ return array(
     'EzSystems\\EzPlatformAdminUiAssetsBundle\\' => array($vendorDir . '/se7enxweb/ezplatform-admin-ui-assets'),
     'EzSystems\\DoctrineSchema\\' => array($vendorDir . '/se7enxweb/doctrine-dbal-schema/src/lib'),
     'EzSystems\\DoctrineSchemaBundle\\' => array($vendorDir . '/se7enxweb/doctrine-dbal-schema/src/bundle'),
-    'Egulias\\EmailValidator\\' => array($vendorDir . '/egulias/email-validator/src'),
+    'Egulias\\EmailValidator\\' => array($vendorDir . '/se7enxweb/email-validator/src'),
     'EdiModric\\Twig\\' => array($vendorDir . '/emodric/twig-package-versions/src'),
     'Doctrine\\Persistence\\' => array($vendorDir . '/doctrine/persistence/lib/Doctrine/Persistence'),
     'Doctrine\\ORM\\' => array($vendorDir . '/doctrine/orm/lib/Doctrine/ORM'),

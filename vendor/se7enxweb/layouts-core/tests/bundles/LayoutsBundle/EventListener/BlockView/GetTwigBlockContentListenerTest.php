@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Netgen\Bundle\LayoutsBundle\Tests\EventListener\BlockView;
 
 use Netgen\Bundle\LayoutsBundle\EventListener\BlockView\GetTwigBlockContentListener;
+use Netgen\Bundle\LayoutsBundle\EventListener\BlockView\MissingBlockReporter;
 use Netgen\Layouts\API\Values\Block\Block;
 use Netgen\Layouts\Block\BlockDefinition;
 use Netgen\Layouts\Block\TwigBlockDefinition;
@@ -16,6 +17,7 @@ use Netgen\Layouts\Tests\View\Stubs\View;
 use Netgen\Layouts\View\Twig\ContextualizedTwigTemplate;
 use Netgen\Layouts\View\View\BlockView;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
 use Ramsey\Uuid\Uuid;
 use stdClass;
 use Twig\Template;
@@ -146,8 +148,11 @@ final class GetTwigBlockContentListenerTest extends TestCase
         $block = Block::fromArray(
             [
                 'id' => Uuid::uuid4(),
+                'layoutId' => Uuid::uuid4(),
+                'viewType' => 'default',
                 'definition' => TwigBlockDefinition::fromArray(
                     [
+                        'identifier' => 'twig_block',
                         'handler' => new TwigBlockDefinitionHandler(['block1', 'block2']),
                     ],
                 ),
@@ -173,6 +178,14 @@ final class GetTwigBlockContentListenerTest extends TestCase
 
         self::assertArrayHasKey('twig_content', $event->getParameters());
         self::assertSame('', $event->getParameters()['twig_content']);
+
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects(self::once())->method('error');
+
+        $listener = new GetTwigBlockContentListener(new MissingBlockReporter($logger, true));
+        $listener->onRenderView($event);
+
+        self::assertStringContainsString('has no Twig block &quot;block1&quot; or &quot;block2&quot;.', $event->getParameters()['twig_content']);
     }
 
     /**

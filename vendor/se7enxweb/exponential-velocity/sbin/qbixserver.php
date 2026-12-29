@@ -1242,7 +1242,7 @@ if (!Q_Config::get('Q', 'compat', 'skipSourceCodeTransform', false)) {
 
 // Preload handlers if configured (Q.handlers.preload: true)
 if (method_exists('Q', 'preload')) {
-	Q::preload();
+	Q_WebServer::transformed(function () { Q::preload(); });
 }
 
 // CLI flag overrides
@@ -1867,7 +1867,8 @@ fwrite(STDERR, "  ├" . str_repeat('─', $W) . "┤\n");
 // The loop the server runs, as Q_Evented chose it (Q.webserver.eventLoop,
 // QBIX_EVENT_LOOP or auto), not a guess from which classes exist: Io\Poll is
 // opt-in, so a PHP that has it may well run stream_select.
-$evLoop = Q_Evented::label();
+// In --app mode the Platform's own Q_Evented is the one loaded, and it may have no label().
+$evLoop = method_exists('Q_Evented', 'label') ? Q_Evented::label() : 'event loop of the Platform';
 fwrite(STDERR, "  │" . str_pad("  Dashboard: /Q/dashboard", $W) . "│\n");
 fwrite(STDERR, "  │" . str_pad("  Health:    /Q/health", $W) . "│\n");
 fwrite(STDERR, "  │" . str_pad("  Docs:      /Q/docs", $W) . "│\n");
@@ -1887,6 +1888,22 @@ if (is_file($meshFile)) {
 fwrite(STDERR, "  │" . str_pad("  Ctrl+C to stop", $W) . "│\n");
 fwrite(STDERR, "  └" . str_repeat('─', $W) . "┘\n");
 fwrite(STDERR, "\n");
+
+// Listening on this machine only, the server is reached by visitors through a proxy on it. One that says nothing of
+// the visitor cannot be told from a program here (Q_WebServer::isLocalRequest()); the setting answers it either way.
+if ((in_array($opts['host'], array('localhost', '::1', '[::1]'), true) || strncmp((string) $opts['host'], '127.', 4) === 0)
+	&& Q_Config::get('Q', 'dashboard', 'local', null) === null
+	&& (int) Q_Config::get('Q', 'webserver', 'instance', 0) === 0) {
+	fwrite(STDERR, "  Warning: the server listens on this machine only. If visitors reach it through a proxy here, set"
+		. " Q.dashboard.local to false; true keeps the dashboard open to programs on this machine without this line.\n");
+}
+
+// Rules a site brings in a .htaccess file, which is not read (Q_WebServer_HtaccessNotice).
+if ((int) Q_Config::get('Q', 'webserver', 'instance', 0) === 0 && !$servingFromPhar && !$servingFromZip) {
+	require_once dirname(__DIR__) . '/src/Q/WebServer/HtaccessNotice.php';
+	foreach (Q_WebServer_HtaccessNotice::lines($webDir) as $__line) fwrite(STDERR, "  Notice: $__line\n");
+	unset($__line);
+}
 
 // ── Open browser if requested ──
 $openPath = $opts['open']

@@ -1,8 +1,8 @@
-pagelayout.title: 'Netgen Layouts'
+pagelayout.title: 'Exponential Platform Layouts'
 pagelayout.invalid_layout: 'This layout is invalid. You can remove it.'
 
 pagelayout.size_warning.title: 'The current window is too small'
-pagelayout.size_warning.warning: 'Consider resizing your browser window or switching to another device to properly display Netgen Layouts interface.'
+pagelayout.size_warning.warning: 'Consider resizing your browser window or switching to another device to properly display Exponential Platform Layouts interface.'
 
 layout.block.move: 'Move block'
 layout.block.delete: 'Delete block'
@@ -30,3 +30,9 @@ block.edit.notice.change_collection_type: 'IMPORTANT: By changing the collection
 block.notice.empty_collection: 'This block is empty. Please pick some items manually or use a dynamic collection to show items in this block.'
 block.notice.invalid_block: 'This block is invalid. You can remove it from the layout.'
 block.invalid_block: 'Invalid block'
+
+storage.limited.title: 'Not available here'
+storage.limited.denied: 'You do not have the permission to edit this layout.'
+storage.limited.missing: 'This layout does not exist, or it was deleted in Exponential.'
+storage.limited.block_notice: 'The layouts of this site are stored by Exponential Layouts. Grayed out settings can only be changed in Exponential.'
+storage.limited.translation_notice: 'The layouts of this site are stored by Exponential Layouts. Without a translation, a text is shown in the main language.'

@@ -7,7 +7,7 @@ namespace Netgen\Bundle\LayoutsDebugBundle\DataCollector;
 use Jean85\PrettyVersions;
 use Netgen\Bundle\LayoutsBundle\Templating\Twig\GlobalVariable;
 use Netgen\Layouts\API\Values\LayoutResolver\Rule;
-use Netgen\Layouts\Persistence\Doctrine\Handler\LayoutHandler;
+use Netgen\Layouts\Persistence\Handler\LayoutHandlerInterface;
 use Netgen\Layouts\View\View\BlockViewInterface;
 use Netgen\Layouts\View\View\LayoutViewInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,7 +23,7 @@ use function sprintf;
 
 final class LayoutsDataCollector extends DataCollector
 {
-    private LayoutHandler $layoutHandler;
+    private LayoutHandlerInterface $layoutHandler;
 
     private GlobalVariable $globalVariable;
 
@@ -37,7 +37,7 @@ final class LayoutsDataCollector extends DataCollector
     private array $layoutCache = [];
 
     public function __construct(
-        LayoutHandler $layoutHandler,
+        LayoutHandlerInterface $layoutHandler,
         GlobalVariable $globalVariable,
         LayoutUrlGeneratorInterface $layoutUrlGenerator,
         Environment $twig,

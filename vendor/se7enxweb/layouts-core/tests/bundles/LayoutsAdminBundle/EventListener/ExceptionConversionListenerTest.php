@@ -12,6 +12,7 @@ use Netgen\Layouts\Exception\API\ConfigException;
 use Netgen\Layouts\Exception\BadStateException;
 use Netgen\Layouts\Exception\InvalidArgumentException;
 use Netgen\Layouts\Exception\NotFoundException;
+use Netgen\Layouts\Exception\Persistence\ReadOnlyStorageException;
 use Netgen\Layouts\Exception\Validation\ValidationException;
 use Netgen\Layouts\Tests\Utils\BackwardsCompatibility\CreateEventTrait;
 use Netgen\Layouts\Utils\BackwardsCompatibility\ExceptionEventThrowableTrait;
@@ -172,6 +173,12 @@ final class ExceptionConversionListenerTest extends TestCase
             ],
             [
                 new BadStateException('param', 'Some error'),
+                UnprocessableEntityHttpException::class,
+                Response::HTTP_UNPROCESSABLE_ENTITY,
+                true,
+            ],
+            [
+                ReadOnlyStorageException::cannotStore('some reason'),
                 UnprocessableEntityHttpException::class,
                 Response::HTTP_UNPROCESSABLE_ENTITY,
                 true,

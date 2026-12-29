@@ -11,7 +11,8 @@
         }
     ],
     "replace": {
-        "ezsystems/ezpublish-community": "*"
+        "ezsystems/ezpublish-community": "*",
+        "se7enxweb/exponential-graphql": "*"
     },
     "autoload": {
         "psr-4": {

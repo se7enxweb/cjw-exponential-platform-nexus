@@ -37,6 +37,15 @@
         {% endfor %}
     {% endblock %}
 
+    {% if nglayouts_admin.storageLimited %}
+        <link rel="stylesheet" href="{{ asset('limited-storage.css', 'nglayouts_admin_css') }}">
+        <meta name="nglayouts-storage-title" content="{{ 'storage.limited.title'|trans }}">
+        <meta name="nglayouts-storage-denied" content="{{ 'storage.limited.denied'|trans }}">
+        <meta name="nglayouts-storage-missing" content="{{ 'storage.limited.missing'|trans }}">
+        {# Where the editor leads when a layout cannot be opened: the list of layouts, or the start page for users who may not open the administration #}
+        <meta name="nglayouts-storage-layouts" content="{{ is_granted('nglayouts:ui:access') ? path('nglayouts_admin_layouts_index') : app.request.baseUrl ~ '/' }}">
+    {% endif %}
+
     {{ nglayouts_template_plugin('app.stylesheets') }}
 </head>
 
@@ -69,6 +78,10 @@
             <script src="{{ asset('dev/js/netgen-layouts.js', 'nglayouts_app') }}" defer></script>
         {% else %}
             <script src="{{ asset('netgen-layouts.js', 'nglayouts_app_js') }}" defer></script>
+        {% endif %}
+
+        {% if nglayouts_admin.storageLimited %}
+            <script src="{{ asset('limited-storage.js', 'nglayouts_admin_js') }}" defer></script>
         {% endif %}
     {% endblock %}
 </body>

@@ -1,3 +1,4 @@
 {
-  "twig/twig": "<2.16.6 || >=3.0"
+  "twig/twig": "<2.16.7 || >=3.0",
+  "ocramius/proxy-manager": "<2.9"
 }
