@@ -19,6 +19,7 @@ use Netgen\Layouts\Exception\BadStateException;
 use Netgen\Layouts\Exception\NotFoundException;
 use Netgen\Layouts\Layout\Type\LayoutTypeInterface;
 use Netgen\Layouts\Persistence\Handler\LayoutHandlerInterface;
+use Netgen\Layouts\Persistence\Handler\LayoutPublishHandlerInterface;
 use Netgen\Layouts\Persistence\TransactionHandlerInterface;
 use Netgen\Layouts\Persistence\Values\Layout\Layout as PersistenceLayout;
 use Netgen\Layouts\Persistence\Values\Layout\LayoutCopyStruct;
@@ -536,6 +537,14 @@ final class LayoutService implements LayoutServiceInterface
 
         $publishedLayout = $this->transaction(
             function () use ($persistenceLayout): PersistenceLayout {
+                $publishedLayout = $this->layoutHandler instanceof LayoutPublishHandlerInterface ?
+                    $this->layoutHandler->publishLayout($persistenceLayout) :
+                    null;
+
+                if ($publishedLayout instanceof PersistenceLayout) {
+                    return $publishedLayout;
+                }
+
                 $this->layoutHandler->deleteLayout($persistenceLayout->id, Value::STATUS_ARCHIVED);
 
                 if ($this->layoutHandler->layoutExists($persistenceLayout->id, Value::STATUS_PUBLISHED)) {

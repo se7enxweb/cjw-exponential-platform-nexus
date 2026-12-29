@@ -15,6 +15,7 @@ use function array_merge_recursive;
 use function sprintf;
 
 /**
+ * @covers \Netgen\Bundle\LayoutsBundle\DependencyInjection\NetgenLayoutsExtension::configureStorage
  * @covers \Netgen\Bundle\LayoutsBundle\DependencyInjection\NetgenLayoutsExtension::getConfiguration
  * @covers \Netgen\Bundle\LayoutsBundle\DependencyInjection\NetgenLayoutsExtension::load
  * @covers \Netgen\Bundle\LayoutsBundle\DependencyInjection\NetgenLayoutsExtension::loadConfigFiles
@@ -41,6 +42,36 @@ final class NetgenLayoutsExtensionTest extends AbstractExtensionTestCase
         $extension = $this->container->getExtension('netgen_layouts');
 
         $this->extension = $extension;
+    }
+
+    /**
+     * @param array<string, string> $config
+     *
+     * @dataProvider storageDataProvider
+     */
+    public function testStorage(array $config, string $storage): void
+    {
+        $this->load($this->minimalConfig + $config);
+
+        foreach (['layout', 'block', 'collection', 'layout_resolver'] as $handler) {
+            $serviceId = sprintf('netgen_layouts.persistence.%s.handler', $handler);
+
+            $this->assertContainerBuilderHasAlias($serviceId, sprintf('netgen_layouts.persistence.%s.%s.handler', $storage, $handler));
+        }
+    }
+
+    /**
+     * @return iterable<string, array{array<string, string>, string}>
+     */
+    public static function storageDataProvider(): iterable
+    {
+        yield 'default' => [[], 'auto'];
+
+        yield 'auto' => [['storage' => 'auto'], 'auto'];
+
+        yield 'exponential' => [['storage' => 'exponential'], 'exponential'];
+
+        yield 'platform' => [['storage' => 'platform'], 'doctrine'];
     }
 
     /**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Netgen\Bundle\LayoutsAdminBundle\Tests\Controller\API;
 
 use ApiTestCase\JsonApiTestCase as BaseJsonApiTestCase;
+use Doctrine\DBAL\Connection;
 use Netgen\Layouts\Collection\Registry\QueryTypeRegistry;
 use Netgen\Layouts\Exception\RuntimeException;
 use Netgen\Layouts\Tests\App\Item\Value;
@@ -14,6 +15,8 @@ use Netgen\Layouts\Tests\Persistence\Doctrine\DatabaseTrait;
 use Netgen\Layouts\Tests\TestCase\LegacyTestCaseTrait;
 use Symfony\Component\HttpFoundation\Response;
 
+use function array_keys;
+use function array_reverse;
 use function count;
 use function getenv;
 use function json_decode;
@@ -59,6 +62,28 @@ abstract class JsonApiTestCase extends BaseJsonApiTestCase
         $this->client->setServerParameter('CONTENT_TYPE', 'application/json');
         $this->client->setServerParameter('PHP_AUTH_USER', (string) getenv('SF_USERNAME'));
         $this->client->setServerParameter('PHP_AUTH_PW', (string) getenv('SF_PASSWORD'));
+    }
+
+    /**
+     * Replaces the layouts in the tables of the platform with layouts stored by Exponential.
+     */
+    protected function createExponentialDatabase(): Connection
+    {
+        foreach (array_reverse(array_keys(require __DIR__ . '/../../../../_fixtures/data.php')) as $tableName) {
+            $this->databaseConnection->executeStatement('DELETE FROM ' . $tableName);
+        }
+
+        $this->createDatabase(__DIR__ . '/../../../../_fixtures/exponential');
+
+        return $this->databaseConnection;
+    }
+
+    /**
+     * Updates the tables of Exponential to a version with settings of blocks and old versions of layouts.
+     */
+    protected function addExponentialSettings(): void
+    {
+        $this->executeStatements(__DIR__ . '/../../../../_fixtures/exponential/schema', 'settings');
     }
 
     protected function mockQueryType(): void

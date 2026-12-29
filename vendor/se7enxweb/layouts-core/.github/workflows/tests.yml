@@ -52,6 +52,15 @@ jobs:
             script: 'test-api'
             db: 'postgres'
 
+          - php: '8.4'
+            symfony: '~6.4.0'
+            script: 'test'
+            db: 'mariadb'
+          - php: '8.4'
+            symfony: '~6.4.0'
+            script: 'test-api'
+            db: 'mariadb'
+
           - php: '7.4'
             symfony: '~3.4.0'
             script: 'test'
@@ -91,6 +100,20 @@ jobs:
           --health-retries=3
           --tmpfs /var/lib/mysql
 
+      mariadb:
+        image: 'mariadb:lts'
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: yes
+          MARIADB_DATABASE: testdb
+        ports:
+          - '3307:3306'
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+          --tmpfs /var/lib/mysql
+
       postgres:
         image: 'postgres:latest'
         env:
@@ -113,6 +136,9 @@ jobs:
       - run: echo "DATABASE=mysql://root@127.0.0.1/testdb" >> $GITHUB_ENV
         if: ${{ matrix.db == 'mysql' }}
 
+      - run: echo "DATABASE=mysql://root@127.0.0.1:3307/testdb" >> $GITHUB_ENV
+        if: ${{ matrix.db == 'mariadb' }}
+
       - run: echo "DATABASE=pgsql://postgres:postgres@127.0.0.1/testdb" >> $GITHUB_ENV
         if: ${{ matrix.db == 'postgres' }}
 
@@ -131,7 +157,7 @@ jobs:
       # .github/audit-ignore names the fork release that carries the fix, and
       # the conflict files keep the vulnerable upstream versions out.
       - run: |
-          composer require --no-update se7enxweb/synergy:3.4.62 se7enxweb/twig:2.16.6
+          composer require --no-update se7enxweb/synergy:3.4.62 se7enxweb/twig:2.16.7
           # symfony/runtime is only needed by the Symfony 5.4 and 6.4 test application
           # and conflicts with the dotenv component Synergy 3.4 ships
           composer remove --dev --no-update symfony/runtime
@@ -139,7 +165,7 @@ jobs:
           mv composer.json.new composer.json
         if: ${{ matrix.php == '7.4' && matrix.symfony == '~3.4.0' }}
       - run: |
-          composer require --no-update se7enxweb/synergy:5.4.60 se7enxweb/twig:3.11.6
+          composer require --no-update se7enxweb/synergy:5.4.60 se7enxweb/twig:3.11.7
           jq --slurpfile i .github/audit-ignore/twig-3.11.json --slurpfile c .github/audit-ignore/twig-3.11-conflict.json '.config.audit.ignore = $i[0] | .conflict = ((.conflict // {}) + $c[0])' composer.json > composer.json.new
           mv composer.json.new composer.json
         if: ${{ matrix.php == '7.4' && matrix.symfony == '~5.4.0' }}

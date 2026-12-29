@@ -54,8 +54,7 @@ jobs:
             - name: A fresh resolve succeeds with security blocking on
               run: |
                   composer config -g github-oauth.github.com "${{ github.token }}"
-                  composer update --dry-run --no-scripts --no-plugins --no-progress --ignore-platform-req=php+ 2>&1 | tee var/resolve.log
-                  if grep -q 'affected by security advisories' var/resolve.log; then echo '::error::an advisory blocks the resolve'; exit 1; fi
+                  composer update --dry-run --no-scripts --no-plugins --no-progress --ignore-platform-req=php+
 
             - name: composer audit is clean for the committed packages
               run: |

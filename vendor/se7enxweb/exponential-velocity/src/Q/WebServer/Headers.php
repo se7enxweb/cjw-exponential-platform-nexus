@@ -61,8 +61,8 @@ class Q_WebServer_Headers
 		/**
 	 * Write every byte of $data to $client, or fail.
 	 *
-	 * Delegates to Q_WebServer::writeAll(), which switches the stream to
-	 * blocking and loops until everything is out. This file was the one that
+	 * Delegates to Q_WebServer::send(), which has everything sent whatever
+	 * the socket takes at once. This file was the one that
 	 * never called it: it used bare fwrite() and discarded the count, so the
 	 * tail of a large response was dropped while Content-Length had already
 	 * promised it, and on TLS the half-written record left the framing out of
@@ -77,7 +77,7 @@ class Q_WebServer_Headers
 	static function writeAll($client, $data)
 	{
 		if (!is_resource($client)) return false;
-		return Q_WebServer::writeAll($client, $data);
+		return Q_WebServer::send($client, $data);
 	}
 
 /**
@@ -103,8 +103,7 @@ class Q_WebServer_Headers
 		// unless the caller marked it as the server's own (_server: an image
 		// variant, say).
 		if (is_array($headers)) {
-			$meta = is_resource($client) ? @stream_get_meta_data($client) : array();
-			Q_WebServer_ResponseHeaders::apply($headers, $requestHeaders['host'] ?? '', !empty($meta['crypto']),
+			Q_WebServer_ResponseHeaders::apply($headers, $requestHeaders['host'] ?? '', Q_WebServer::streamIsTls($client),
 				empty($response['_server']));
 		}
 
@@ -239,6 +238,7 @@ class Q_WebServer_Headers
 		// One line per cookie. The header array is associative and cannot
 		// hold duplicates, which is why they are gathered into a list above
 		// rather than merged back into it.
+		$cookieHeaders = array_unique($cookieHeaders);
 		foreach ($cookieHeaders as $ch) {
 			if (preg_match('/[\r\n]/', (string) $ch)) continue;
 			$out .= "Set-Cookie: $ch\r\n";
@@ -294,12 +294,7 @@ class Q_WebServer_Headers
 			self::writeAll($client, $out . "\r\n");
 
 			if ($isHead) return;
-			$fp = fopen($compressed['path'], 'rb');
-			while (!feof($fp)) {
-				$data = fread($fp, 65536);
-				if ($data === false || !self::writeAll($client, $data)) break;
-			}
-			fclose($fp);
+			Q_WebServer::sendFile($client, $compressed['path'], $compressed['size']);
 			return;
 		}
 
@@ -331,12 +326,7 @@ class Q_WebServer_Headers
 		self::writeAll($client, $out . "\r\n");
 
 		if ($isHead) return;
-		$fp = fopen($fsPath, 'rb');
-		while (!feof($fp)) {
-			$data = fread($fp, 65536);
-			if ($data === false || !self::writeAll($client, $data)) break;
-		}
-		fclose($fp);
+		Q_WebServer::sendFile($client, $fsPath, $size);
 	}
 
 	/**

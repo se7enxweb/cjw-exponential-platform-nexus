@@ -3,7 +3,7 @@
         'name' => 'se7enxweb/cjw-exponential-platform-nexus',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'f8d197684c4936d47f2e392e95c764419849f8bb',
+        'reference' => '6cb9e3d753ef569223299b146432b5ccfe3b1a69',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(
@@ -373,13 +373,10 @@
             'dev_requirement' => false,
         ),
         'egulias/email-validator' => array(
-            'pretty_version' => '3.2.6',
-            'version' => '3.2.6.0',
-            'reference' => 'e5997fa97e8790cdae03a9cbd5e78e45e3c7bda7',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../egulias/email-validator',
-            'aliases' => array(),
             'dev_requirement' => false,
+            'provided' => array(
+                0 => '3.2.7',
+            ),
         ),
         'emodric/twig-package-versions' => array(
             'pretty_version' => '1.1.0',
@@ -501,7 +498,7 @@
         'ezsystems/eztags-ls' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v2.4.37',
+                0 => 'v2.4.38',
             ),
         ),
         'ezsystems/repository-forms' => array(
@@ -1110,7 +1107,7 @@
         'netgen/layouts-core' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '1.4.15',
+                0 => '1.4.17',
             ),
         ),
         'netgen/layouts-standard' => array(
@@ -1446,9 +1443,9 @@
             'dev_requirement' => false,
         ),
         'php-http/message' => array(
-            'pretty_version' => '1.16.2',
-            'version' => '1.16.2.0',
-            'reference' => '06dd5e8562f84e641bf929bfe699ee0f5ce8080a',
+            'pretty_version' => '1.17.0',
+            'version' => '1.17.0.0',
+            'reference' => '580b25e3f0f5485960264d903a2b850e7808b2b2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../php-http/message',
             'aliases' => array(),
@@ -1605,9 +1602,9 @@
             'dev_requirement' => true,
         ),
         'predis/predis' => array(
-            'pretty_version' => 'v3.8.2',
-            'version' => '3.8.2.0',
-            'reference' => '8ff5e849413ea5891fe64582dcb070467adfb748',
+            'pretty_version' => 'v3.9.0',
+            'version' => '3.9.0.0',
+            'reference' => '96e4f89bcf20ddb516b124d77f7138b8e9a8e330',
             'type' => 'library',
             'install_path' => __DIR__ . '/../predis/predis',
             'aliases' => array(),
@@ -1864,7 +1861,7 @@
         'se7enxweb/cjw-exponential-platform-nexus' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'f8d197684c4936d47f2e392e95c764419849f8bb',
+            'reference' => '6cb9e3d753ef569223299b146432b5ccfe3b1a69',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(
@@ -1950,6 +1947,15 @@
             'reference' => '8dc82e13429269f7a6bf368540acd90ea030f675',
             'type' => 'ezplatform-bundle',
             'install_path' => __DIR__ . '/../se7enxweb/doctrine-dbal-schema',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'se7enxweb/email-validator' => array(
+            'pretty_version' => '3.2.7',
+            'version' => '3.2.7.0',
+            'reference' => '7692a216a1c1fff99d7d3e3b5ea527432c13f6d5',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../se7enxweb/email-validator',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
@@ -2233,9 +2239,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/explayouts' => array(
-            'pretty_version' => 'v1.5.1',
-            'version' => '1.5.1.0',
-            'reference' => '73ecdbb3619f61aadfdf2984857c766cd419f12d',
+            'pretty_version' => 'v1.6.0',
+            'version' => '1.6.0.0',
+            'reference' => 'e6955ad3483b00596fda5db49782878d65b574a0',
             'type' => 'exponential-extension',
             'install_path' => __DIR__ . '/../../ezpublish_legacy/extension/explayouts',
             'aliases' => array(),
@@ -2278,9 +2284,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/explayouts-core' => array(
-            'pretty_version' => 'v1.0.22',
-            'version' => '1.0.22.0',
-            'reference' => 'fe52c4530cb98009ce1023532b064ebb31a55ba2',
+            'pretty_version' => 'v1.0.23',
+            'version' => '1.0.23.0',
+            'reference' => '847e7cc46ea0ce90b28511adc196abd469bd555a',
             'type' => 'exponential-extension',
             'install_path' => __DIR__ . '/../../ezpublish_legacy/extension/explayouts_core',
             'aliases' => array(),
@@ -2323,18 +2329,18 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/explayouts-ui' => array(
-            'pretty_version' => 'v1.3.39',
-            'version' => '1.3.39.0',
-            'reference' => '05a3893c793c24f1ebec02ee7ea40bc603026d10',
+            'pretty_version' => 'v1.3.41',
+            'version' => '1.3.41.0',
+            'reference' => 'dba6195e8e82baeae7f87a67019c76e05f0cdb75',
             'type' => 'exponential-extension',
             'install_path' => __DIR__ . '/../../ezpublish_legacy/extension/explayouts_ui',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'se7enxweb/explayouts-ui-api' => array(
-            'pretty_version' => 'v1.3.47',
-            'version' => '1.3.47.0',
-            'reference' => 'd7b8ce733f84f7d4faa78d6a9936e3455e7660d8',
+            'pretty_version' => 'v1.3.49',
+            'version' => '1.3.49.0',
+            'reference' => '9d61adb0909ba1e1a016e4e220420f80004aeeb7',
             'type' => 'exponential-extension',
             'install_path' => __DIR__ . '/../../ezpublish_legacy/extension/explayouts_ui_api',
             'aliases' => array(),
@@ -2360,6 +2366,12 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'se7enxweb/exponential-graphql' => array(
+            'dev_requirement' => false,
+            'replaced' => array(
+                0 => '*',
+            ),
+        ),
         'se7enxweb/exponential-legacy-installer' => array(
             'pretty_version' => '2.2.6',
             'version' => '2.2.6.0',
@@ -2370,18 +2382,18 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-php-floor' => array(
-            'pretty_version' => '1.2.17',
-            'version' => '1.2.17.0',
-            'reference' => '54f2205caf6a2a9a5d2d0267d1049e741a47a0ad',
+            'pretty_version' => '1.2.20',
+            'version' => '1.2.20.0',
+            'reference' => 'de3d64f3e090666f49a68ce83e21425016f37530',
             'type' => 'metapackage',
             'install_path' => null,
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'se7enxweb/exponential-velocity' => array(
-            'pretty_version' => 'v0.0.4.97',
-            'version' => '0.0.4.97',
-            'reference' => 'd2f5f2e7af6a8d4f6ccc1f6074fc6af7430c52a8',
+            'pretty_version' => 'v0.0.5.0',
+            'version' => '0.0.5.0',
+            'reference' => '462d4ae2fdfcf63c8aac4805effcddc42aadb6bf',
             'type' => 'project',
             'install_path' => __DIR__ . '/../se7enxweb/exponential-velocity',
             'aliases' => array(),
@@ -2842,9 +2854,9 @@
             ),
         ),
         'se7enxweb/eztags' => array(
-            'pretty_version' => 'v2.4.37',
-            'version' => '2.4.37.0',
-            'reference' => '11091b417a78c86675859a2228c4d5c07b9b1389',
+            'pretty_version' => 'v2.4.38',
+            'version' => '2.4.38.0',
+            'reference' => '97b82a5e369fb8d873925d42b9d0db864f4398e3',
             'type' => 'exponential-extension',
             'install_path' => __DIR__ . '/../../ezpublish_legacy/extension/eztags',
             'aliases' => array(),
@@ -2853,7 +2865,7 @@
         'se7enxweb/eztags-ls' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v2.4.37',
+                0 => 'v2.4.38',
             ),
         ),
         'se7enxweb/ezupdate' => array(
@@ -2962,9 +2974,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/layouts-core' => array(
-            'pretty_version' => '1.4.15',
-            'version' => '1.4.15.0',
-            'reference' => 'e267c44c5c0cef655125738d8a1b3c26e99e2ef7',
+            'pretty_version' => '1.4.17',
+            'version' => '1.4.17.0',
+            'reference' => '412619bbacd8f44f618c89f30ec4c97c2ddb20d5',
             'type' => 'symfony-bundle',
             'install_path' => __DIR__ . '/../se7enxweb/layouts-core',
             'aliases' => array(),
@@ -3099,7 +3111,7 @@
         'se7enxweb/qbix-webserver' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => 'v0.0.4.97',
+                0 => 'v0.0.5.0',
             ),
         ),
         'se7enxweb/query-translator' => array(
@@ -3166,9 +3178,9 @@
             'dev_requirement' => false,
         ),
         'se7enxweb/sevenx-themes-media' => array(
-            'pretty_version' => 'v1.5.105',
-            'version' => '1.5.105.0',
-            'reference' => '078cca8ede193cf8a0394e6e839485ac2fa85d1f',
+            'pretty_version' => 'v1.5.108',
+            'version' => '1.5.108.0',
+            'reference' => '49132c4e70bed5397fe056f6d2a8cb21b21c1ba4',
             'type' => 'exponential-extension',
             'install_path' => __DIR__ . '/../../ezpublish_legacy/extension/sevenx_themes_media',
             'aliases' => array(),

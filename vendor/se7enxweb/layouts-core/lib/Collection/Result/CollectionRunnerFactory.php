@@ -8,6 +8,7 @@ use Netgen\Layouts\API\Values\Collection\Collection;
 use Netgen\Layouts\API\Values\Collection\Query;
 use Netgen\Layouts\Collection\Item\VisibilityResolverInterface;
 use Netgen\Layouts\Item\CmsItemBuilderInterface;
+use Netgen\Layouts\Persistence\Storage\StorageSelector;
 
 final class CollectionRunnerFactory
 {
@@ -15,10 +16,16 @@ final class CollectionRunnerFactory
 
     private VisibilityResolverInterface $visibilityResolver;
 
-    public function __construct(CmsItemBuilderInterface $cmsItemBuilder, VisibilityResolverInterface $visibilityResolver)
-    {
+    private ?StorageSelector $storageSelector;
+
+    public function __construct(
+        CmsItemBuilderInterface $cmsItemBuilder,
+        VisibilityResolverInterface $visibilityResolver,
+        ?StorageSelector $storageSelector = null
+    ) {
         $this->cmsItemBuilder = $cmsItemBuilder;
         $this->visibilityResolver = $visibilityResolver;
+        $this->storageSelector = $storageSelector;
     }
 
     /**
@@ -31,7 +38,11 @@ final class CollectionRunnerFactory
         if ($collectionQuery instanceof Query) {
             $queryRunner = $this->getQueryRunner($collectionQuery, $flags);
 
-            return new DynamicCollectionRunner($queryRunner, $this->visibilityResolver);
+            $collectionRunner = new DynamicCollectionRunner($queryRunner, $this->visibilityResolver);
+
+            return $this->storageSelector !== null && $this->storageSelector->useExponential() ?
+                new ExponentialCollectionRunner($queryRunner, $this->visibilityResolver, $collectionRunner) :
+                $collectionRunner;
         }
 
         return new ManualCollectionRunner($this->visibilityResolver);

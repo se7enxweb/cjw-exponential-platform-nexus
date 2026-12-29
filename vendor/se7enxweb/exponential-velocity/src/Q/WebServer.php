@@ -53,6 +53,13 @@ class Q_WebServer
 	}
 
 	/**
+	 * How much one fwrite() is given. A socket takes what its buffer has room
+	 * for, so handing over all that is left each time copied the whole rest of
+	 * a large message for every few hundred kilobytes that went out.
+	 */
+	const WRITE_PIECE = 262144;
+
+	/**
 	 * Write a string to a stream socket in full, looping over partial writes.
 	 *
 	 * PHP's fwrite() on a stream socket is NOT guaranteed to write the entire
@@ -88,7 +95,7 @@ class Q_WebServer
 		$written = 0;
 		$ok = true;
 		while ($written < $length) {
-			$chunk = @fwrite($stream, substr($data, $written));
+			$chunk = @fwrite($stream, substr($data, $written, self::WRITE_PIECE));
 			if ($chunk === false || $chunk === 0) {
 				$ok = false;
 				break;
@@ -99,6 +106,77 @@ class Q_WebServer
 		// Restore non-blocking mode for the event loop
 		stream_set_blocking($stream, false);
 		return $ok;
+	}
+
+	/**
+	 * Send (part of) an answer to an HTTP/1.1 client.
+	 *
+	 * The process that serves every connection must not wait for one of them:
+	 * there, what the client does not take at once is sent as it reads
+	 * (Q_WebServer_Outbox). Any other process has only this client, and waits.
+	 *
+	 * @method send
+	 * @static
+	 * @param {resource} $client
+	 * @param {string} $data
+	 * @return {boolean} false when the client is gone
+	 */
+	static function send($client, $data)
+	{
+		return Q_WebServer_Outbox::active() ? Q_WebServer_Outbox::send($client, $data)
+			: self::writeAll($client, $data);
+	}
+
+	/**
+	 * Send the first $size bytes of a file to an HTTP/1.1 client, as send() does.
+	 * @method sendFile
+	 * @static
+	 * @param {resource} $client
+	 * @param {string} $path
+	 * @param {integer} $size
+	 * @return {boolean} false when not all of it could be sent
+	 */
+	static function sendFile($client, $path, $size)
+	{
+		$file = @fopen($path, 'rb');
+		if (!$file) {
+			// The length is with the client already; only the end of the
+			// connection can still say that nothing comes.
+			if (Q_WebServer_Outbox::active()) Q_WebServer_Outbox::close($client);
+			return false;
+		}
+		if (Q_WebServer_Outbox::active()) return Q_WebServer_Outbox::sendFile($client, $file, $size);
+		while ($size > 0) {
+			$data = fread($file, min(65536, $size));
+			if ($data === false or $data === '' or !self::writeAll($client, $data)) break;
+			$size -= strlen($data);
+		}
+		fclose($file);
+		return $size <= 0;
+	}
+
+	/**
+	 * Add a request's headers to $vars under the names CGI gives them:
+	 * HTTP_ and the name in upper case, "-" as "_" (RFC 3875, 4.1.18).
+	 *
+	 * Two headers have no such variable. "Proxy" would be HTTP_PROXY, which
+	 * programs read as the proxy to send their own requests through. A name
+	 * with "_" is left out when the request also has the one with "-": both
+	 * become the same variable, and the one with "-" is the header meant.
+	 *
+	 * @method headerVariables
+	 * @static
+	 * @param {array} $headers name (lower case) => value
+	 * @param {array} &$vars
+	 */
+	static function headerVariables($headers, &$vars)
+	{
+		foreach ($headers as $k => $v) {
+			$name = 'HTTP_' . strtoupper(str_replace('-', '_', $k));
+			if ($name === 'HTTP_PROXY') continue;
+			if (strpos($k, '_') !== false and isset($headers[str_replace('_', '-', $k)])) continue;
+			$vars[$name] = $v;
+		}
 	}
 
 	/**
@@ -133,7 +211,7 @@ class Q_WebServer
 		$written = 0;
 		$deadline = microtime(true) + $timeout;
 		while ($written < $length) {
-			$n = @fwrite($stream, substr($data, $written));
+			$n = @fwrite($stream, substr($data, $written, self::WRITE_PIECE));
 			if ($n === false) return false;
 			if ($n === 0) {
 				// The buffer is full. Wait for the reader to drain it.
@@ -733,7 +811,7 @@ class Q_WebServer
 			self::$pools[$name] = new Q_WebServer_Pool(max(1, (int) ($p['workers'] ?? 2)),
 				array('name' => $name, 'plan' => $plan, 'ini' => $ini));
 			foreach ((array) ($p['hosts'] ?? array()) as $h) {
-				self::$poolHosts[strtolower(preg_replace('/:\d+$/', '', (string) $h))] = $name;
+				self::$poolHosts[Q_WebServer_HostRules::hostName($h)] = $name;
 			}
 			self::console("  Pool $name: " . self::$pools[$name]->targetSize . " workers as {$plan['user']}:{$plan['group']}"
 				. (empty($p['hosts']) ? '' : ' for ' . implode(', ', (array) $p['hosts'])) . "\n");
@@ -755,7 +833,7 @@ class Q_WebServer
 	static function poolFor($host)
 	{
 		if (self::$poolHosts) {
-			$h = strtolower(preg_replace('/:\d+$/', '', (string) $host));
+			$h = Q_WebServer_HostRules::hostName($host);
 			if (isset(self::$poolHosts[$h])) return self::$pools[self::$poolHosts[$h]];
 		}
 		return self::$pool;
@@ -786,7 +864,7 @@ class Q_WebServer
 	static function ownerAllowed($host, $fsPath)
 	{
 		if (!self::$poolHosts) return true;
-		$h = strtolower(preg_replace('/:\d+$/', '', (string) $host));
+		$h = Q_WebServer_HostRules::hostName($host);
 		if (!isset(self::$poolHosts[$h])) return true;
 		$pool = self::$pools[self::$poolHosts[$h]];
 		if (Q_Config::get('Q', 'webserver', 'pools', $pool->identity['name'], 'ownerMatch', true) === false) return true;
@@ -1024,7 +1102,7 @@ class Q_WebServer
 		// over HTTP/2 against 2ms for the same page over HTTP/1.1 on the same
 		// server, which is the whole of the difference.
 		$data = '';
-		for ($reads = 0; $reads < 1024; ++$reads) {
+		for ($reads = 0; $reads < 64; ++$reads) {
 			$chunk = @fread($client, 65536);
 			if ($chunk === false or $chunk === '') break;
 			$data .= $chunk;
@@ -1048,6 +1126,8 @@ class Q_WebServer
 
 		if (!self::$http2[$key]->feed($data)) {
 			self::closeHttp2($key);
+		} elseif ($reads === 64) {
+			self::readMore($client);   // the bound was reached: the rest after the others
 		}
 	}
 
@@ -1342,6 +1422,15 @@ class Q_WebServer
 			$conn = self::$http2[$key];
 			$stream = $request['stream'];
 
+			// The target taken apart as on HTTP/1.1, once, for all that follows.
+			$target = self::requestTarget($request['method'], $request['path'] ?? '');
+			if (isset($target['status'])) return self::http2Error($target['status'], "Bad Request\n");
+			if ($target['path'] === '*') return array('status' => 200, 'headers' => array('allow' => self::ALLOW), 'body' => '');
+			if ($target['host'] !== null) $request['headers']['host'] = $target['host'];
+			$request['uri'] = $target['uri'];
+			$request['path'] = $target['path'];
+			$request['query'] = $target['query'];
+
 			// A suspended or disabled domain, or a redirect: see handleRequest().
 			// HTTP/2 is only ever spoken after a TLS handshake here.
 			$request['_https'] = true;
@@ -1363,26 +1452,17 @@ class Q_WebServer
 			self::applyDomainRoot($request);
 
 			// The host's access control and URL rules, as on HTTP/1.1.
-			$hr = $request;
-			$hrPath = (string) ($request['path'] ?? '/');
-			$hr['query'] = ($qp = strpos($hrPath, '?')) !== false ? (string) substr($hrPath, $qp + 1) : '';
-			$hr['path'] = $qp !== false ? substr($hrPath, 0, $qp) : $hrPath;
-			$ruled = Q_WebServer_HostRules::apply($hr);
+			$ruled = Q_WebServer_HostRules::apply($request);
 			if ($ruled !== null) {
 				return array('status' => $ruled['status'], 'headers' => array_change_key_case($ruled['headers'], CASE_LOWER),
 					'body' => $ruled['body']);
 			}
-			$request['path'] = $hr['path'] . ($hr['query'] !== '' ? '?' . $hr['query'] : '');
 
 			$path = $request['path'];
-			$query = '';
-			if (($q = strpos($path, '?')) !== false) {
-				$query = substr($path, $q + 1);
-				$path = substr($path, 0, $q);
-			}
+			$query = $request['query'];
 
 			$root = rtrim(self::$rootDir, '/\\');
-			$decoded = rawurldecode($path);
+			$decoded = $path;
 
 			// A path that climbs out of the document root is refused before it is
 			// touched, not after realpath() has been asked about it.
@@ -1479,6 +1559,7 @@ class Q_WebServer
 					'body' => $request['body'] ?? '',
 					'clientIp' => $clientIp,
 					'_remoteAddr' => $clientIp,
+					'_directIp' => $directIp,
 					'cookies' => isset($request['headers']['cookie'])
 						? self::parseCookieHeader($request['headers']['cookie']) : array(),
 					// The server's own routes only; the rest goes to a worker below.
@@ -1490,6 +1571,12 @@ class Q_WebServer
 			// Anything else is the application's. Resolve it the way the HTTP/1.1
 			// path does, then hand it to a worker.
 			$scriptPath = self::resolveScript($decoded, $fsPath);
+			// A directory is answered with its index file: judged by that name too.
+			if ($scriptPath !== null and is_dir($fsPath) and dirname($scriptPath) === rtrim($fsPath, '/\\')
+				and ($ruled = Q_WebServer_HostRules::judge(rtrim($decoded, '/') . '/' . basename($scriptPath), $request)) !== null) {
+				return array('status' => $ruled['status'], 'headers' => array_change_key_case($ruled['headers'], CASE_LOWER),
+					'body' => $ruled['body']);
+			}
 			$hostPool = self::poolFor($request['headers']['host'] ?? '');
 			if ($scriptPath === null or !$hostPool) {
 				return self::http2Error(404, "Not Found\n");
@@ -1510,12 +1597,14 @@ class Q_WebServer
 
 			$parsed = array(
 				'method' => $request['method'],
-				'uri' => $request['path'],
+				'uri' => $request['uri'],
 				'path' => $path,
+				'_askedPath' => $request['_askedPath'] ?? $path,
 				'query' => $query,
 				'headers' => $request['headers'],
 				'rawHeaders' => array(),
 				'body' => $request['body'],
+				'_body' => $request['_body'] ?? null,
 				'httpVersion' => '2',
 				// HTTP/2 is only served over TLS here. Without these the worker
 				// set no HTTPS variable and the application rendered every
@@ -2132,11 +2221,16 @@ class Q_WebServer
 		$deadline = microtime(true) + $drainTimeout;
 		while (true) {
 			self::closeDrainedClients();
-			if (empty(self::$clients) or microtime(true) >= $deadline) break;
+			// The connection of a request in a process of its own is not among the clients.
+			if ((empty(self::$clients) and !self::$requestPids and !self::$waiting and !Q_WebServer_Upstream::passing()
+				and !Q_WebServer_Outbox::busy()) or microtime(true) >= $deadline) break;
 			Q_Evented::tick(0.1); // process pending I/O briefly
 		}
+		foreach (self::$requestPids as $pid => $kind) @posix_kill($kind === 'cgi' ? -$pid : $pid, SIGKILL);
+		foreach (array_keys(self::$waiting) as $key) self::dropWaiting($key);
 
 		// 3. Force-close remaining connections
+		Q_WebServer_Outbox::dropAll();
 		foreach (self::$timeoutWatchers as $id) Q_Evented::cancel($id);
 		self::$timeoutWatchers = array();
 		foreach (self::$clientWatchers as $id) Q_Evented::cancel($id);
@@ -2223,7 +2317,7 @@ class Q_WebServer
 		$server = getmypid();
 		$known = array();
 		foreach (self::allPools() as $p) $known = array_merge($known, $p->processIds());
-		foreach (array_keys(self::$workerPids) as $pid) $known[] = (int) $pid;
+		foreach (array_keys(self::$workerPids + self::$requestPids) as $pid) $known[] = (int) $pid;
 		$pid = Q_WebServer_Fork::fork();
 		if ($pid === -1 or $pid === false) return 0;
 		if ($pid > 0) {
@@ -2423,6 +2517,7 @@ class Q_WebServer
 				while (($pid = Q_WebServer_Fork::waitpid(-1, $st, 1)) > 0) {
 					$info = Q_WebServer::$workerPids[$pid] ?? null;
 					unset(Q_WebServer::$workerPids[$pid]);
+					if (isset(self::$requestPids[$pid])) { self::processEnded($pid); continue; }
 					if (!$info) { Q_WebServer::noteReaped($pid, $st); continue; }
 
 					$startTime = is_array($info) ? $info['time'] : $info;
@@ -2435,7 +2530,7 @@ class Q_WebServer
 					$ua = is_array($info) ? ($info['userAgent'] ?? '') : '';
 
 					// Check if child exited abnormally
-					if (!pcntl_wifexited($st) || pcntl_wexitstatus($st) !== 0) {
+					if (!Q_WebServer_Fork::endedWell($st)) {
 						// Worker crashed or was killed — record as 502
 						Q_WebServer_Dashboard::recordRequest($method, $uri, 502, $ms, 0, true);
 							if (class_exists('Q_WebServer_Metrics', false)) {
@@ -2470,6 +2565,7 @@ class Q_WebServer
 				if ($what !== null) self::onControlRequest($what);
 			});
 		}
+		if (self::canFork() and class_exists('Q_Socket', false)) Q_WebSocket::recommendEvents();
 		// Engine.IO ping timer — keeps Socket.IO connections alive
 		Q_Evented::repeat(25, function () {
 			Q_WebSocket::pingSocketIO();
@@ -2486,10 +2582,14 @@ class Q_WebServer
 		// Swept here rather than per connection because only the loop can see
 		// them together, and because a timer per connection is itself a
 		// resource a peer could multiply.
-		Q_Evented::repeat(10, function () {
+		//
+		// And bodies that arrive too slowly, stream by stream.
+		$silence = (float) Q_Config::get('Q', 'webserver', 'timeout', 'read', 30);
+		Q_Evented::repeat(max(0.5, min(10, $silence / 3)), function () {
 			if (!self::$http2) return;
 			$now = microtime(true);
 			foreach (self::$http2 as $key => $conn) {
+				if ($conn) $conn->slowBodies($now);
 				if (!$conn or !$conn->isIdle($now)) continue;
 				$conn->goaway(Q_WebServer_Http2_Frame::NO_ERROR);
 				self::closeHttp2($key);
@@ -2512,6 +2612,13 @@ class Q_WebServer
 				foreach (Q_WebServer::$workerPids as $pid => $info) {
 					$startTime = is_array($info) ? $info['time'] : $info;
 					if ($now - $startTime > $timeout) {
+						if (isset($info['answers'])) {
+							// Answered, and recorded, by the server in its place.
+							unset(Q_WebServer::$workerPids[$pid]);
+							@posix_kill($pid, SIGKILL);
+							Q_WebServer_Upstream::giveUp($info['answers'], 504, 'Gateway Timeout');
+							continue;
+						}
 						$ms = round(($now - $startTime) * 1000, 1);
 						$method = is_array($info) ? ($info['method'] ?? 'GET') : 'GET';
 						$uri = is_array($info) ? ($info['uri'] ?? '/') : '/';
@@ -2622,6 +2729,7 @@ class Q_WebServer
 			});
 		}
 
+		Q_WebServer_Outbox::begin();
 		Q_Evented::run();
 	}
 
@@ -2632,7 +2740,7 @@ class Q_WebServer
 		// Max connections check (cached)
 		static $maxConn = null;
 		if ($maxConn === null) $maxConn = Q_Config::get('Q', 'webserver', 'maxConnections', 1024);
-		if (count(self::$clients) >= $maxConn) {
+		if (self::connectionsReach($maxConn)) {
 			$reject = @stream_socket_accept($socket, 0);
 			if ($reject) {
 				@fwrite($reject, "HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
@@ -2677,9 +2785,9 @@ class Q_WebServer
 
 		// Rate limit check
 		if (!self::checkRateLimit($ip)) {
-			self::writeAll($client, "HTTP/1.1 429 Too Many Requests\r\n"
+			self::send($client, "HTTP/1.1 429 Too Many Requests\r\n"
 				. "Retry-After: 60\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
-			if (is_resource($client)) @fclose($client);
+			Q_WebServer_Outbox::close($client);
 			unset(self::$clients[$key], self::$buffers[$key], self::$keepAliveCount[$key],
 				self::$clientInfo[$key]);
 			return;
@@ -2699,17 +2807,6 @@ class Q_WebServer
 	}
 
 
-	/**
-	 * Whether a buffer holds a COMPLETE request (headers plus, for methods
-	 * that carry one, the whole body). Used to decide if another socket read
-	 * is needed. Checking only for "\r\n\r\n" treats a partially-received
-	 * POST as finished, which truncates bodies larger than one read.
-	 *
-	 * @method requestComplete
-	 * @static
-	 * @param {string} $buf
-	 * @return {boolean}
-	 */
 	/**
 	 * Where a request's headers end, allowing for bare LF line endings.
 	 *
@@ -2815,119 +2912,13 @@ class Q_WebServer
 		return null;
 	}
 
-	static function requestComplete($buf, $key = null)
-	{
-		$sepLen = 0;
-		$headerEnd = self::headerEnd($buf, $sepLen);
-		if ($headerEnd === false) return false;
-		if ($buf[0] !== 'P') return true;   // only POST/PUT/PATCH carry a body
-		// The same reading of the head, and of a chunked body, as
-		// onClientData() makes. When the two disagreed -- a chunked body
-		// whose data contained "\r\n0\r\n" -- this said "complete", the read
-		// was skipped, onClientData() said "not yet", and nothing ever read
-		// the rest.
-		$head = substr($buf, 0, $headerEnd);
-		if (preg_match('/^transfer-encoding:[ \t]*[^\r\n]*chunked/im', $head)) {
-			$scan = self::chunkedScan($key, $buf, $headerEnd + $sepLen);
-			// A malformed or oversized body is "complete" in the sense that
-			// matters here: there is nothing more to wait for before it is
-			// answered.
-			return $scan['error'] or $scan['end'] !== null
-				or (self::$maxPostSize > 0 and $scan['decoded'] > self::$maxPostSize);
-		}
-		$cl = 0;
-		if (preg_match('/^content-length:[ \t]*(\d+)/im', $head, $m)) $cl = (int) $m[1];
-		if ($cl <= 0) return true;
-		if (self::$maxPostSize > 0 and $cl > self::$maxPostSize) return true;
-		return (strlen($buf) - $headerEnd - $sepLen) >= $cl;
-	}
-
-	/**
-	 * How far a chunked body has arrived: the bytes it decodes to so far,
-	 * and the offset in the buffer just past its end once the last chunk and
-	 * any trailers are in.
-	 *
-	 * Measured incrementally. The buffer only grows while one request is
-	 * being read, so the scan resumes where it stopped rather than walking a
-	 * body of many small chunks from the start on every read. $key is the
-	 * connection whose progress is kept; null scans without keeping any.
-	 *
-	 * @method chunkedScan
-	 * @static
-	 * @param {integer|null} $key
-	 * @param {string} $buf the whole buffer, head included
-	 * @param {integer} $start the offset where the body begins
-	 * @return {array} decoded (int), end (int|null), error (bool)
-	 */
-	static function chunkedScan($key, $buf, $start)
-	{
-		$state = ($key !== null and isset(self::$chunkScans[$key])
-			and self::$chunkScans[$key]['start'] === $start)
-			? self::$chunkScans[$key]
-			: array('start' => $start, 'pos' => $start, 'decoded' => 0,
-				'trailers' => false, 'end' => null, 'error' => false);
-		$len = strlen($buf);
-		while ($state['end'] === null and !$state['error']) {
-			$nl = strpos($buf, "\n", $state['pos']);
-			if ($nl === false) {
-				// A size line or trailer line longer than any real one is not
-				// going to end.
-				if ($len - $state['pos'] > 4096) $state['error'] = true;
-				break;
-			}
-			$line = rtrim(substr($buf, $state['pos'], $nl - $state['pos']), "\r");
-			if ($state['trailers']) {
-				// After the last chunk: trailer fields, ended by an empty line.
-				$state['pos'] = $nl + 1;
-				if ($line === '') $state['end'] = $state['pos'];
-				continue;
-			}
-			// chunk-size [; chunk-ext]
-			$size = trim(strtok($line, ';'));
-			if ($size === '' or strlen($size) > 15 or !ctype_xdigit($size)) {
-				$state['error'] = true;
-				break;
-			}
-			$n = hexdec($size);
-			if ($n === 0) {
-				$state['trailers'] = true;
-				$state['pos'] = $nl + 1;
-				continue;
-			}
-			// Counted as soon as it is announced, so a body is refused on the
-			// chunk that takes it over the limit rather than after it arrives.
-			$dataEnd = $nl + 1 + $n;
-			$state['announced'] = $n;
-			if ($dataEnd + 1 > $len) break;
-			// The chunk's own CRLF (or LF).
-			if ($buf[$dataEnd] === "\r") {
-				if ($dataEnd + 2 > $len) break;
-				if ($buf[$dataEnd + 1] !== "\n") { $state['error'] = true; break; }
-				$state['pos'] = $dataEnd + 2;
-			} elseif ($buf[$dataEnd] === "\n") {
-				$state['pos'] = $dataEnd + 1;
-			} else {
-				$state['error'] = true;
-				break;
-			}
-			$state['decoded'] += $n;
-			unset($state['announced']);
-		}
-		if ($key !== null) self::$chunkScans[$key] = $state;
-		return array(
-			'decoded' => $state['decoded'] + ($state['announced'] ?? 0),
-			'end' => $state['end'],
-			'error' => $state['error'],
-		);
-	}
-
 	/**
 	 * Keep the connection's read deadline right for where the request is.
 	 *
 	 * "head": the headers have Q.webserver.timeout.read seconds from the
-	 * first byte, counted once. "body": the body may take as long as it
-	 * needs, as long as it keeps arriving -- the deadline moves with every
-	 * read. Before, one deadline counted from the connection's accept (or
+	 * first byte, counted once. "body": the deadline moves with every read,
+	 * as long as the body keeps arriving at some speed (see
+	 * Q_WebServer_Body::timeLeft()); past it the client is told, with 408. Before, one deadline counted from the connection's accept (or
 	 * the idle timer of a kept-alive connection, which nothing cancelled
 	 * until a request was complete) closed a connection whose upload was
 	 * still arriving, and the client saw a reset part-way through sending.
@@ -2949,6 +2940,18 @@ class Q_WebServer
 		static $readTimeout = null;
 		if ($readTimeout === null) $readTimeout = (float) Q_Config::get('Q', 'webserver', 'timeout', 'read', 30);
 		self::$timerKind[$key] = $kind;
+		if ($kind === 'body' and isset(self::$incoming[$key])) {
+			// Answered, not only closed; and at once when its time is up
+			// already, or a sender with a byte every moment would put it off.
+			$late = function () use ($key) {
+				unset(self::$timeoutWatchers[$key]);
+				if (isset(self::$clients[$key])) self::refuseBody(self::$clients[$key], $key, 408);
+			};
+			$left = self::$incoming[$key]->body->timeLeft();
+			if ($left <= 0) $late();
+			else self::$timeoutWatchers[$key] = Q_Evented::delay($left, $late);
+			return;
+		}
 		self::$timeoutWatchers[$key] = Q_Evented::delay($readTimeout, function () use ($key) {
 			Q_WebServer::closeClient($key);
 		});
@@ -2971,18 +2974,25 @@ class Q_WebServer
 	 *
 	 * @method refuseBody
 	 * @static
+	 * The same way out for a body there is no room for just now, among all the
+	 * others the server holds (Q_WebServer_Body): 503 with Retry-After.
+	 *
 	 * @param {resource} $client
 	 * @param {integer} $key
+	 * @param {integer} [$status=413] or 503, or 408 for a sender that is too slow
 	 */
-	static function refuseBody($client, $key)
+	static function refuseBody($client, $key, $status = 413)
 	{
 		if (isset(self::$timeoutWatchers[$key])) {
 			Q_Evented::cancel(self::$timeoutWatchers[$key]);
 			unset(self::$timeoutWatchers[$key]);
 		}
-		unset(self::$chunkScans[$key]);
-		self::sendResponse($client, 413, 'Payload Too Large',
-			'text/plain; charset=utf-8', array('Connection' => 'close'));
+		unset(self::$incoming[$key]);
+		$extra = array('Connection' => 'close');
+		if ($status === 503) $extra['Retry-After'] = '5';
+		self::sendResponse($client, $status, $status === 503 ? 'Service Unavailable'
+			: ($status === 408 ? 'Request Timeout' : 'Payload Too Large'),
+			'text/plain; charset=utf-8', $extra);
 		if (!is_resource($client) or !isset(self::$clients[$key])) {
 			self::closeClient($key);
 			return;
@@ -3037,6 +3047,32 @@ class Q_WebServer
 			function () use ($key) { Q_WebServer::closeClient($key); });
 	}
 
+	/**
+	 * Read from a client again soon, after the other connections' turn. For
+	 * TLS: fread() returns at most one record (16KB), and records after it sit
+	 * in OpenSSL's buffer where stream_select() cannot see them, so a
+	 * connection left with something unread there would never be woken for it.
+	 *
+	 * @method readMore
+	 * @static
+	 * @param {resource} $client
+	 */
+	static function readMore($client)
+	{
+		$key = (int) $client;
+		if (!empty(self::$readAgain[$key])) return;
+		self::$readAgain[$key] = true;
+		Q_Evented::defer(function () use ($client, $key) {
+			unset(Q_WebServer::$readAgain[$key]);
+			if (!is_resource($client)) return;
+			if (isset(Q_WebServer::$http2[$key])) Q_WebServer::onHttp2Data($client);
+			else Q_WebServer::onClientData($client);
+		});
+	}
+
+	/** Connections readMore() has promised a turn. */
+	static $readAgain = array();
+
 	static function onClientData($client)
 	{
 		$key = (int) $client;
@@ -3063,117 +3099,146 @@ class Q_WebServer
 			return;
 		}
 
+		// Its last answer first. Reading goes on once the client has all of it.
+		if (Q_WebServer_Outbox::waits($key)) return;
+
 		self::$clientState[$key] = 'reading';
 
-		// Check if we already have a complete request from pipelining.
-		//
-		// Headers alone are NOT enough: a large POST arrives over several TCP
-		// segments, so after the first read the buffer holds "\r\n\r\n" plus a
-		// partial body. Treating that as pipelined skipped the next fread(),
-		// and the loop then returned waiting for bytes it had stopped reading
-		// -- so any body larger than one 64KB read was silently truncated.
-		// Only skip the read when the FULL body is already buffered.
-		$buf = self::$buffers[$key] ?? '';
-		$havePipelined = ($buf !== '' && self::requestComplete($buf, $key));
+		// Whether more may be waiting that select() cannot see (see readMore()).
+		$again = false;
 
-		if (!$havePipelined) {
-			$chunk = @fread($client, 65536);
-			if ($chunk === false || $chunk === '') {
-				self::closeClient($key);
-				return;
-			}
-			self::$buffers[$key] .= $chunk;
-			// Drain what TLS has already decrypted: fread() returns at most
-			// one record (16KB), and records after it sit in OpenSSL's buffer
-			// where stream_select() cannot see them -- a body spanning several
-			// records stopped arriving after the first. Non-blocking, so the
-			// read that finds nothing returns '' at once.
-			for ($reads = 0; $reads < 1024; ++$reads) {
-				$more = @fread($client, 65536);
-				if ($more === false or $more === '') break;
-				self::$buffers[$key] .= $more;
+		if (!isset(self::$incoming[$key])) {
+			// The head first. A request that came in behind the last one may
+			// be here already; otherwise read, but no more than a head and the
+			// start of a body: a body goes where bodies go, piece by piece,
+			// and what follows a request waits in the socket.
+			$sepLen = 0;
+			$headerEnd = self::headerEnd(self::$buffers[$key] ?? '', $sepLen);
+			if ($headerEnd === false) {
+				for ($reads = 0; $reads < 2; ++$reads) {
+					$chunk = @fread($client, 65536);
+					if ($chunk === false or $chunk === '') {
+						if ($reads === 0 and ($chunk === false or feof($client))) {
+							self::closeClient($key);
+							return;
+						}
+						break;
+					}
+					self::$buffers[$key] .= $chunk;
+				}
+				$again = $reads === 2;
+				$headerEnd = self::headerEnd(self::$buffers[$key], $sepLen);
 			}
 			$buf = self::$buffers[$key];
-		}
+			if ($headerEnd === false) {
+				if (strlen($buf) > 65536) {
+					self::closeClient($key);
+					return;
+				}
+				if ($buf === '') return;   // nothing yet: a kept-alive one goes on waiting
+				// The first bytes of a request on a kept-alive connection end
+				// its idle wait: from here the headers have the read timeout to
+				// arrive, counted once, so a client trickling them in cannot hold
+				// the connection open for ever.
+				self::armRequestTimer($key, 'head');
+				return;
+			}
 
-		// Wait for complete headers
-		$sepLen = 0;
-		$headerEnd = self::headerEnd($buf, $sepLen);
-		if ($headerEnd === false) {
-			if (strlen($buf) > 65536) {
+			// A message whose length is declared twice, and differently, has no
+			// single answer to where it ends. Refusing is what stops the two ends
+			// of a chain disagreeing about it.
+			$head = substr($buf, 0, $headerEnd);
+			$fault = self::framingFault($head);
+			if ($fault !== null) {
+				self::sendResponse($client, 400, 'Bad Request: ' . $fault);
 				self::closeClient($key);
 				return;
 			}
-			// The first bytes of a request on a kept-alive connection end
-			// its idle wait: from here the headers have the read timeout to
-			// arrive, counted once, so a client trickling them in cannot hold
-			// the connection open for ever.
-			self::armRequestTimer($key, 'head');
-			return;
-		}
 
-		// A message whose length is declared twice, and differently, has no
-		// single answer to where it ends. Refusing is what stops the two ends
-		// of a chain disagreeing about it.
-		$fault = self::framingFault(substr($buf, 0, $headerEnd));
-		if ($fault !== null) {
-			self::sendResponse($client, 400, 'Bad Request: ' . $fault);
-			self::closeClient($key);
-			return;
-		}
-
-		// Wait for complete body on POST/PUT/PATCH
-		$firstChar = $buf[0];
-		$chunkedEnd = null;
-		$bodyLen = 0;
-		if ($firstChar === 'P') { // POST, PUT, PATCH all start with P
-			// Read from the head only, and only as whole header lines: the
-			// body is the client's data, and a body that merely contains the
-			// text "content-length: 99999999" or "transfer-encoding: chunked"
-			// -- an uploaded log file, say -- used to be read as framing.
-			$head = substr($buf, 0, $headerEnd);
-			$isChunked = (bool) preg_match('/^transfer-encoding:[ \t]*[^\r\n]*chunked/im', $head);
-			$cl = 0;
-			if (preg_match('/^content-length:[ \t]*(\d+)/im', $head, $m)) {
-				$cl = (int) $m[1];
-			}
-			// Respect PHP's post_max_size (default 8M), as soon as the head
-			// says how big the body is, before any of the body is kept. 0 is
-			// PHP's own spelling of "no limit".
-			$limit = self::$maxPostSize;
-			if ($limit > 0 and $cl > $limit) {
-				self::refuseBody($client, $key);
-				return;
-			}
-			if ($isChunked) {
-				// A chunked body says its size one chunk at a time, so it is
-				// measured as it arrives: refused the moment it passes the
-				// limit, and complete exactly where its last chunk and
-				// trailers end -- not wherever "\r\n0\r\n" first happens to
-				// appear inside the data.
-				$scan = self::chunkedScan($key, $buf, $headerEnd + $sepLen);
-				if ($scan['error']) {
-					self::sendResponse($client, 400, 'Bad Request: malformed chunked body',
+			// Whether a body follows is said by the framing, never by the
+			// method (RFC 9112, section 6): any request may have one, and what
+			// is not taken as this request's body would be read as the next
+			// request. Read from the head only, and only as whole header
+			// lines: a body that merely contains the text "content-length:
+			// 99999999" -- an uploaded log file, say -- is the client's data.
+			$isChunked = false;
+			if (preg_match_all('/^transfer-encoding[ \t]*:([^\r\n]*)/im', $head, $m)) {
+				// The one coding this server takes apart is "chunked". Any other
+				// leaves the end of the body unknown, so nothing after it can be
+				// trusted, and HTTP/1.0 has no such header at all.
+				$coding = strtolower(trim(implode(',', $m[1]), " \t"));
+				$old = (bool) preg_match('#^[^\r\n]* HTTP/1\.0[ \t]*(\r|$)#', $head);
+				if ($coding !== 'chunked' or $old) {
+					self::sendResponse($client, $old ? 400 : 501, $old ? 'Bad Request: Transfer-Encoding in HTTP/1.0'
+						: 'Not Implemented: Transfer-Encoding other than chunked',
 						'text/plain; charset=utf-8', array('Connection' => 'close'));
 					self::closeClient($key);
 					return;
 				}
-				if ($limit > 0 and $scan['decoded'] > $limit) {
-					self::refuseBody($client, $key);
-					return;
-				}
-				if ($scan['end'] === null) {
-					self::armRequestTimer($key, 'body');
-					return;
-				}
-				$chunkedEnd = $scan['end'];
-			} elseif ($cl > 0) {
-				if (strlen($buf) - $headerEnd - $sepLen < $cl) {
-					self::armRequestTimer($key, 'body');
-					return;
-				}
-				$bodyLen = $cl;
+				$isChunked = true;
 			}
+			$cl = 0;
+			if (preg_match('/^content-length[ \t]*:[ \t]*(\d+)/im', $head, $m)) {
+				$cl = (int) $m[1];
+			}
+			if ($isChunked or $cl > 0) {
+				// PHP's post_max_size (default 8M) applies as soon as the head
+				// says how big the body is, before any of it is kept; 0 is
+				// PHP's own spelling of "no limit". A chunked body says its
+				// size one chunk at a time and is refused on the chunk that
+				// passes the limit.
+				$rest = (string) substr($buf, $headerEnd + $sepLen);
+				$buf = self::$buffers[$key] = '';
+				$incoming = self::$incoming[$key] = new Q_WebServer_Incoming(
+					$head . "\r\n\r\n", $isChunked ? null : $cl, (int) self::$maxPostSize);
+				if ($rest !== '') $incoming->feed($rest);
+				unset($rest);
+			}
+		}
+
+		$sent = null;   // the body of this request, once it is whole
+		if (isset(self::$incoming[$key])) {
+			$incoming = self::$incoming[$key];
+			// A piece at a time, and not for ever: the other connections have
+			// their turn after each few megabytes of this one.
+			for ($reads = 0; !$incoming->done and !$incoming->fault; ++$reads) {
+				if ($reads === 64) {
+					self::armRequestTimer($key, 'body');
+					self::readMore($client);
+					return;
+				}
+				$chunk = @fread($client, 65536);
+				if ($chunk === false or ($chunk === '' and feof($client))) {
+					self::closeClient($key);
+					return;
+				}
+				if ($chunk === '') {
+					self::armRequestTimer($key, 'body');
+					return;
+				}
+				$incoming->feed($chunk);
+			}
+			if ($incoming->fault === 400) {
+				self::sendResponse($client, 400, 'Bad Request: malformed chunked body',
+					'text/plain; charset=utf-8', array('Connection' => 'close'));
+				self::closeClient($key);
+				return;
+			}
+			if ($incoming->fault) {
+				self::refuseBody($client, $key, $incoming->fault);
+				return;
+			}
+			unset(self::$incoming[$key]);
+			$sent = $incoming->body;
+			$head = $incoming->head;
+			// What came after the body is the next request's.
+			$buf = self::$buffers[$key] = $incoming->left;
+			$consumed = 0;
+			unset($incoming);
+			$again = true;
+		} else {
+			$head .= "\r\n\r\n";
+			$consumed = $headerEnd + $sepLen;
 		}
 
 		// Cancel read timeout (request received)
@@ -3181,15 +3246,21 @@ class Q_WebServer
 			Q_Evented::cancel(self::$timeoutWatchers[$key]);
 			unset(self::$timeoutWatchers[$key]);
 		}
-		unset(self::$timerKind[$key], self::$chunkScans[$key]);
-
-		// Calculate consumed bytes for pipelining support. A chunked body
-		// ends where its scan found the end; counting only the head left the
-		// whole body behind as if it were the next request on the connection.
-		$consumed = $chunkedEnd !== null ? $chunkedEnd : $headerEnd + $sepLen + $bodyLen;
+		unset(self::$timerKind[$key]);
 
 		$start = microtime(true);
-		$parsed = self::parseRequest($buf);
+		$parsed = self::parseRequest($head);
+		if ($sent !== null) {
+			$parsed['body'] = $sent->contents();
+			// Held as long as the request is: its share of what all bodies
+			// may take is given back when the request is over.
+			$parsed['_body'] = $sent;
+			if (isset($parsed['headers']['transfer-encoding'])) {
+				unset($parsed['headers']['transfer-encoding']);
+				$parsed['headers']['content-length'] = (string) $sent->size;
+			}
+			unset($sent);
+		}
 
 		// Parse cookies into $parsed for auth checks in parent process
 		$parsed['cookies'] = self::parseCookieHeader(
@@ -3199,6 +3270,15 @@ class Q_WebServer
 		// Reject malformed request lines
 		if (!empty($parsed['_malformed'])) {
 			self::sendResponse($client, 400, 'Bad Request');
+			self::closeClient($key);
+			return;
+		}
+
+		// A target this server does not take (requestTarget())
+		if (!empty($parsed['_badTarget'])) {
+			$text = $parsed['_badTarget'] === 405 ? 'Method Not Allowed' : 'Bad Request';
+			self::sendResponse($client, $parsed['_badTarget'], $text, 'text/plain; charset=utf-8',
+				array('Connection' => 'close'));
 			self::closeClient($key);
 			return;
 		}
@@ -3225,8 +3305,7 @@ class Q_WebServer
 		}
 
 		// Reject oversized headers (>64KB total)
-		$headerEnd = strpos($buf, "\r\n\r\n");
-		if ($headerEnd > 65536) {
+		if (strlen($head) > 65540) {
 			self::sendResponse($client, 431, 'Request Header Fields Too Large',
 				'text/plain; charset=utf-8', array('Connection' => 'close'));
 			self::closeClient($key);
@@ -3362,12 +3441,32 @@ class Q_WebServer
 		// ── Keep-alive decision ──────────────────────────
 		static $keepAliveTimeout = null;
 		if ($keepAliveTimeout === null) $keepAliveTimeout = (float) Q_Config::get('Q', 'webserver', 'keepAlive', 'timeout', 15);
-		$shouldKeepAlive = !empty($parsed['_keepAlive']) && self::$lastStatus < 500;
+		// A connection a child process answers on (a large file) is closed here
+		// already; kept, it would count as open for the whole keep-alive time.
+		$shouldKeepAlive = !empty($parsed['_keepAlive']) && self::$lastStatus < 500
+			&& is_resource($client);
 
 		if ($shouldKeepAlive) {
 			// Keep leftover data for pipelined requests
 			$leftover = strlen($buf) > $consumed ? substr($buf, $consumed) : '';
 			self::$buffers[$key] = $leftover;
+
+			if (Q_WebServer_Outbox::waits($key)) {
+				// The answer is still on its way. The connection is idle, and
+				// its next request read, when the client has all of it.
+				if (isset(self::$clientWatchers[$key])) Q_Evented::cancel(self::$clientWatchers[$key]);
+				unset(self::$clientWatchers[$key]);
+				Q_WebServer_Outbox::then($client, function () use ($key, $client, $keepAliveTimeout) {
+					if (!isset(Q_WebServer::$clients[$key])) return;
+					Q_WebServer::$clientWatchers[$key] = Q_Evented::onReadable($client,
+						function ($c) { Q_WebServer::onClientData($c); });
+					self::$timeoutWatchers[$key] = Q_Evented::delay($keepAliveTimeout,
+						function () use ($key) { Q_WebServer::closeClient($key); });
+					self::$timerKind[$key] = 'keepalive';
+					Q_WebServer::readMore($client);
+				});
+				return;
+			}
 
 			// Set idle timeout — close if no new request arrives
 			self::$timeoutWatchers[$key] = Q_Evented::delay(
@@ -3383,9 +3482,10 @@ class Q_WebServer
 
 			// If there's already a complete request in the buffer, process it now
 			if ($leftover !== '' && strpos($leftover, "\r\n\r\n") !== false) {
-				Q_Evented::defer(function () use ($client) {
-					Q_WebServer::onClientData($client);
-				});
+				self::readMore($client);
+			} elseif ($again) {
+				// Not read to the end above, so bytes may be waiting.
+				self::readMore($client);
 			}
 		} else {
 			self::closeClient($key);
@@ -3415,6 +3515,9 @@ class Q_WebServer
 	{
 		$method = $parsed['method'];
 		$path = $parsed['path'];
+
+		// The server's own addresses, for whom they are meant (Q_WebServer_Builtin).
+		if (($refused = Q_WebServer_Builtin::refusal($parsed)) !== null) return $refused;
 
 		// Reverse cache check (before any dispatch)
 		$cached = Q_WebServer_Cache::get($parsed);
@@ -3977,6 +4080,16 @@ class Q_WebServer
 
 	// ── Built-in server: socket-based routing ────────────
 
+	/** Send an answer of the host's rules (Q_WebServer_HostRules). @return {boolean} false: the connection goes on */
+	private static function sendRuled($client, array $ruled, $method)
+	{
+		$headers = $ruled['headers'];
+		$type = $headers['Content-Type'] ?? 'text/plain; charset=utf-8';
+		unset($headers['Content-Type']);
+		self::sendResponse($client, $ruled['status'], $ruled['body'], $type, $headers, $method === 'HEAD');
+		return false;
+	}
+
 	/**
 	 * Route a request (built-in server).
 	 * Returns true if the connection should stay open (WebSocket).
@@ -3987,6 +4100,12 @@ class Q_WebServer
 		$method = $parsed['method'];
 		$path = $parsed['path'];
 		self::$compressFor = null;
+
+		// "OPTIONS *" asks about the server, not about a path on it.
+		if ($path === '*') {
+			self::sendResponse($client, 200, '', 'text/plain; charset=utf-8', array('Allow' => self::ALLOW));
+			return false;
+		}
 
 		// A host another server serves (Q.webserver.upstreams) is passed on
 		// before anything here looks at it: no cache, no file, no script of
@@ -4016,14 +4135,11 @@ class Q_WebServer
 		// The host's access control and URL rules (Q_WebServer_HostRules),
 		// before the cache: a cached page is never a way past a password.
 		$ruled = Q_WebServer_HostRules::apply($parsed);
-		if ($ruled !== null) {
-			$rh = $ruled['headers'];
-			$rt = $rh['Content-Type'] ?? 'text/plain; charset=utf-8';
-			unset($rh['Content-Type']);
-			self::sendResponse($client, $ruled['status'], $ruled['body'], $rt, $rh, $method === 'HEAD');
-			return false;
-		}
+		if ($ruled !== null) return self::sendRuled($client, $ruled, $method);
 		$path = $parsed['path'];
+
+		// The server's own addresses, for whom they are meant (Q_WebServer_Builtin).
+		if (($refused = Q_WebServer_Builtin::refusal($parsed)) !== null) return self::sendRuled($client, $refused, $method);
 
 		// A suspended or disabled domain, or one of its redirects, is answered
 		// here, before the reverse cache could serve a page stored earlier.
@@ -4045,7 +4161,7 @@ class Q_WebServer
 		$nodeKey = (int) $client;
 		if (isset(Q_WebServer_Node::$replay[$nodeKey])) {
 			unset(Q_WebServer_Node::$replay[$nodeKey]);
-		} elseif (($node = Q_WebServer_Node::target($parsed)) !== null) {
+		} elseif (!isset($parsed['_body']) and ($node = Q_WebServer_Node::target($parsed)) !== null) {
 			$raw = (string) (self::$buffers[$nodeKey] ?? '');
 			$ip = (string) (self::$clientInfo[$nodeKey]['ip'] ?? '');
 			$count = max(0, (int) (self::$keepAliveCount[$nodeKey] ?? 1) - 1);
@@ -4111,7 +4227,7 @@ class Q_WebServer
 
 		// Virtual hosts — override rootDir based on Host header
 		$host = $parsed['headers']['host'] ?? '';
-		$host = strtolower(preg_replace('/:\d+$/', '', $host)); // strip port
+		$host = Q_WebServer_HostRules::hostName($host);
 		// The host's own entry or the wildcard entry above it (Q_WebServer_HostRules::entryName)
 		$hostEntry = method_exists('Q_WebServer_HostRules', 'entryName') ? Q_WebServer_HostRules::entryName($host) : $host;
 		$hostConfig = $hostEntry === null ? null : Q_Config::get('Q', 'webserver', 'hosts', $hostEntry, null);
@@ -4470,9 +4586,9 @@ class Q_WebServer
 				self::sendResponse($client, 403, self::renderErrorPage(403, $path), 'text/html; charset=utf-8');
 				return false;
 			}
-			$fsPath = rtrim(self::$rootDir, '/\\') . str_replace('/', DIRECTORY_SEPARATOR, rawurldecode($path));
+			$fsPath = rtrim(self::$rootDir, '/\\') . str_replace('/', DIRECTORY_SEPARATOR, $path);
 			return Q_WebServer_GraphQLWs::accept($client, $parsed, $path,
-				self::resolveScript(rawurldecode($path), $fsPath), self::$rootDir);
+				self::resolveScript($path, $fsPath), self::$rootDir);
 		}
 		if ($upgrade === 'websocket' && $path !== '/Q/ws') {
 			$upgraded = Q_WebSocket::upgrade(
@@ -4516,6 +4632,10 @@ class Q_WebServer
 				$indexPath = $fsPath . DS . $idx;
 				if (is_file($indexPath)) {
 					$fsPath = $indexPath;
+					// Judged by its own name too, as Apache judges the index file it answers with.
+					if (($ruled = Q_WebServer_HostRules::judge($path . $idx, $parsed)) !== null) {
+						return self::sendRuled($client, $ruled, $method);
+					}
 					break;
 				}
 			}
@@ -4556,6 +4676,11 @@ class Q_WebServer
 			$_pi = self::splitPathInfo($path);
 			if ($_pi !== null and self::scriptRunnable($_pi['scriptPath'])) {
 				$parsed['_pathInfo'] = $_pi['pathInfo'];
+				// The script is judged by its own name, not by the path after it.
+				if ($_pi['pathInfo'] !== '' and ($ruled = Q_WebServer_HostRules::judge(
+					substr($path, 0, -strlen($_pi['pathInfo'])), $parsed)) !== null) {
+					return self::sendRuled($client, $ruled, $method);
+				}
 				return self::handlePhp($client, $parsed, $_pi['scriptPath']);
 			}
 		}
@@ -4711,6 +4836,223 @@ class Q_WebServer
 	}
 
 	/**
+	 * Do something with the application's code in the server's own process,
+	 * where there is no fork. An exit() in it would end the server: the files
+	 * loaded meanwhile get the source transform, also with
+	 * Q.compat.skipSourceCodeTransform. Where there is fork, just do it.
+	 * @method transformed
+	 * @static
+	 * @param {callable} $work
+	 * @return {mixed} what $work returns
+	 */
+	static function transformed($work)
+	{
+		if (self::canFork()) return $work();
+		if (!class_exists('Q_WebServer_Compat', false)) require_once __DIR__ . '/WebServer/Compat.php';
+		$skip = Q_Config::get('Q', 'compat', 'skipSourceCodeTransform', null);
+		Q_Config::set('Q', 'compat', 'skipSourceCodeTransform', false);
+		Q_WebServer_Compat::init();
+		Q_WebServer_Compat::enter();
+		try {
+			return $work();
+		} finally {
+			Q_WebServer_Compat::shutdown();
+			Q_Config::set('Q', 'compat', 'skipSourceCodeTransform', $skip);
+		}
+	}
+
+	/**
+	 * For a page that runs in the server's own process (no fork): what it may
+	 * change for the pages after it, as it is now. These are PHP's settings,
+	 * which the source transform does not follow, and the static properties of
+	 * the classes that describe one request, such as the errors in
+	 * Q_Response. The application's own globals and static properties stay:
+	 * see docs/routing.md.
+	 * @method processSettings
+	 * @static
+	 * @private
+	 * @return {callable} puts all of it back
+	 */
+	private static function processSettings()
+	{
+		$reporting = error_reporting();
+		$zone = date_default_timezone_get();
+		$dir = getcwd();
+		$umask = umask();
+		$locale = setlocale(LC_ALL, 0);
+		$charset = function_exists('mb_internal_encoding') ? mb_internal_encoding() : null;
+		$xml = function_exists('libxml_use_internal_errors') ? libxml_use_internal_errors() : null;
+		$statics = function () {
+			$all = array();
+			foreach (array('Q_Response', 'Q_Request', 'Q_Session') as $class) {
+				if (!class_exists($class, false)) continue;
+				foreach ((new \ReflectionClass($class))->getProperties(\ReflectionProperty::IS_STATIC) as $prop) {
+					$all[$class . '::' . $prop->getName()] = Q_WebServer_Snapshot::reach($prop);
+				}
+			}
+			return $all;
+		};
+		if (!class_exists('Q_WebServer_Snapshot', false)) require_once __DIR__ . '/WebServer/Snapshot.php';
+		$were = array();
+		foreach ($statics() as $name => $prop) {
+			try { $were[$name] = $prop->getValue(); } catch (\Throwable $e) { /* typed, and not set yet */ }
+		}
+		return function () use ($reporting, $zone, $dir, $umask, $locale, $charset, $xml, $statics, $were) {
+			error_reporting($reporting);
+			date_default_timezone_set($zone);
+			if ($dir !== false) @chdir($dir);
+			umask($umask);
+			if ($locale !== false and setlocale(LC_ALL, 0) !== $locale) setlocale(LC_ALL, $locale);
+			if ($charset !== null) mb_internal_encoding($charset);
+			if ($xml !== null) {
+				libxml_clear_errors();
+				libxml_use_internal_errors($xml);
+			}
+			foreach ($statics() as $name => $prop) {
+				$known = true;
+				// A class the page loaded first starts as it is declared.
+				$value = array_key_exists($name, $were) ? $were[$name] : Q_WebServer_Snapshot::declaredDefault($prop, $known);
+				if ($known) try { $prop->setValue(null, $value); } catch (\Throwable $e) { /* not of its type */ }
+			}
+		};
+	}
+
+	/**
+	 * Run the handlers of a page, each of which may be missing: validate, the
+	 * one for the method, response.
+	 *
+	 * validate comes before every method, and refuses by an exit(), an
+	 * exception, a status of 300 or more, a Location, or by returning false: then neither
+	 * of the others runs. An exit() in one of the others ends the page there.
+	 * What is printed and the status set by then are the answer.
+	 * @method runHandlers
+	 * @static
+	 * @private
+	 * @param {string} $page "module/action"
+	 * @param {string} $method
+	 * @param {array} $routed
+	 * @return {integer} the status, where no handler has set one
+	 * @throws {LogicException} when a handler's file does not have its function
+	 */
+	private static function runHandlers($page, $method, $routed)
+	{
+		// What Q::event() takes for a name; part of it may come from the address.
+		if (preg_match('/[^a-zA-Z0-9_\-\/]/', $page)) return self::refuseMethod(function () { return false; });
+		$has = function ($what) use ($page) { return self::pageHandler($page, $what); };
+		$verb = strtolower($method);
+		// The method comes from the visitor, and is not the name of another handler.
+		$known = preg_match('/^[a-z]+$/D', $verb) && $verb !== 'validate' && $verb !== 'response';
+		$level = ob_get_level();
+		@http_response_code(200);
+		self::responseCode(200);
+		if (class_exists('Q_WebServer_State', false)) Q_WebServer_State::setCode(200);
+		$status = function () {
+			$code = self::responseCode();
+			return $code !== 200 ? (int) $code : (int) (http_response_code() ?: 200);
+		};
+		try {
+			// Without a handler only what is attached to the event: a function of
+			// that name, if there is one, is another page's.
+			$ok = Q::event("$page/validate", $routed, !$has('validate'));
+			if ($status() >= 300) return 200;   // the one set is taken
+			foreach (self::getResponseHeaders() as $name => $_) if (strcasecmp($name, 'Location') === 0) return 302;
+			// The Platform does not look at what a validate returns.
+			if ($ok === false and method_exists('Q', 'handlerName')) {
+				if (!ob_get_length()) echo self::renderErrorPage(403);
+				return 403;
+			}
+			$ran = $known && $has($verb);
+			if ($ran) Q::event("$page/$verb", $routed);
+			elseif ($method !== 'GET') return self::refuseMethod($has);
+			$last = $has('response');
+			Q::event("$page/response", $routed, !$last);
+			// Nobody has made this page: say so, not an empty one.
+			if (!$ran and !$last and !ob_get_length() and $status() === 200) return self::refuseMethod($has);
+		} catch (\Q_WebServer_ExitSignal $e) {
+			while (ob_get_level() > $level) ob_end_flush();
+		}
+		return 200;
+	}
+
+	/**
+	 * Whether a page has this handler, which is loaded then.
+	 *
+	 * "user-list" and "user_list" have functions of the same name. A page runs
+	 * those of its own files only, or it would run another's get without that
+	 * one's validate.
+	 * @throws {LogicException} when the file does not have its function
+	 */
+	private static function pageHandler($page, $what)
+	{
+		if (!self::canFork() and !self::isBelowHandlers("$page/$what")) return false;
+		$there = Q::canHandle("$page/$what");
+		if (!method_exists('Q', 'handlerName')) {
+			// --app mode: Q is the Platform's, which finds its handlers on the include path.
+			if (!$there and stream_resolve_include_path("handlers/$page/$what.php") !== false) {
+				throw new \LogicException("handlers/$page/$what.php does not define its function");
+			}
+			return $there;
+		}
+		$name = Q::handlerName("$page/$what");
+		$file = str_replace('/', DS, "handlers/$page/$what.php");
+		foreach (Q::$paths as $base) {
+			if (!is_file($base . DS . $file)) continue;
+			if (!$there) throw new \LogicException("handlers/$page/$what.php does not define the function $name()");
+			break;
+		}
+		if (!$there) return false;
+		$from = str_replace('/', DS, (string) (new \ReflectionFunction($name))->getFileName());
+		foreach (Q::$paths as $base) {
+			// Defined by the application in some other way: not a file of handlers/.
+			$dir = (realpath($base . DS . 'handlers') ?: $base . DS . 'handlers') . DS;
+			if (strncasecmp($from, $dir, strlen($dir)) !== 0) continue;
+			$own = realpath($base . DS . $file);
+			return $own !== false and strcasecmp($own, $from) === 0;
+		}
+		return true;
+	}
+
+	/**
+	 * Whether a handler's file lies in handlers/, all links resolved: asked
+	 * before the server's own process loads one the address names.
+	 */
+	private static function isBelowHandlers($name)
+	{
+		foreach (property_exists('Q', 'paths') ? Q::$paths : explode(PATH_SEPARATOR, get_include_path()) as $base) {
+			$dir = $base . DS . 'handlers';
+			$file = realpath($dir . DS . str_replace('/', DS, $name) . '.php');
+			if ($file === false) continue;
+			$dir = realpath($dir) . DS;
+			return strncasecmp($file, $dir, strlen($dir)) === 0;
+		}
+		return true;   // no file of that name
+	}
+
+	/** Whether something may refuse a request for this page: a validate, or what is attached to one of its events. */
+	private static function isChecked($page, $method)
+	{
+		if (self::isAppEvent("$page/validate")) return true;
+		foreach (array('validate', strtolower($method), 'response') as $what) {
+			foreach (array('handlersBeforeEvent', 'handlersAfterEvent') as $k) {
+				if (Q_Config::get('Q', $k, "$page/$what", null)) return true;
+			}
+		}
+		return false;
+	}
+
+	/** No handler for the method: 405 when the page has another, else there is no such page. */
+	private static function refuseMethod($has)
+	{
+		foreach (array('get', 'post', 'put', 'delete', 'patch', 'response') as $what) {
+			if (!$has($what)) continue;
+			echo 'Method Not Allowed';
+			return 405;
+		}
+		echo self::renderErrorPage(404);
+		return 404;
+	}
+
+	/**
 	 * Handle a routed request via Q::event() dispatch pipeline.
 	 * Fires the same events as Qbix Platform's Q_Dispatcher:
 	 *   {module}/{action}/validate → validate input
@@ -4725,17 +5067,22 @@ class Q_WebServer
 	 * @param {Q_Uri} $uri
 	 * @return {boolean}
 	 */
-	private static function handleRoute($client, $parsed, $uri)
+	private static function handleRoute($client, $parsed, $uri, $forked = false)
 	{
+		if (!$forked and self::canFork()) {
+			return self::answerInProcess('request', $client, $parsed, function ($client, $parsed) use ($uri) {
+				return self::handleRoute($client, $parsed, $uri, true);
+			});
+		}
 		$module = $uri->module;
 		$action = $uri->action;
 		$routed = $uri->toArray();
 		$method = $parsed['method']; // GET, POST, PUT, DELETE (case-sensitive per RFC 9110 §9.1)
-		$methodLower = strtolower($method); // for handler file lookup (handlers/module/action/get.php)
 
 		// Set up superglobals
 		$parsed['_scriptPath'] = ''; // no script — handler-based
-		$saved = array($_SERVER, $_GET, $_POST, $_REQUEST, $_COOKIE);		$_SERVER['REQUEST_METHOD'] = $parsed['method'];
+		$saved = array($_SERVER, $_GET, $_POST, $_REQUEST, $_COOKIE, $_ENV);
+		$_SERVER['REQUEST_METHOD'] = $parsed['method'];
 		$_SERVER['REQUEST_URI'] = $parsed['uri'];
 		$_SERVER['QUERY_STRING'] = $parsed['query'];
 		$_SERVER['SERVER_NAME'] = explode(':', $parsed['headers']['host'] ?? 'localhost')[0];
@@ -4747,9 +5094,7 @@ class Q_WebServer
 		$_SERVER['REMOTE_ADDR'] = $parsed['_remoteAddr'] ?? '127.0.0.1';
 		$_SERVER['REQUEST_TIME'] = time();
 		$_SERVER['REQUEST_TIME_FLOAT'] = microtime(true);
-		foreach ($parsed['headers'] as $k => $v) {
-			$_SERVER['HTTP_' . strtoupper(str_replace('-', '_', $k))] = $v;
-		}
+		self::headerVariables($parsed['headers'], $_SERVER);
 		// Populate getallheaders() with original-case names and raw values
 		if (class_exists('Q_WebServer_GetAllHeaders', false)) {
 			Q_WebServer_GetAllHeaders::set(
@@ -4778,111 +5123,79 @@ class Q_WebServer
 			if (property_exists('Q_Request', 'input')) Q_Request::$input = $rawBody;
 		}
 
-		// If pcntl available, fork to isolate
-		if (Q_WebServer_Fork::available()) {
-			$pid = Q_WebServer_Fork::fork();
-			if ($pid === 0) {
-				// ── CHILD: run dispatch pipeline ──
-				if (class_exists('Q_WebServer_RunAs', false)) Q_WebServer_RunAs::dropOrExit('request child');
-				self::dropOutputBuffers();
-				ob_start();
-				$status = 200;
-				$headers = array();
-
-				try {
-					// 1. Validate
-					Q::event("$module/$action/validate", $routed, false, true);
-
-					// 2. Method handler (get, post, put, delete)
-					if (Q::canHandle("$module/$action/$methodLower")) {
-						Q::event("$module/$action/$methodLower", $routed);
-					} elseif ($method !== 'GET') {
-						$status = 405;
-						echo 'Method Not Allowed';
-					}
-
-					// 3. Response
-					Q::event("$module/$action/response", $routed, false, true);
-
-			$headers = Q_WebServer::getResponseHeaders();
+		if ($forked) {
+			// ── In the process forked for this request ──
+			self::dropOutputBuffers();
+			ob_start();
+			$sent = false;
+			$send = function ($status, $headers = null) use (&$sent, $client, $parsed) {
+				if ($sent) return;
+				$sent = true;
+				if ($headers === null) {
+					$headers = Q_WebServer::getResponseHeaders();
 					$code = http_response_code();
 					if ($code && $code !== 200) $status = $code;
 					if (Q_WebServer::responseCode() !== 200) $status = Q_WebServer::responseCode();
-				} catch (\Throwable $e) {
-					$status = 500;
-					ob_clean();
-					echo json_encode(array('error' => $e->getMessage()));
-					$headers['Content-Type'] = 'application/json';
 				}
-
-				$body = ob_get_clean();
-				$_method = $parsed['method'] ?? 'GET';
-				$response = compact('status', 'body', 'headers', '_method');
+				$response = array('status' => $status, 'body' => (string) ob_get_clean(), 'headers' => $headers,
+					'_method' => $parsed['method'] ?? 'GET');
 				Q_WebServer_Headers::processResponse($client, $response, $parsed['headers']);
-				if (is_resource($client)) @fclose($client);
-				exit($status >= 500 ? 1 : 0);
-			} elseif ($pid > 0) {
-				if (is_resource($client)) @fclose($client);
-				$key = (int) $client;
-				if (isset(self::$clientWatchers[$key])) {
-					Q_Evented::cancel(self::$clientWatchers[$key]);
-				}
-				unset(self::$clientWatchers[$key], self::$clients[$key], self::$buffers[$key]);
-				self::$workerPids[$pid] = array(
-					'time' => microtime(true),
-					'method' => $parsed['method'],
-					'uri' => $parsed['uri'],
-					// Client IP and user agent so a worker that crashes (502) or
-					// is killed for running too long (504) is recorded with the
-					// request it was serving. Deliberately not the cookies: a
-					// session id must never enter the error telemetry.
-					'clientIp' => $parsed['clientIp'] ?? ($parsed['_remoteAddr'] ?? ''),
-					'userAgent' => $parsed['headers']['user-agent'] ?? '',
-				);
-				Q_WebServer_Fork::waitpid($pid, $st, 1);
-				self::$lastStatus = -1; // -1 = delegated to child, don't record in parent
-				list($_SERVER, $_GET, $_POST, $_REQUEST, $_COOKIE) = $saved;
-				return false;
+			};
+			// An exit() that does end the process (no source transform).
+			register_shutdown_function(function () use ($send) {
+				$last = error_get_last();
+				if ($last and ($last['type'] & (E_ERROR | E_PARSE | E_CORE_ERROR | E_COMPILE_ERROR))) return;
+				while (ob_get_level() > 1) ob_end_flush();
+				$send(200);
+			});
+			try {
+				$send(self::runHandlers("$module/$action", $method, $routed));
+			} catch (\Throwable $e) {
+				while (ob_get_level() > 1) ob_end_clean();
+				ob_clean();
+				// As below, where there is no fork.
+				echo json_encode(array('error' => Q_WebServer_ErrorReport::body($e)));
+				Q_WebServer_ErrorReport::log($e, "$module/$action");
+				$send(500, array('Content-Type' => 'application/json'));
+				return 1;
 			}
-			// Fork failed — fall through to in-process
+			return 0;
 		}
 
-		// EMERGENCY in-process fallback -- reached only when fork() itself failed
-		// (EAGAIN/ENOMEM). This is the ONE path where a process serves more than
-		// one request, so it must explicitly discard the previous request's
-		// captured state. Everything else relies on per-request processes.
+		// In-process, only where there is no fork at all (handleRoute's start).
+		// This is the ONE path where a process serves more than one request, so
+		// it must explicitly discard the previous request's captured state. Everything else relies on per-request processes.
 		// See requireIsolation(): we never get here without pcntl or php-cgi.
-		if (class_exists('Q_Response', false)
-		and method_exists('Q_Response', 'clear')) {
-			Q_WebServer_State::clear();
-		}
+		self::clearResponseState();
+		if (class_exists('Q_WebServer_State', false)) Q_WebServer_State::clear();
 		if (class_exists('Q_Sapi', false)) {
 			Q_Sapi::$captured = null;
 			Q_Sapi::$delivered = false;
 			Q_Sapi::$entered = false;
 		}
-		@error_log('Q_WebServer: fork failed, serving in-process (state cleared)');
 
 		self::dropOutputBuffers();
 		header_remove();
-		http_response_code(200);
+		@http_response_code(200);
 		ob_start();
 		$status = 200;
-		$headers = array();
+		$headers = $cookies = array();
+		$putBack = self::processSettings();
 
 		try {
-			Q::event("$module/$action/validate", $routed, false, true);
-			if (Q::canHandle("$module/$action/$methodLower")) {
-				Q::event("$module/$action/$methodLower", $routed);
-			} elseif ($method !== 'GET') {
-				$status = 405;
-				echo 'Method Not Allowed';
-			}
-			Q::event("$module/$action/response", $routed, false, true);
-			$headers = Q_WebServer::getResponseHeaders();
-			$code = http_response_code();
-			if ($code && $code !== 200) $status = $code;
-			if (Q_WebServer::responseCode() !== 200) $status = Q_WebServer::responseCode();
+			list($status, $headers) = self::transformed(function () use ($module, $action, $method, $routed, &$cookies) {
+				try {
+					$status = Q_WebServer::runHandlers("$module/$action", $method, $routed);
+				} finally {
+					// Here, as transformed() ends by clearing them.
+					$cookies = Q_WebServer_State::cookieHeaders();
+				}
+				$headers = Q_WebServer::getResponseHeaders();
+				$code = http_response_code();
+				if ($code && $code !== 200) $status = $code;
+				if (Q_WebServer::responseCode() !== 200) $status = Q_WebServer::responseCode();
+				return array($status, $headers);
+			});
 		} catch (\Throwable $e) {
 			$status = 500;
 			ob_clean();
@@ -4896,13 +5209,16 @@ class Q_WebServer
 
 		$body = ob_get_clean();
 		header_remove();
-		list($_SERVER, $_GET, $_POST, $_REQUEST, $_COOKIE) = $saved;
+		list($_SERVER, $_GET, $_POST, $_REQUEST, $_COOKIE, $_ENV) = $saved;
+		$putBack();
 
 		$_method = $parsed['method'] ?? 'GET';
-		$response = compact('status', 'body', 'headers', '_method');
+		$response = compact('status', 'body', 'headers', 'cookies', '_method');
 		Q_WebServer_Headers::processResponse($client, $response, $parsed['headers']);
 		self::$lastStatus = $status;
-		$response = Q_WebServer_Cache::put($parsed, $response);
+		// The cache is asked before the page, and so before its validate: an
+		// answer that one let through is not for the next visitor.
+		if (!self::isChecked("$module/$action", $method)) Q_WebServer_Cache::put($parsed, $response);
 		return false;
 	}
 
@@ -4995,11 +5311,11 @@ class Q_WebServer
 		}
 		// Never for a host in a pool of its own user: php-cgi would run as the server's user.
 		if (!empty($cgiPatterns) && $cgiBinary
-			&& !isset(self::$poolHosts[strtolower(preg_replace('/:\d+$/', '', (string) ($parsed['headers']['host'] ?? '')))])) {
+			&& !isset(self::$poolHosts[Q_WebServer_HostRules::hostName($parsed['headers']['host'] ?? '')])) {
 			$relPath = '/' . ltrim(str_replace(DS, '/', substr($scriptPath, strlen(self::$rootDir))), '/');
 			foreach ($cgiPatterns as $pattern) {
 				if (self::cgiPatternMatches($pattern, $relPath)) {
-					return self::handlePhpCgi($client, $parsed, $scriptPath, $cgiBinary);
+					return self::startPhpCgi($client, $parsed, $scriptPath, $cgiBinary);
 				}
 			}
 		}
@@ -5021,16 +5337,11 @@ class Q_WebServer
 			return false;
 		}
 
-		// No pool — fork a single child if pcntl is available.
+		// No pool — a process of its own, if pcntl is available.
 		// This protects the server from exit()/die() in scripts
 		// and prevents blocking the event loop during PHP execution.
-		if (Q_WebServer_Fork::available()) {
-			$pid = Q_WebServer_Fork::fork();
-			if ($pid === -1) {
-				// Fork failed — fall through to in-process execution
-			} elseif ($pid === 0) {
-				// ── CHILD: handle request, write response to client, exit ──
-				if (class_exists('Q_WebServer_RunAs', false)) Q_WebServer_RunAs::dropOrExit('request child');
+		if (self::canFork()) {
+			return self::answerInProcess('request', $client, $parsed, function ($client, $parsed) use ($scriptPath) {
 				$parsed['_scriptPath'] = $scriptPath;
 				$parsed['_client'] = $client; // for SSE/streaming in dispatchToQ
 
@@ -5111,35 +5422,28 @@ class Q_WebServer
 					));
 				});
 
-				$response = self::dispatchToQ($parsed);
-				$emit($response);
-				exit(0);
-			} else {
-				// ── PARENT: close client socket (child owns it now), reap later ──
-				if (is_resource($client)) @fclose($client);
-				$key = (int) $client;
-				if (isset(self::$clientWatchers[$key])) {
-					Q_Evented::cancel(self::$clientWatchers[$key]);
+				try {
+					$emit(self::dispatchToQ($parsed));
+				} catch (\Q_WebServer_ExitSignal $e) {
+					throw $e; // the end of the script, and of this process
+				} catch (\Throwable $e) {
+					if (class_exists('Q_WebServer_ErrorReport')) Q_WebServer_ErrorReport::log($e, 'request');
+					$emit(array('status' => 500, 'body' => self::renderErrorPage(500),
+						'headers' => array('Content-Type' => 'text/html; charset=utf-8')));
+					return 1;
 				}
-				unset(self::$clientWatchers[$key], self::$clients[$key], self::$buffers[$key]);
-				self::$workerPids[$pid] = microtime(true);
-				// Non-blocking reap — don't wait for child
-				Q_WebServer_Fork::waitpid($pid, $st, 1);
-				self::$lastStatus = 200;
-				return false;
-			}
+			});
 		}
 
-		// Fallback: use proc_open to run PHP in a subprocess (Windows,
-		// or fork failed). Safe against exit()/die() — the subprocess
-		// dies, not the server. Slower than fork (no shared classes)
-		// but still provides isolation.
+		// Fallback: use proc_open to run PHP in a subprocess (Windows).
+		// Safe against exit()/die(): the subprocess dies, not the server.
+		// Slower than fork (no shared classes), but still isolated.
 		return self::handlePhpSubprocess($client, $parsed, $scriptPath);
 	}
 
 	/**
 	 * Execute a PHP script in a subprocess via proc_open.
-	 * Used on Windows (no pcntl_fork) or as fallback when fork fails.
+	 * Used on Windows (no pcntl_fork).
 	 * The subprocess gets request data via stdin, returns response via stdout.
 	 * @method handlePhpSubprocess
 	 * @static
@@ -5186,7 +5490,11 @@ $_SERVER['REQUEST_TIME'] = time();
 $_SERVER['REQUEST_TIME_FLOAT'] = microtime(true);
 $_SERVER['REQUEST_SCHEME'] = ($req['https'] ?? false) ? 'https' : 'http';
 $_SERVER['HTTPS'] = ($req['https'] ?? false) ? 'on' : '';
-foreach ($req['headers'] ?? [] as $k=>$v) $_SERVER['HTTP_'.strtoupper(str_replace('-','_',$k))] = $v;
+foreach ($req['headers'] ?? [] as $k=>$v) { // as Q_WebServer::headerVariables()
+    $n = 'HTTP_'.strtoupper(str_replace('-','_',$k));
+    if ($n === 'HTTP_PROXY' || (strpos($k,'_') !== false && isset($req['headers'][str_replace('_','-',$k)]))) continue;
+    $_SERVER[$n] = $v;
+}
 if (isset($req['headers']['content-type'])) $_SERVER['CONTENT_TYPE'] = $req['headers']['content-type'];
 if (isset($req['headers']['content-length'])) $_SERVER['CONTENT_LENGTH'] = $req['headers']['content-length'];
 // Populate getallheaders() for PHP scripts
@@ -5332,6 +5640,311 @@ WORKER;
 		return false;
 	}
 
+	/** In a process forked for one php-cgi request: true. */
+	private static $forRequest = false;
+
+	/** In such a process: whether the visitor's connection is TLS. */
+	private static $forRequestTls = false;
+
+	/** Processes forked for one request each that have not ended: pid => kind ("request", "cgi"). */
+	static $requestPids = array();
+
+	/** Requests that wait for one of those to end, by client key. They hold no process. */
+	private static $waiting = array();
+
+	/** How many of them got a 503 instead, and when that was last said. */
+	private static $refused = 0;
+	private static $refusedSaid = 0;
+
+	/** Whether requests can have a process of their own that answers through the server. */
+	private static function canFork()
+	{
+		return function_exists('pcntl_fork') and function_exists('posix_kill') and Q_WebServer_Fork::available();
+	}
+
+	/**
+	 * Answer a request in a process forked for it, beside the event loop.
+	 *
+	 * $work gets a socket to answer on, as if it were the visitor's, and the
+	 * parsed request. What it writes there Q_WebServer_Upstream passes on. The
+	 * visitor's connection stays the server's: its TLS state is never in two
+	 * processes, it counts as open until the answer has left, and a visitor
+	 * who reads slowly holds no process.
+	 *
+	 * At most Q.webserver.maxProcesses of them run at once, and at most
+	 * Q.webserver.cgi.processes for php-cgi. A request beyond that waits, in
+	 * order and without a process, for Q.webserver.waitTimeout seconds at
+	 * most; no more than Q.webserver.maxWaiting do. The others get a 503.
+	 *
+	 * @method answerInProcess
+	 * @static
+	 * @private
+	 * @param {string} $kind "request" or "cgi"
+	 * @param {resource} $client
+	 * @param {array} $parsed
+	 * @param {callable} $work
+	 * @return {boolean} true: the connection has been handed on
+	 */
+	private static function answerInProcess($kind, $client, $parsed, $work)
+	{
+		$key = (int) $client;
+		$job = array('kind' => $kind, 'client' => $client, 'parsed' => $parsed, 'work' => $work,
+			'tls' => self::connectionIsTls($parsed), 'head' => self::$requestHead,
+			// Of this request's host; the server goes on to others'.
+			'root' => self::$rootDir,
+			'host' => class_exists('Q_WebServer_Domains', false) ? Q_WebServer_Domains::$currentHost : null);
+		if (!in_array($kind, array_column(self::$waiting, 'kind'), true) and self::processFree($kind)) {
+			self::startProcess($job);
+			return true;
+		}
+		$most = max(0, (int) Q_Config::get('Q', 'webserver', 'maxWaiting', 512));
+		if (count(self::$waiting) >= $most) {
+			foreach (self::$waiting as $k => $other) {
+				if (!Q_WebServer_Pool::clientWaiting($other['client'])) self::dropWaiting($k);
+			}
+			if (count(self::$waiting) >= $most) {
+				self::refuseWaiting($job);
+				return true;
+			}
+		}
+		$job['timer'] = Q_Evented::delay(max(0.1, (float) Q_Config::get('Q', 'webserver', 'waitTimeout', 10)),
+			function () use ($key) {
+				if (!isset(self::$waiting[$key])) return;
+				$job = self::$waiting[$key];
+				unset(self::$waiting[$key]);
+				self::refuseWaiting($job);
+			});
+		self::$waiting[$key] = $job;
+		return true;
+	}
+
+	/** Whether one more process of this kind may run now. */
+	private static function processFree($kind)
+	{
+		$most = $kind === 'cgi' ? max(1, (int) Q_Config::get('Q', 'webserver', 'cgi', 'processes', 16))
+			: (int) Q_Config::get('Q', 'webserver', 'maxProcesses', 64);
+		if ($most <= 0) return true;
+		$n = count(array_keys(self::$requestPids, $kind, true));
+		if ($n < $most) return true;
+		// One whose end the server was not told of holds no place.
+		foreach (array_keys(self::$requestPids, $kind, true) as $pid) {
+			if (@posix_kill($pid, 0)) continue;
+			unset(self::$requestPids[$pid], self::$workerPids[$pid]);
+			--$n;
+		}
+		return $n < $most;
+	}
+
+	/** Start the process for a request whose turn it is. */
+	private static function startProcess($job)
+	{
+		$pair = @stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0);
+		$pid = false;
+		$cgi = $job['kind'] === 'cgi';
+		if ($pair) {
+			$pid = Q_WebServer_Fork::start(function () use ($job, $pair, $cgi) {
+				// The script and whatever it starts can be ended together.
+				if ($cgi) posix_setpgid(0, 0);
+				self::$forRequest = true;
+				self::$forRequestTls = $job['tls'];
+				self::$requestKeepAlive = false;
+				self::$requestHead = $job['head'];
+				self::$rootDir = $job['root'];
+				if ($job['host'] !== null) Q_WebServer_Domains::$currentHost = $job['host'];
+				// The connection is not this process's to keep.
+				$job['parsed']['_keepAlive'] = $job['parsed']['headers']['_keepAlive'] = false;
+				$work = $job['work'];
+				if (!$cgi) return $work($pair[1], $job['parsed']);
+				try {
+					$work($pair[1], $job['parsed']);
+				} finally {
+					// Not only closed: a program the script left running may hold a copy.
+					if (is_resource($pair[1])) @stream_socket_shutdown($pair[1], STREAM_SHUT_RDWR);
+				}
+			}, array('keep' => array($pair[1]), 'name' => $cgi ? 'php-cgi' : 'request child',
+				'drop' => !$cgi, 'quiet' => $cgi));
+		}
+		if (!$pid or $pid < 0) {
+			if ($pair) { fclose($pair[0]); fclose($pair[1]); }
+			self::refuseWaiting($job);
+			return;
+		}
+		if ($cgi) @posix_setpgid($pid, $pid); // whichever of the two comes first
+		self::$requestPids[$pid] = $job['kind'];
+		$parsed = $job['parsed'];
+		$started = microtime(true);
+		// php-cgi has a limit of its own, Q.webserver.cgi.timeout.
+		if (!$cgi) self::$workerPids[$pid] = array('time' => $started, 'answers' => (int) $job['client']);
+		fclose($pair[1]);
+		Q_WebServer_Upstream::pass($job['client'], $pair[0], function ($status, $bytes) use ($parsed, $started, $cgi) {
+			self::recordCompleted($parsed, $status, $bytes, round((microtime(true) - $started) * 1000, 1), !$cgi);
+		});
+	}
+
+	/** A process has ended: whose turn is it? */
+	private static function processEnded($pid)
+	{
+		unset(self::$requestPids[$pid]);
+		foreach (self::$waiting as $key => $job) {
+			if (!self::processFree($job['kind'])) continue;
+			self::dropWaiting($key, false);
+			if (Q_WebServer_Pool::clientWaiting($job['client'])) self::startProcess($job);
+			elseif (is_resource($job['client'])) @fclose($job['client']);
+		}
+	}
+
+	/** Take a request out of the line; $close: its visitor has gone. */
+	private static function dropWaiting($key, $close = true)
+	{
+		$job = self::$waiting[$key];
+		unset(self::$waiting[$key]);
+		Q_Evented::cancel($job['timer']);
+		if ($close and is_resource($job['client'])) @fclose($job['client']);
+	}
+
+	/** No process for this request: 503, and say when to come back. */
+	private static function refuseWaiting($job)
+	{
+		$client = $job['client'];
+		if (is_resource($client)) {
+			self::sendResponse($client, 503, self::renderErrorPage(503), 'text/html; charset=utf-8',
+				array('Retry-After' => '10', 'Connection' => 'close'), $job['head']);
+			Q_WebServer_Outbox::close($client);
+		}
+		self::recordCompleted($job['parsed'], 503, 0, 0);
+		++self::$refused;
+		if (microtime(true) - self::$refusedSaid < 10) return;
+		fwrite(STDERR, sprintf("  processes: %d running, %d request(s) waiting; %d answered 503 (Q.webserver.maxProcesses, waitTimeout)\n",
+			count(self::$requestPids), count(self::$waiting), self::$refused));
+		self::$refused = 0;
+		self::$refusedSaid = microtime(true);
+	}
+
+	/** Whether there are at least $most connections whose request is not answered in full. */
+	private static function connectionsReach($most)
+	{
+		$pools = self::allPools();
+		$n = count(self::$clients);
+		foreach ($pools as $p) if (method_exists($p, 'connections')) $n += $p->connections();
+		if (!self::$waiting and !Q_WebServer_Outbox::busy() and !Q_WebServer_Upstream::$relays) return $n >= $most;
+		// One may be in several of these.
+		return $n + count(array_diff_key(self::$waiting + Q_WebServer_Upstream::$relays + Q_WebServer_Outbox::connections(),
+			self::$clients)) >= $most;
+	}
+
+	/**
+	 * Run a php-cgi request: handlePhpCgi() in a process of its own, which
+	 * waits for the script while the server goes on (answerInProcess()).
+	 * Without fork (Windows) the script is waited for right here.
+	 *
+	 * @method startPhpCgi
+	 * @static
+	 * @private
+	 * @return {boolean} true when the connection has been handed on
+	 */
+	private static function startPhpCgi($client, $parsed, $scriptPath, $cgiBinary)
+	{
+		if (!self::canFork() or !function_exists('posix_setpgid')) {
+			return self::handlePhpCgi($client, $parsed, $scriptPath, $cgiBinary);
+		}
+		return self::answerInProcess('cgi', $client, $parsed, function ($client, $parsed) use ($scriptPath, $cgiBinary) {
+			self::handlePhpCgi($client, $parsed, $scriptPath, $cgiBinary);
+		});
+	}
+
+	/** Whether what is written to $client goes out over TLS, also from a process that answers through the server. */
+	static function streamIsTls($client)
+	{
+		if (self::$forRequest) return self::$forRequestTls;
+		return is_resource($client) and !empty(@stream_get_meta_data($client)['crypto']);
+	}
+
+	/**
+	 * Hand a CGI process its input and take its output, both at once: a script
+	 * may write before it has read everything, or never read.
+	 * @method cgiExchange
+	 * @static
+	 * @private
+	 * @param {resource} $process
+	 * @param {array} $pipes proc_open()'s; closed here
+	 * @param {string} $body
+	 * @param {float} $deadline
+	 * @return {array} stdout, stderr, the exit code (null: still running at the deadline)
+	 */
+	private static function cgiExchange($process, $pipes, $body, $deadline)
+	{
+		foreach ($pipes as $pipe) stream_set_blocking($pipe, false);
+		$in = $pipes[0] ?? null;
+		if ($in and $body === '') { fclose($in); $in = null; }
+		$open = array(1 => $pipes[1], 2 => $pipes[2]);
+		$out = array(1 => '', 2 => '');
+		$written = 0;
+		// Until its output ends; what is on stderr by then belongs to it too.
+		while (isset($open[1]) and ($left = $deadline - microtime(true)) > 0) {
+			$left = min($left, 60);
+			$read = array_values($open);
+			$write = $in ? array($in) : null;
+			$except = null;
+			$n = @stream_select($read, $write, $except, (int) $left, (int) (($left - (int) $left) * 1000000));
+			// false: a signal arrived meanwhile. Look again.
+			if ($n === false) usleep(1000);
+			if (!$n) continue;
+			if ($write) {
+				$n = @fwrite($in, substr($body, $written, 65536));
+				$written += (int) $n;
+				// All of it, or the script has closed its input.
+				if ($n === false or $written >= strlen($body)) { fclose($in); $in = null; }
+			}
+			foreach ($open as $i => $pipe) {
+				if (!in_array($pipe, $read, true)) continue;
+				$chunk = (string) @fread($pipe, 65536);
+				$out[$i] .= $chunk;
+				if ($chunk === '' and feof($pipe)) { fclose($pipe); unset($open[$i]); }
+			}
+		}
+		if ($in) fclose($in);
+		if (isset($open[2])) $out[2] .= (string) @stream_get_contents($open[2]);
+		foreach ($open as $pipe) fclose($pipe);
+		$exitCode = null;
+		if (!isset($open[1])) {
+			while (true) {
+				$status = proc_get_status($process);
+				if (!$status['running']) { $exitCode = $status['exitcode']; proc_close($process); break; }
+				if (microtime(true) >= $deadline) break;
+				usleep(500);
+			}
+		}
+		return array($out[1], $out[2], $exitCode);
+	}
+
+	/**
+	 * End a CGI process that ran past its limit, and what it started: SIGTERM,
+	 * and a second later SIGKILL. In the process forked for the request that is
+	 * its whole group, this process included, so there it does not return.
+	 * Where the server itself waits, SIGKILL (taskkill on Windows) at once.
+	 * @method cgiEnd
+	 * @static
+	 * @private
+	 * @param {resource} $process
+	 */
+	private static function cgiEnd($process)
+	{
+		$pid = proc_get_status($process)['pid'];
+		if (!self::$forRequest) {
+			Q_WebServer_Process::terminate($pid, true) or proc_terminate($process, 9);
+			proc_close($process);
+			return;
+		}
+		$group = getmypid();
+		posix_kill(-$group, SIGTERM);
+		$until = microtime(true) + 1;
+		while (($left = $until - microtime(true)) > 0) usleep((int) ($left * 1000000));
+		// The script alone first, to collect it: nobody else might.
+		if (proc_get_status($process)['running']) posix_kill($pid, SIGKILL);
+		proc_close($process);
+		posix_kill(-$group, SIGKILL);
+	}
+
 	/**
 	 * Execute a PHP script via php-cgi binary for full header() compatibility.
 	 * Used for legacy/third-party code (WordPress, Laravel, etc.) that calls
@@ -5353,7 +5966,7 @@ WORKER;
 
 		// Compute SCRIPT_NAME and PATH_INFO (frameworks need correct PATH_INFO)
 		// Issue #14: realpath-normalise both sides to prevent segment loss.
-		$requestPath = parse_url($parsed['uri'], PHP_URL_PATH) ?: '/';
+		$requestPath = $parsed['path'] ?? '/';
 		$docRoot = rtrim(realpath(self::$rootDir) ?: self::$rootDir, DS);
 		$scriptReal = realpath($scriptPath) ?: $scriptPath;
 		if (strncmp($scriptReal, $docRoot, strlen($docRoot)) === 0) {
@@ -5393,17 +6006,19 @@ WORKER;
 			'REQUEST_TIME_FLOAT' => (string) microtime(true),
 		);
 
-		// Forward ALL request headers as HTTP_* env vars
-		foreach ($parsed['headers'] as $k => $v) {
-			$envKey = 'HTTP_' . strtoupper(str_replace('-', '_', $k));
-			$env[$envKey] = $v;
-		}
-		// Content-Type and Content-Length are special (no HTTP_ prefix per CGI spec)
+		// The request's headers as HTTP_*. Content-Type and Content-Length have
+		// variables of their own instead (RFC 3875, 4.1.2 and 4.1.3), the length
+		// being the one of the body as it is handed over. Authorization is kept:
+		// applications read it (a Bearer token, say). _keepAlive is this
+		// server's own note, not a header.
+		$body = (string) ($parsed['body'] ?? '');
+		self::headerVariables(array_diff_key($parsed['headers'],
+			array('content-type' => 1, 'content-length' => 1, '_keepAlive' => 1)), $env);
 		if (isset($parsed['headers']['content-type'])) {
 			$env['CONTENT_TYPE'] = $parsed['headers']['content-type'];
 		}
-		if (isset($parsed['headers']['content-length'])) {
-			$env['CONTENT_LENGTH'] = $parsed['headers']['content-length'];
+		if ($body !== '' or isset($parsed['headers']['content-length'])) {
+			$env['CONTENT_LENGTH'] = (string) strlen($body);
 		}
 		// Basic auth
 		$auth = $parsed['headers']['authorization'] ?? '';
@@ -5428,6 +6043,13 @@ WORKER;
 			1 => array('pipe', 'w'), // stdout (CGI response)
 			2 => array('pipe', 'w'), // stderr (errors)
 		);
+		// A pipe cannot be written without waiting on Windows: a file there.
+		if (DIRECTORY_SEPARATOR === '\\' and $body !== '' and ($file = tmpfile())) {
+			fwrite($file, $body);
+			rewind($file);
+			$descriptors[0] = $file;
+			$body = '';
+		}
 
 		$cwd = dirname($scriptPath); // run in the script's directory
 		$process = proc_open($cgiBinary, $descriptors, $pipes, $cwd, $env);
@@ -5436,45 +6058,9 @@ WORKER;
 			return false;
 		}
 
-		// Non-blocking reads for timeout support
-		stream_set_blocking($pipes[1], false);
-		stream_set_blocking($pipes[2], false);
-
-		// Send request body to stdin. A short write here hands the CGI script a
-		// truncated body while CONTENT_LENGTH still claims the full size, so
-		// the script blocks waiting for bytes that were never sent.
-		if (!empty($parsed['body'])) {
-			self::writeAll($pipes[0], $parsed['body']);
-		}
-		fclose($pipes[0]);
-
-		// Read CGI response with timeout
-		static $timeout = null;
-		if ($timeout === null) $timeout = Q_Config::get('Q', 'webserver', 'cgi', 'timeout', 30);
-		$deadline = microtime(true) + $timeout;
-		$stdout = '';
-		$stderr = '';
-		while (true) {
-			$read = array($pipes[1], $pipes[2]);
-			$write = $except = null;
-			$remaining = max(0.1, $deadline - microtime(true));
-			if ($remaining <= 0) break; // timeout
-			$ready = @stream_select($read, $write, $except, (int) $remaining, (int) (($remaining - (int) $remaining) * 1000000));
-			if ($ready === false) break;
-			if ($ready === 0) continue;
-			foreach ($read as $pipe) {
-				$chunk = @fread($pipe, 65536);
-				if ($chunk === false || $chunk === '') {
-					if ($pipe === $pipes[1] && feof($pipes[1])) break 2;
-					continue;
-				}
-				if ($pipe === $pipes[1]) $stdout .= $chunk;
-				else $stderr .= $chunk;
-			}
-		}
-		fclose($pipes[1]);
-		fclose($pipes[2]);
-		$exitCode = proc_close($process);
+		$timeout = (float) Q_Config::get('Q', 'webserver', 'cgi', 'timeout', 30);
+		list($stdout, $stderr, $exitCode) = self::cgiExchange($process, $pipes, $body,
+			$timeout > 0 ? microtime(true) + $timeout : INF);
 
 		// Log stderr if non-empty
 		if ($stderr !== '') {
@@ -5482,9 +6068,13 @@ WORKER;
 				'', $parsed['headers']['host'] ?? null);
 		}
 
-		// Handle timeout
-		if (microtime(true) >= $deadline && $stdout === '') {
+		// Still running at the limit: answer the visitor first, then end it.
+		if ($exitCode === null) {
 			self::sendResponse($client, 504, self::renderErrorPage(504), 'text/html; charset=utf-8');
+			if (self::$forRequest) @stream_socket_shutdown($client, STREAM_SHUT_RDWR);
+			Q_WebServer_Log::error("CGI ($scriptPath): stopped after {$timeout}s (Q.webserver.cgi.timeout)",
+				'', $parsed['headers']['host'] ?? null);
+			self::cgiEnd($process);
 			return false;
 		}
 
@@ -5548,8 +6138,7 @@ WORKER;
 
 		// Build and send response
 		// We bypass processResponse for Set-Cookie to handle multiples
-		$cgiMeta = is_resource($client) ? @stream_get_meta_data($client) : array();
-		Q_WebServer_ResponseHeaders::apply($headers, $parsed['headers']['host'] ?? '', !empty($cgiMeta['crypto']), true);
+		Q_WebServer_ResponseHeaders::apply($headers, $parsed['headers']['host'] ?? '', self::streamIsTls($client), true);
 		$headers['Content-Length'] = strlen($body);
 		$headers['Connection'] = 'close';
 
@@ -5572,7 +6161,7 @@ WORKER;
 			if (preg_match('/[\r\n]/', (string) $pair[0] . (string) $pair[1])) continue;
 			$out .= $pair[0] . ': ' . $pair[1] . "\r\n";
 		}
-		self::writeAll($client, $out . "\r\n" . $body);
+		self::send($client, $out . "\r\n" . $body);
 
 		self::$lastStatus = $status;
 		return false;
@@ -5661,9 +6250,9 @@ WORKER;
 			self::$lastStatus = 200;
 			self::$lastBytes = $cached['bodyLen'];
 			if ($method === 'HEAD') {
-				self::writeAll($client, $cached['head'][$connKey]);
+				self::send($client, $cached['head'][$connKey]);
 			} else {
-				self::writeAll($client, $cached['full'][$connKey]);
+				self::send($client, $cached['full'][$connKey]);
 			}
 			return;
 		}
@@ -5703,69 +6292,19 @@ WORKER;
 				array_map('strtolower', array_keys($typeHeaders)))
 		);
 
-		// ── Large file fork ──
-		// Files over 1MB are served by a forked child process so the parent's
-		// event loop isn't blocked by the writeAll() loop. The child inherits
-		// the client socket, writes the full response, and exits.
-		// Threshold: 1MB (below this, inline write is faster than fork overhead).
-		// Never over TLS. A forked child gets a copy of the OpenSSL state,
-		// and record sequence numbers are part of that state: once two
-		// processes are emitting records for one connection the numbering no
-		// longer agrees with what the client expects, and the client drops
-		// the connection reporting a MAC failure --
-		//
-		//     SSL_ERROR_BAD_MAC_READ
-		//
-		// -- for the one asset that happened to be over the threshold, while
-		// every smaller asset on the same page loaded normally. Serving it
-		// inline costs the event loop one writeAll(); serving it from a child
-		// costs the whole connection.
+		// ── Large files ──
+		// Over 1 MB a file goes out as it is, from the disk, as the visitor
+		// takes it (Q_WebServer_Outbox).
 		$meta = is_resource($client) ? @stream_get_meta_data($client) : array();
-		$isTls = !empty($meta['crypto']);
-
-		if (!$isTls && $size > 1048576 && Q_WebServer_Fork::available()) {
-			$connHeader = 'close'; // forked child always closes
-			$out = "HTTP/1.1 200 OK\r\n" . $baseHeaders
+		if (empty($meta['crypto']) && $size > 1048576) {
+			self::$lastStatus = 200;
+			self::$lastBytes = $size;
+			if (self::send($client, "HTTP/1.1 200 OK\r\n" . $baseHeaders
 				. "Content-Length: $size\r\n"
-				. "Connection: close\r\n\r\n";
-			// HEAD describes what this GET sends -- the file as it is -- and
-			// needs no child to do it. Left to the paths below, it announced
-			// the compressed length the GET never sends.
-			if ($method === 'HEAD') {
-				self::$lastStatus = 200;
-				self::$lastBytes = $size;
-				self::writeAll($client, "HTTP/1.1 200 OK\r\n" . $baseHeaders
-					. "Content-Length: $size\r\n"
-					. "Connection: " . ($keepAlive ? 'keep-alive' : 'close') . "\r\n\r\n");
-				return;
+				. "Connection: " . ($keepAlive ? 'keep-alive' : 'close') . "\r\n\r\n") and $method !== 'HEAD') {
+				self::sendFile($client, $fsPath, $size);
 			}
-			$pid = Q_WebServer_Fork::fork();
-			if ($pid === 0) {
-				// Child: write headers + stream file in chunks
-				stream_set_blocking($client, true);
-				$ok = self::writeAll($client, $out);
-				if ($ok !== false) {
-					$fp = fopen($fsPath, 'rb');
-					if ($fp) {
-						while (!feof($fp)) {
-							$chunk = fread($fp, 65536);
-							if ($chunk === false || $chunk === '') break;
-							if (!self::writeAll($client, $chunk)) break;
-						}
-						fclose($fp);
-					}
-				}
-				if (is_resource($client)) @fclose($client);
-				exit(0);
-			}
-			if ($pid > 0) {
-				// Parent: close our copy of the socket, back to event loop
-				if (is_resource($client)) @fclose($client);
-				self::$lastStatus = 200;
-				self::$lastBytes = $size;
-				return;
-			}
-			// Fork failed — fall through to inline write
+			return;
 		}
 
 		// Companion .headers file
@@ -5789,7 +6328,9 @@ WORKER;
 				. "Connection: $connHeader\r\n\r\n";
 			self::$lastStatus = 200;
 			self::$lastBytes = $preComp['size'];
-			self::writeAll($client, $method === 'HEAD' ? $out : $out . file_get_contents($preComp['path']));
+			if (self::send($client, $out) and $method !== 'HEAD') {
+				self::sendFile($client, $preComp['path'], $preComp['size']);
+			}
 			return;
 		}
 
@@ -5833,13 +6374,23 @@ WORKER;
 						. "Connection: $connHeader\r\n\r\n";
 					self::$lastStatus = 200;
 					self::$lastBytes = strlen($body);
-					self::writeAll($client, $method === 'HEAD' ? $out : $out . $body);
+					self::send($client, $method === 'HEAD' ? $out : $out . $body);
 					return;
 				}
 			}
 		}
 
 		// ── Uncompressed — serve and cache ──
+		if ($size > self::$fileCacheMaxFile) {
+			// Never kept in memory, so not read into it either.
+			self::$lastStatus = 200;
+			self::$lastBytes = $size;
+			if (self::send($client, "HTTP/1.1 200 OK\r\n" . $baseHeaders
+				. "Content-Length: $size\r\nConnection: $connHeader\r\n\r\n") and $method !== 'HEAD') {
+				self::sendFile($client, $fsPath, $size);
+			}
+			return;
+		}
 		$body = (isset($raw) && is_string($raw)) ? $raw : file_get_contents($fsPath);
 		$kaHead = "HTTP/1.1 200 OK\r\n" . $baseHeaders
 			. "Content-Length: $size\r\nConnection: keep-alive\r\n\r\n";
@@ -5849,7 +6400,7 @@ WORKER;
 		self::$lastStatus = 200;
 		self::$lastBytes = $size;
 		$headStr = $keepAlive ? $kaHead : $clHead;
-		self::writeAll($client, $method === 'HEAD' ? $headStr : $headStr . $body);
+		self::send($client, $method === 'HEAD' ? $headStr : $headStr . $body);
 
 		// Cache if small enough, making room by evicting the least recently
 		// used. The test used to be "fits in what is left", which refused every
@@ -6065,6 +6616,9 @@ WORKER;
 			$href = htmlspecialchars($urlPath . $name, ENT_QUOTES);
 			$safe = htmlspecialchars($name, ENT_QUOTES);
 
+			// What this visitor would be refused is not named, as in Apache's listings.
+			if (Q_WebServer_HostRules::judge($urlPath . $name . (is_dir($full) ? '/' : '')) !== null) continue;
+
 			if (is_dir($full)) {
 				$dirs[] = array('name' => $safe, 'href' => $href . '/');
 				continue;
@@ -6192,6 +6746,84 @@ WORKER;
 		return self::mimeType($ext);
 	}
 
+	const ALLOW = 'GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS';
+
+	/**
+	 * What a request target (the address on the request line, or HTTP/2's
+	 * :path) asks for. The one place it is taken apart: the host's rules, the
+	 * cache, the file lookup, a listing, a script and an upgrade all use the
+	 * path this returns, so none of them can see another path than the rest.
+	 *
+	 * The path is decoded once, as Apache decodes it ("+" is a plus), with
+	 * repeated slashes joined and dot segments resolved. 'uri' is the target
+	 * as it came, without the scheme and host an absolute form
+	 * (http://host/path) carries; 'host' is that host, else null.
+	 *
+	 * @method requestTarget
+	 * @static
+	 * @param {string} $method
+	 * @param {string} $target
+	 * @return {array} path, query, uri and host, or only status for a target
+	 *  that is refused: 405 for CONNECT, 400 for anything that is no path
+	 */
+	static function requestTarget($method, $target)
+	{
+		$target = (string) $target;
+		if ($method === 'CONNECT') return array('status' => 405);
+		if ($target === '*' and $method === 'OPTIONS') {
+			return array('path' => '*', 'query' => '', 'uri' => '*', 'host' => null);
+		}
+		if ($target === '' or preg_match('/[\x00-\x20\x7f#]/', $target)) return array('status' => 400);
+		$host = null;
+		if ($target[0] !== '/') {
+			if (!preg_match('#^https?://([^/?\#@\\\\]+)(.*)$#i', $target, $m)) return array('status' => 400);
+			$host = $m[1];
+			$target = $m[2];
+			if ($target === '' or $target[0] === '?') $target = '/' . $target;
+			if ($target[0] !== '/') return array('status' => 400);
+		}
+		$q = strpos($target, '?');
+		$path = self::canonicalPath(rawurldecode($q === false ? $target : substr($target, 0, $q)));
+		if ($path === null) return array('status' => 400);
+		return array('path' => $path, 'query' => $q === false ? '' : (string) substr($target, $q + 1),
+			'uri' => $target, 'host' => $host);
+	}
+
+	/**
+	 * A decoded path with one spelling: a leading slash, single slashes, no
+	 * dot segments. Null when it climbs above the root, holds a null byte or,
+	 * on Windows, names a file in a way the file system reads as another name
+	 * ("name.", "name ", "name::$DATA").
+	 * @method canonicalPath
+	 * @static
+	 * @param {string} $path
+	 * @param {boolean} [$windows] by default whether this is Windows
+	 * @return {string|null}
+	 */
+	static function canonicalPath($path, $windows = null)
+	{
+		$path = (string) $path;
+		if ($windows === null) $windows = DIRECTORY_SEPARATOR === '\\';
+		if (strpos($path, "\0") !== false) return null;
+		if ($windows) {
+			$path = str_replace('\\', '/', $path);
+			if (preg_match('#:|[. ](?:/|$)#', preg_replace('#(?<=/)\.{1,2}(?=/|$)#', '', $path))) return null;
+		}
+		if (strpos($path, '//') === false and strpos($path, '/.') === false and $path !== '' and $path[0] === '/') return $path;
+		$out = array();
+		$last = '';
+		foreach (explode('/', $path) as $last) {
+			if ($last === '' or $last === '.') continue;
+			if ($last === '..') {
+				if (!$out) return null;
+				array_pop($out);
+				continue;
+			}
+			$out[] = $last;
+		}
+		return '/' . implode('/', $out) . ($out && in_array($last, array('', '.', '..'), true) ? '/' : '');
+	}
+
 	/**
 	 * The Content-Type of a static file by its extension.
 	 *
@@ -6312,7 +6944,7 @@ WORKER;
 		// Normalise both sides via realpath() before computing the relative path.
 		$docRoot     = rtrim(realpath(self::$rootDir) ?: self::$rootDir, DS);
 		$scriptReal  = realpath($scriptPath) ?: $scriptPath;
-		$requestPath = parse_url($parsed['uri'], PHP_URL_PATH) ?: '/';
+		$requestPath = $parsed['path'] ?? '/';
 		if (strncmp($scriptReal, $docRoot, strlen($docRoot)) === 0) {
 			$scriptRel = '/' . ltrim(str_replace(DS, '/', substr($scriptReal, strlen($docRoot))), '/');
 		} else {
@@ -6363,9 +6995,7 @@ WORKER;
 
 		// ── Request headers → HTTP_* ────────────────────
 		// All request headers become HTTP_HEADERNAME (uppercase, hyphens→underscores)
-		foreach ($parsed['headers'] as $k => $v) {
-			$_SERVER['HTTP_' . strtoupper(str_replace('-', '_', $k))] = $v;
-		}
+		self::headerVariables($parsed['headers'], $_SERVER);
 		// Content-Type and Content-Length are special (no HTTP_ prefix per CGI spec)
 		if (isset($parsed['headers']['content-type']))
 			$_SERVER['CONTENT_TYPE'] = $parsed['headers']['content-type'];
@@ -6708,19 +7338,17 @@ WORKER;
 		$uri = $m[2];
 		$httpVersion = $m[3];
 
-		// Fast path parsing — avoid parse_url for simple paths
-		$qPos = strpos($uri, '?');
-		if ($qPos !== false) {
-			$path = urldecode(substr($uri, 0, $qPos));
-			$query = substr($uri, $qPos + 1);
-		} else {
-			$path = urldecode($uri);
-			$query = '';
+		$target = self::requestTarget($method, $uri);
+		if (isset($target['status'])) {
+			return array(
+				'method' => $method, 'uri' => $uri, 'path' => '/',
+				'query' => '', 'headers' => array(), 'body' => '',
+				'httpVersion' => $httpVersion, '_badTarget' => $target['status']
+			);
 		}
-		// Collapse double slashes
-		if (strpos($path, '//') !== false) {
-			$path = preg_replace('#/+#', '/', $path);
-		}
+		$uri = $target['uri'];
+		$path = $target['path'];
+		$query = $target['query'];
 
 		// Issue #2: RFC-compliant header parsing
 		$headers = array();
@@ -6788,6 +7416,16 @@ WORKER;
 				$lastKey = $k;
 			}
 			$pos = $nlPos + 2;
+		}
+
+		// A target in absolute form names the host itself; the Host header does
+		// not count then (RFC 9112, section 3.2.2).
+		if ($target['host'] !== null) {
+			$headers['host'] = $target['host'];
+			$rawHeaders = array_values(array_filter($rawHeaders, function ($line) {
+				return strncasecmp($line, 'host:', 5) !== 0;
+			}));
+			array_unshift($rawHeaders, 'Host: ' . $target['host']);
 		}
 
 		// HTTP/1.0 defaults to Connection: close
@@ -7160,6 +7798,8 @@ WORKER;
 		self::$clients = array();
 		self::$buffers = array();
 
+		$closed += Q_WebServer_Outbox::release();
+
 		// HTTP/2 connections wrap a client socket of their own.
 		foreach (self::$http2 as $key => $conn) {
 			if (is_object($conn) and isset($conn->socket) and is_resource($conn->socket)) {
@@ -7211,6 +7851,7 @@ WORKER;
 			// every other one, including any the worker adds later.
 			register_shutdown_function(function () {
 				register_shutdown_function(function () {
+					if (Q_WebServer_Fork::$started) Q_WebServer_Fork::end();
 					posix_kill(getmypid(), SIGKILL);
 				});
 			});
@@ -7306,7 +7947,7 @@ WORKER;
 		if (class_exists('Q_WebServer_ResponseHeaders')) {
 			Q_WebServer_ResponseHeaders::apply($extra,
 				class_exists('Q_WebServer_Domains', false) ? Q_WebServer_Domains::$currentHost : null,
-				is_resource($client) and !empty(@stream_get_meta_data($client)['crypto']),
+				self::streamIsTls($client),
 				$fromScript);
 		}
 
@@ -7328,7 +7969,7 @@ WORKER;
 		);
 		// A HEAD gets the headers a GET would, Content-Length included, and
 		// no body.
-		self::writeAll($client, $out . "\r\n" . ($headOnly ? '' : $body));
+		self::send($client, $out . "\r\n" . ($headOnly ? '' : $body));
 	}
 
 	/**
@@ -7458,11 +8099,21 @@ WORKER;
 	}
 
 	/**
-	 * Whether a request comes from this machine.
+	 * Whether a request comes from this machine itself, not through a proxy on it.
 	 *
-	 * Taken from the address the server resolved for the request (the
-	 * connection's, or a trusted proxy's forwarded one). An address that is
-	 * missing or unknown counts as remote: the admin surface fails closed.
+	 * The connection's own address and the one resolved for the request are both
+	 * this machine's; no header says that the request was passed on; and it asks
+	 * for this machine by name (localhost, 127.0.0.1, ::1), not for a site, as a
+	 * request relayed for a visitor does. An address that is missing or unknown
+	 * counts as remote: the admin surface fails closed.
+	 *
+	 * A proxy on this machine that says nothing of the visitor cannot always be
+	 * told from a program on it: one that passes neither the visitor's address
+	 * nor the host asked for, and one that passes the host but no address, when
+	 * a visitor asks it for "Host: localhost" and it answers with its default
+	 * site. Behind such a one, set Q.dashboard.local to false: then only a
+	 * credential counts. The server says so when it starts on a loopback address
+	 * (sbin/qbixserver.php).
 	 *
 	 * @method isLocalRequest
 	 * @static
@@ -7471,8 +8122,33 @@ WORKER;
 	 */
 	static function isLocalRequest($parsed)
 	{
+		$own = array('127.0.0.1', '::1', '::ffff:127.0.0.1');
 		$ip = (string) ($parsed['clientIp'] ?? $parsed['_remoteAddr'] ?? '');
-		return $ip === '127.0.0.1' || $ip === '::1' || $ip === '::ffff:127.0.0.1';
+		if (!in_array($ip, $own, true)
+			or !in_array((string) ($parsed['_directIp'] ?? $ip), $own, true)) return false;
+		if (Q_Config::get('Q', 'dashboard', 'local', true) === false) return false;
+		$h = (array) ($parsed['headers'] ?? array());
+		foreach (array('forwarded', 'via', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port',
+			'x-forwarded-server', 'x-real-ip', 'x-client-ip', 'true-client-ip', 'cf-connecting-ip', 'cf-ray',
+			strtolower((string) Q_Config::get('Q', 'webserver', 'proxy', 'headers', 'ip', 'x-forwarded-for'))) as $name) {
+			if (isset($h[$name])) return false;
+		}
+		if (!isset($h['host'])) return true;
+		$host = trim(Q_WebServer_HostRules::hostName((string) $h['host']), '[]');
+		return $host === 'localhost' or in_array($host, $own, true);
+	}
+
+	/**
+	 * Whether a path names a file the site itself has below its document root.
+	 * @method isSiteFile
+	 * @static
+	 * @param {string} $path
+	 * @return {boolean}
+	 */
+	static function isSiteFile($path)
+	{
+		$fsPath = self::resolveStatic($path);
+		return (bool) ($fsPath and is_file($fsPath) and self::insideRoot($fsPath));
 	}
 
 	/**
@@ -7791,7 +8467,7 @@ WORKER;
 	static function sendRedirect($client, $loc, $permanent = false) {
 		$code = $permanent ? 301 : 302;
 		$text = $permanent ? 'Moved Permanently' : 'Found';
-		self::writeAll($client, "HTTP/1.1 $code $text\r\nLocation: $loc\r\n"
+		self::send($client, "HTTP/1.1 $code $text\r\nLocation: $loc\r\n"
 			. Q_WebServer_ResponseHeaders::serverLines($client, array('location'))
 			. "Content-Length: 0\r\nConnection: close\r\n\r\n");
 		self::$lastStatus = $code;
@@ -7799,7 +8475,7 @@ WORKER;
 
 	private static function sendNotModified($client, $etag, $mtime, $keepAlive = false) {
 		$conn = $keepAlive ? 'keep-alive' : 'close';
-		self::writeAll($client, "HTTP/1.1 304 Not Modified\r\nETag: $etag\r\n"
+		self::send($client, "HTTP/1.1 304 Not Modified\r\nETag: $etag\r\n"
 			. "Last-Modified: " . gmdate('D, d M Y H:i:s', $mtime) . " GMT\r\n"
 			. "Cache-Control: " . self::staticCacheControl() . "\r\n"
 			. Q_WebServer_ResponseHeaders::serverLines($client, array('etag', 'last-modified', 'cache-control'))
@@ -8241,12 +8917,12 @@ WORKER;
 			unset(self::$timeoutWatchers[$key]);
 		}
 		if (isset(self::$clients[$key])) {
-			if (is_resource(self::$clients[$key])) @fclose(self::$clients[$key]);
+			Q_WebServer_Outbox::close(self::$clients[$key]);
 			unset(self::$clients[$key]);
 		}
 		unset(self::$buffers[$key], self::$clientInfo[$key],
 			self::$keepAliveCount[$key], self::$clientState[$key],
-			self::$timerKind[$key], self::$chunkScans[$key], self::$drainUntil[$key]);
+			self::$timerKind[$key], self::$incoming[$key], self::$drainUntil[$key]);
 	}
 
 	/**
@@ -8330,8 +9006,8 @@ WORKER;
 	private static $timeoutWatchers = array();  // key => evented timer id
 	/** @var array key => what the timer above is waiting for: head, body, keepalive, linger */
 	private static $timerKind = array();
-	/** @var array key => how far a chunked request body has been scanned */
-	private static $chunkScans = array();
+	/** @var array key => the request whose body is arriving (Q_WebServer_Incoming) */
+	private static $incoming = array();
 	/** @var array key => when a refused request's connection is closed at the latest */
 	private static $drainUntil = array();
 	static $clientState = array();     // key => 'reading'|'waiting'|'idle'
@@ -8504,8 +9180,8 @@ WORKER;
 	static function noteReaped($pid, $status)
 	{
 		if (!function_exists('pcntl_wifexited')) return;
-		$code = pcntl_wifexited($status) ? pcntl_wexitstatus($status)
-			: (pcntl_wifsignaled($status) ? 128 + pcntl_wtermsig($status) : 1);
+		$code = Q_WebServer_Fork::endedWell($status) ? 0 : (pcntl_wifexited($status) ? pcntl_wexitstatus($status)
+			: (pcntl_wifsignaled($status) ? 128 + pcntl_wtermsig($status) : 1));
 		self::$reaped[(int) $pid] = (int) $code;
 		// Bounded: an owner that never asks must not grow this for ever.
 		if (count(self::$reaped) > 512) self::$reaped = array_slice(self::$reaped, -256, null, true);
@@ -9003,7 +9679,7 @@ WORKER;
 						'responses' => array(
 							'200' => array('description' => 'Event result'),
 							'401' => array('description' => 'Invalid signature'),
-							'403' => array('description' => 'Unknown peer'),
+							'403' => array('description' => 'Unknown peer, or no Q.internal.secret is set and the event is from another machine'),
 						),
 					),
 				),
@@ -9316,15 +9992,28 @@ WORKER;
 		$rename = !empty($post['rename']) && $post['rename'] !== '0';
 
 		foreach ($files as $url) {
-			// Parse URL into path + query
-			$parts = parse_url($url);
-			$path = $parts['path'] ?? '';
-			$query = $parts['query'] ?? '';
+			// Each image as a request of its own for it: the same path, the
+			// same rules, the same refusals. What such a request would not be
+			// sent is left out, and so is anything that is no image.
+			$target = is_string($url) ? self::requestTarget('GET', $url) : array('status' => 400);
+			if (isset($target['status']) or $target['host'] !== null) continue;
+			$asked = array('method' => 'GET', 'uri' => $target['uri'], 'path' => $target['path'],
+				'query' => $target['query']) + $parsed;
+			unset($asked['_askedPath']);
+			if (Q_WebServer_HostRules::apply($asked) !== null) continue;
+			if (!self::configuredHost()) self::applyDomainRoot($asked);
+			$path = $asked['path'];
+			$query = $asked['query'];
 			$qp = array();
 			if ($query) parse_str($query, $qp);
 
 			$ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+			if (!in_array($ext, array('png','jpg','jpeg','gif','webp','bmp','avif'), true)
+				or !in_array($ext, self::$allowedExtensions)
+				or strncmp($path, '/Q/', 3) === 0 or self::isBlocked($path) or !self::servedAsFile($path)) continue;
 			$fsPath = self::resolveStatic($path);
+			if ($fsPath and (!self::insideRoot($fsPath)
+				or !self::ownerAllowed($parsed['headers']['host'] ?? '', $fsPath))) continue;
 
 			// Try image handler (resize/convert)
 			$fakeParsed = array(
@@ -9334,6 +10023,7 @@ WORKER;
 			);
 			$imgResponse = Q_WebServer_Image::handle($fsPath, $path, $fakeParsed);
 
+			if ($imgResponse && ($imgResponse['status'] ?? 200) !== 200) continue;
 			if ($imgResponse && !empty($imgResponse['body'])) {
 				$filename = pathinfo($path, PATHINFO_FILENAME) . '.' . $ext;
 				if ($rename && !empty($qp['w'])) {
@@ -9383,44 +10073,62 @@ WORKER;
 	static function handleRemoteEvent($parsed)
 	{
 		$body = json_decode($parsed['body'], true);
-		if (!$body || empty($body['event'])) {
+		if (!is_array($body) || empty($body['event']) || !is_string($body['event'])
+			|| (isset($body['_msgId']) && !is_scalar($body['_msgId']))) {
 			return array('status' => 400,
 				'body' => json_encode(array('error' => 'Missing event')),
 				'headers' => array('Content-Type' => 'application/json'));
 		}
 
-		// Per-message loop prevention
-		$msgId = $body['_msgId'] ?? '';
-		if ($msgId) {
-			// Evict expired entries
-			$now = time();
-			foreach (self::$seenMessages as $id => $ts) {
-				if ($now - $ts > self::$seenMessageTTL) unset(self::$seenMessages[$id]);
-			}
-			// Check if already seen
-			if (isset(self::$seenMessages[$msgId])) {
-				return array('status' => 200,
-					'body' => json_encode(array('_duplicate' => true, '_msgId' => $msgId)),
-					'headers' => array('Content-Type' => 'application/json'));
-			}
-			// Mark as seen
-			self::$seenMessages[$msgId] = $now;
-		}
-
 		// Verify signature — check X-Q-HMAC header (Platform convention)
 		// or Q.sig in body (Q_Utils::sign convention). Either is valid.
+		// Without Q.internal.secret the sender signs with this machine's own
+		// (Q_Utils::generateLocalSecret()), so only this machine can send one.
+		// It is as old as its "_timestamp" says, at most Q.internal.maxAge seconds
+		// (300), and is taken once.
 		$secret = Q_Config::get('Q', 'internal', 'secret', null);
-		if ($secret) {
-			$hmacHeader = $parsed['headers']['x-q-hmac'] ?? '';
-			$bodyValid = Q_WebServer_Identity::verify($body, $secret);
-			$headerValid = $hmacHeader && hash_equals(
-				hash_hmac('sha1', $parsed['body'], $secret), $hmacHeader
-			);
-			if (!$bodyValid && !$headerValid) {
-				return array('status' => 401,
-					'body' => json_encode(array('error' => 'Invalid signature')),
-					'headers' => array('Content-Type' => 'application/json'));
-			}
+		$hasSecret = is_string($secret) && $secret !== '';
+		// The Platform's Q_Utils (--app mode) keeps the machine's secret to itself: there, one has to be set.
+		if (!$hasSecret && (!self::isLocalRequest($parsed) || !is_callable(array('Q_Utils', 'generateLocalSecret')))) {
+			return array('status' => 403,
+				'body' => json_encode(array('error' => 'Set Q.internal.secret to accept events from other servers')),
+				'headers' => array('Content-Type' => 'application/json'));
+		}
+		if (!$hasSecret) $secret = Q_Utils::generateLocalSecret();
+		$hmacHeader = (string) ($parsed['headers']['x-q-hmac'] ?? '');
+		if (!Q_WebServer_Identity::verify($body, $secret)
+			&& !($hmacHeader !== '' && hash_equals(hash_hmac('sha1', $parsed['body'], $secret), $hmacHeader))) {
+			return array('status' => 401,
+				'body' => json_encode(array('error' => 'Invalid signature')),
+				'headers' => array('Content-Type' => 'application/json'));
+		}
+		$maxAge = min(self::$seenMessageTTL - 1, max(1, (int) Q_Config::get('Q', 'internal', 'maxAge', 300)));
+		$sent = $body['_timestamp'] ?? null;
+		if (!is_numeric($sent) || abs(time() - (int) $sent) > $maxAge) {
+			return array('status' => 401,
+				'body' => json_encode(array('error' => 'Message too old, or without its _timestamp')),
+				'headers' => array('Content-Type' => 'application/json'));
+		}
+		if (!self::isAppEvent($body['event'])) {
+			return array('status' => 404,
+				'body' => json_encode(array('error' => 'Unknown event')),
+				'headers' => array('Content-Type' => 'application/json'));
+		}
+
+		// Per-message loop prevention
+		// One without an id is known by its signature.
+		$msgId = (string) ($body['_msgId'] ?? '');
+		if ($msgId === '') $msgId = hash_hmac('sha256', $parsed['body'], $secret);
+		$first = self::firstSight($msgId);
+		if ($first === null) {
+			return array('status' => 503,
+				'body' => json_encode(array('error' => 'Cannot keep the ids of events; see Q.internal.seenDir')),
+				'headers' => array('Content-Type' => 'application/json'));
+		}
+		if (!$first) {
+			return array('status' => 200,
+				'body' => json_encode(array('_duplicate' => true, '_msgId' => $msgId)),
+				'headers' => array('Content-Type' => 'application/json'));
 		}
 
 		// Check fingerprint against known peers
@@ -9455,6 +10163,87 @@ WORKER;
 		return array('status' => 200,
 			'body' => json_encode($result),
 			'headers' => array('Content-Type' => 'application/json'));
+	}
+
+	/**
+	 * Whether an event whose name came from a client has a handler of the
+	 * application. In --app mode Q is the Platform's class, which has no
+	 * hasHandler(); it finds its handlers on the include path.
+	 * @method isAppEvent
+	 * @static
+	 * @param {string} $name
+	 * @return {boolean}
+	 */
+	static function isAppEvent($name)
+	{
+		if (method_exists('Q', 'hasHandler')) return Q::hasHandler($name);
+		if (!is_string($name) or !preg_match('#^[A-Za-z0-9_\-]+(?:/[A-Za-z0-9_\-]+)*$#D', $name)) return false;
+		foreach (array('handlersBeforeEvent', 'handlersAfterEvent', 'handlersUsingRemote', 'handlersRemote') as $k) {
+			if (Q_Config::get('Q', $k, $name, null)) return true;
+		}
+		$file = 'handlers' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $name);
+		return stream_resolve_include_path("$file.php") !== false or stream_resolve_include_path("$file.safe") !== false;
+	}
+
+	/**
+	 * Whether a message id is new, and from now on known: true the first time,
+	 * false after that, null when that cannot be said.
+	 *
+	 * Several servers can answer one port (Q.webserver.instances, reusePort) and
+	 * a reload starts a new process, so an id is a file, created by whoever comes
+	 * first, in a directory all of them see: Q.internal.seenDir, or one of the
+	 * server's user in the system's temporary directory. Where no such directory
+	 * can be had, a server alone on its port remembers by itself; one of several
+	 * says null.
+	 *
+	 * @method firstSight
+	 * @static
+	 * @param {string} $msgId
+	 * @return {boolean|null}
+	 */
+	private static function firstSight($msgId)
+	{
+		static $dir = null, $swept = 0;
+		$now = time();
+		if ($dir === null) {
+			$uid = function_exists('posix_geteuid') ? posix_geteuid() : 0;
+			$dir = (string) Q_Config::get('Q', 'internal', 'seenDir', '');
+			if ($dir === '') {
+				$dir = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'qbix-events-' . $uid . '-'
+					. substr(hash('sha256', self::$rootDir . "\0" . self::$port), 0, 16);
+			}
+			if (!is_dir($dir)) @mkdir($dir, 0700, true);
+			clearstatcache(true, $dir);
+			// A directory of someone else's could be emptied by them.
+			if (!is_dir($dir) or is_link($dir) or !is_writable($dir)
+				or (function_exists('posix_geteuid') and (@fileowner($dir) !== $uid or (@fileperms($dir) & 0022)))) {
+				self::console("  Warning: the ids of events cannot be kept in $dir; set Q.internal.seenDir to a directory only the server's user may write\n");
+				$dir = '';
+			}
+		}
+		if ($dir === '') {
+			if (Q_Config::get('Q', 'webserver', 'reusePort', false)) return null;
+			foreach (self::$seenMessages as $id => $ts) {
+				if ($now - $ts > self::$seenMessageTTL) unset(self::$seenMessages[$id]);
+			}
+			if (isset(self::$seenMessages[$msgId])) return false;
+			self::$seenMessages[$msgId] = $now;
+			return true;
+		}
+		if ($now - $swept > 60) {
+			$swept = $now;
+			foreach ((array) @scandir($dir) as $f) {
+				if (strlen((string) $f) === 64 and $now - (int) @filemtime("$dir/$f") > self::$seenMessageTTL) @unlink("$dir/$f");
+			}
+		}
+		$file = $dir . DIRECTORY_SEPARATOR . hash('sha256', $msgId);
+		$h = @fopen($file, 'x');
+		if ($h) {
+			fclose($h);
+			return true;
+		}
+		clearstatcache(true, $file);
+		return is_file($file) ? false : null;
 	}
 
 	/**

@@ -441,6 +441,19 @@ class Q
 	}
 
 	/**
+	 * The function that handles an event.
+	 * @method handlerName
+	 * @static
+	 * @param {string} $eventName
+	 * @return {string}
+	 */
+	static function handlerName($eventName)
+	{
+		$app = Q::app();
+		return ($app !== '' ? $app . '_' : '') . str_replace(array('/', '-'), '_', $eventName);
+	}
+
+	/**
 	 * Check if a handler exists for an event name
 	 * @method canHandle
 	 * @static
@@ -449,10 +462,10 @@ class Q
 	 */
 	static function canHandle($eventName)
 	{
+		// As handle(): a name is a path in handlers/, part of it may come from an address.
+		if (!is_string($eventName) or !preg_match('#^[A-Za-z0-9_\-]+(?:/[A-Za-z0-9_\-]+)*$#D', $eventName)) return false;
 		$parts = explode('/', $eventName);
-		$baseName = str_replace('-', '_', implode('_', $parts));
-		$app = Q::app();
-		$funcName = ($app !== '' ? $app . '_' : '') . $baseName;
+		$funcName = self::handlerName($eventName);
 		if (function_exists($funcName)) return true;
 
 		// Try to load from handlers/ directory
@@ -463,6 +476,28 @@ class Q
 				include_once $full;
 				return function_exists($funcName);
 			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether an event has a handler of the application: a file in one of the
+	 * handlers/ directories, or an entry in Q/handlersBeforeEvent,
+	 * Q/handlersAfterEvent or Q/handlersUsingRemote. Asked before an event is
+	 * fired whose name came from a client.
+	 * @method hasHandler
+	 * @static
+	 * @param {string} $eventName
+	 * @return {boolean}
+	 */
+	static function hasHandler($eventName)
+	{
+		if (!is_string($eventName) or !preg_match('#^[A-Za-z0-9_\-]+(?:/[A-Za-z0-9_\-]+)*$#D', $eventName)) return false;
+		foreach (array('handlersBeforeEvent', 'handlersAfterEvent', 'handlersUsingRemote', 'handlersRemote') as $k) {
+			if (Q_Config::get('Q', $k, $eventName, null)) return true;
+		}
+		foreach (self::$paths as $base) {
+			if (is_file($base . DS . 'handlers' . DS . str_replace('/', DS, $eventName) . '.php')) return true;
 		}
 		return false;
 	}
@@ -502,9 +537,7 @@ class Q
 		}
 
 		$parts = explode('/', $eventName);
-		$baseName = str_replace('-', '_', implode('_', $parts));
-		$app = Q::app();
-		$funcName = ($app !== '' ? $app . '_' : '') . $baseName;
+		$funcName = self::handlerName($eventName);
 
 		if (!function_exists($funcName)) {
 			if ($skipIncludes) return null;
@@ -524,6 +557,14 @@ class Q
 				return null; // no handler found — that's OK
 			}
 		}
+
+		// A handler is a function of the application, never one of PHP's own:
+		// an event name may come from a client.
+		static $own = array();
+		if (!isset($own[$funcName])) {
+			$own[$funcName] = !(new \ReflectionFunction($funcName))->isInternal();
+		}
+		if (!$own[$funcName]) return null;
 
 		$args = array(&$params, &$result);
 		return call_user_func_array($funcName, $args);
@@ -1843,8 +1884,11 @@ class Q_Sapi
 		$_SERVER['PHP_SELF']       = $_SERVER['SCRIPT_NAME'] . $_SERVER['PATH_INFO'];
 		$_SERVER['REMOTE_ADDR']    = isset($parsed['remoteAddr']) ? $parsed['remoteAddr'] : '127.0.0.1';
 		if ($ct !== '') $_SERVER['CONTENT_TYPE'] = $ct;
-		foreach ($headers as $k => $v) {
-			$_SERVER['HTTP_' . strtoupper(str_replace('-', '_', $k))] = $v;
+		foreach ($headers as $k => $v) { // as Q_WebServer::headerVariables()
+			$name = 'HTTP_' . strtoupper(str_replace('-', '_', $k));
+			if ($name === 'HTTP_PROXY') continue;
+			if (strpos($k, '_') !== false and isset($headers[str_replace('_', '-', $k)])) continue;
+			$_SERVER[$name] = $v;
 		}
 
 		if (class_exists('Q_Request', false)

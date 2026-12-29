@@ -202,14 +202,15 @@ class Q_WebServer_Pool
 	static function closeInheritedSockets($keep)
 	{
 		if (!function_exists('get_resources')) return 0;
-		$keepId = (int) $keep;
+		$keepIds = array();
+		foreach (is_array($keep) ? $keep : array($keep) as $k) $keepIds[(int) $k] = true;
 		$std = array();
 		foreach (array('STDIN', 'STDOUT', 'STDERR') as $c) {
 			if (defined($c)) $std[(int) constant($c)] = true;
 		}
 		$closed = 0;
 		foreach (get_resources('stream') as $id => $res) {
-			if ($id === $keepId or isset($std[$id])) continue;
+			if (isset($keepIds[$id]) or isset($std[$id])) continue;
 			$meta = @stream_get_meta_data($res);
 			$type = strtolower((string) ($meta['stream_type'] ?? ''));
 			if (strpos($type, 'socket') === false) continue;
@@ -295,7 +296,7 @@ class Q_WebServer_Pool
 		}
 		$this->forgetStream($index);
 		unset($this->workers[$index], $this->workerClients[$index],
-			$this->workerBuffers[$index], $this->workerRequestHeaders[$index],
+			$this->workerBuffers[$index], $this->workerFrames[$index], $this->workerRequestHeaders[$index],
 			$this->workerRequests[$index], $this->workerResponders[$index],
 			$this->workerStarted[$index], $this->workerScripts[$index],
 			$this->watchers[$index]);
@@ -306,6 +307,28 @@ class Q_WebServer_Pool
 	protected $workerBuffers = array(); // index => partial response data
 	protected $watchers = array();      // index => Q_Evented watcher id
 	protected $pending = array();       // queued [client, parsed, scriptPath, responder]
+
+	/**
+	 * Q.webserver.maxQueue: how many requests may wait for a worker (0 = no
+	 * limit). Past it a request is answered 503 with Retry-After at once.
+	 *
+	 * The queue had no limit, and every request in it keeps its client's
+	 * connection open in the server. Under a crawler asking for slow pages
+	 * faster than the workers could render them it grew by the hundreds, and
+	 * the descriptors it held pushed new ones past FD_SETSIZE, where the
+	 * built-in event loop cannot watch them (Q_Evented_StreamSelect). A
+	 * visitor gains nothing from a place in a queue minutes long either:
+	 * the proxy in front gives up long before.
+	 * @property $maxQueue
+	 * @type {integer}
+	 */
+	public $maxQueue = 256;
+
+	/** Queued requests dropped because their client had gone, since the last report. */
+	protected $droppedGone = 0;
+	protected $droppedReportedAt = 0.0;
+	protected $refusedFull = 0;
+	protected $refusedReportedAt = 0.0;
 	protected $nextIndex = 0;
 	protected static $inputWrapperRegistered = false;
 
@@ -543,6 +566,7 @@ class Q_WebServer_Pool
 		$this->streamShare = min(1.0, max(0.0,
 			(float) Q_Config::get('Q', 'webserver', 'streamShare', 0.25)));
 		$this->maxStreams = max(0, (int) Q_Config::get('Q', 'webserver', 'maxStreams', 0));
+		$this->maxQueue = max(0, (int) Q_Config::get('Q', 'webserver', 'maxQueue', 256));
 
 		// Compat, the warm-up and the statics snapshot: see prepareRuntime().
 		$this->prepareParent();
@@ -568,12 +592,23 @@ class Q_WebServer_Pool
 		$pool = $this;
 		Q_Evented::repeat(2.0, function () use ($pool) {
 			$pool->reapPending();
+			// Queued requests whose client has gone: their descriptors are
+			// let go now, not when a worker would have rendered a page for
+			// no one.
+			$pool->prunePending();
 			$pool->sweepDeadIdle();
 		});
 		// Streams: a client that left, and streams past streamTimeout. Every
 		// second, so a worker learns of a departed client within about one.
 		Q_Evented::repeat(1.0, function () use ($pool) {
 			$pool->superviseStreams();
+		});
+		// Files the warm-up loaded that changed since (WarmupStamp): logged, so a
+		// change that needs a restart does not look as if it did nothing.
+		Q_Evented::repeat(10.0, function () {
+			if (class_exists('Q_WebServer_WarmupStamp', false)) {
+				Q_WebServer_WarmupStamp::check();
+			}
 		});
 		if ($this->spareWorkers > 0) {
 			Q_Evented::repeat(min(10.0, max(1.0, $this->idleTimeout / 4)), function () use ($pool) {
@@ -770,6 +805,10 @@ class Q_WebServer_Pool
 			if (class_exists('Q_WebServer_RunAs', false) and Q_Config::get('Q', 'webserver', 'warmupAsUser', true) !== false) {
 				$__inner = $__run;
 				$__run = static function ($f) use ($__inner) { return Q_WebServer_RunAs::asUser(function () use ($__inner, $f) { return $__inner($f); }); };
+			}
+			// Files the warm-up names as needing a restart when they change: see WarmupStamp.
+			if (!class_exists('Q_WebServer_WarmupStamp', false) && is_file(__DIR__ . '/WarmupStamp.php')) {
+				require_once __DIR__ . '/WarmupStamp.php';
 			}
 			// What a failed warm-up has to leave behind: see WarmupGuard.
 			$guardFile = __DIR__ . '/WarmupGuard.php';
@@ -1055,8 +1094,9 @@ class Q_WebServer_Pool
 			// switch leaves holding nothing of the server's.
 			$this->dropToIdentity('worker');
 			self::workerSignals();
-			self::childRun($pair[1], $this->octane, $this->maxRequests);
-			exit(0);
+			Q_WebServer_Fork::only(function () use ($pair) {
+				self::childRun($pair[1], $this->octane, $this->maxRequests);
+			}, 'worker');
 		}
 
 		// ── PARENT ──
@@ -1130,8 +1170,9 @@ class Q_WebServer_Pool
 			// The zygote gives up root itself, so every worker it forks is born
 			// as the worker user and never held root at all.
 			$this->dropToIdentity('zygote');
-			self::zygoteMain($ctl[1], $this->octane, $this->maxRequests);
-			exit(0);
+			Q_WebServer_Fork::only(function () use ($ctl) {
+				self::zygoteMain($ctl[1], $this->octane, $this->maxRequests);
+			}, 'zygote');
 		}
 		socket_close($ctl[1]);
 		// A reply is four bytes; never wait long on a zygote that stopped.
@@ -1203,8 +1244,9 @@ class Q_WebServer_Pool
 					Q_WebServer_CompatFileWrapper::forgetStats(true);
 					Q_WebServer_CompatFileWrapper::rememberExistence(true);
 				}
-				self::childRun($stream, $octane, $maxReqs);
-				exit(0);
+				Q_WebServer_Fork::only(function () use ($stream, $octane, $maxReqs) {
+					self::childRun($stream, $octane, $maxReqs);
+				}, 'worker');
 			}
 			if (is_resource($fd)) @fclose($fd);
 			else socket_close($fd);
@@ -1367,6 +1409,7 @@ class Q_WebServer_Pool
 		// an idle period gets a 502. There is no deadline on waiting for work.
 		stream_set_timeout($socket, 86400);
 		$handled = 0;
+		$errorRun = 0;
 
 		do {
 			// Read length-prefixed request
@@ -1377,8 +1420,17 @@ class Q_WebServer_Pool
 			$json = self::readExact($socket, $len);
 			if ($json === false) break;
 			$req = json_decode($json, true);
+			unset($json);
 			if (self::$traceHook !== null) call_user_func(self::$traceHook, 'request frame read, ' . $len . ' bytes, '
 				. (is_array($req) ? ($req['method'] ?? '?') . ' ' . ($req['uri'] ?? '?') : 'undecodable'));
+			// The body, as the bytes it is, behind the message.
+			if (is_array($req) and !empty($req['_raw'])) {
+				if ($req['_raw'] > self::maxRequestFrame()) break;
+				$bytes = self::readExact($socket, (int) $req['_raw']);
+				if ($bytes === false) break;
+				$req['body'] = $bytes;
+				unset($bytes);
+			}
 			if (is_array($req) and isset($req['_control'])) {
 				// A word from the server about a request that has already
 				// ended here -- the client of a stream left just as it
@@ -1408,6 +1460,15 @@ class Q_WebServer_Pool
 			self::$requestSocket = $socket;
 			if ($canPeak) memory_reset_peak_usage();
 			$resp = self::executeScript($req);
+			// A run of server errors: the worker answers this one and is
+			// replaced (recycleAfterErrors()). Counted here, in a local, because
+			// the statics of this class are put back after every request.
+			$errorRun = self::errorRun($errorRun, $resp['status'] ?? 200);
+			$errorLimit = self::recycleAfterErrors();
+			if (($resp['recycle'] ?? '') === '' and $errorLimit > 0 and $errorRun >= $errorLimit) {
+				$resp['recycle'] = sprintf('%d answers in a row were server errors (%d)',
+					$errorRun, (int) ($resp['status'] ?? 0));
+			}
 			if (self::$traceHook !== null) call_user_func(self::$traceHook, 'script ran, status ' . ($resp['status'] ?? '?')
 				. ', ' . strlen((string) ($resp['body'] ?? '')) . ' bytes');
 			self::$requestSocket = null;
@@ -1587,7 +1648,6 @@ class Q_WebServer_Pool
 		}
 		if (class_exists('Q_WebServer_FreshProcess', false)
 			and Q_WebServer_FreshProcess::wants($req['scriptName'] ?? '')) {
-			if (!empty($req['bodyB64'])) $req['body'] = base64_decode($req['bodyB64']);
 			$fresh = Q_WebServer_FreshProcess::run($req);
 			if ($fresh !== null) {
 				self::$responseStreamed = false;
@@ -1674,9 +1734,7 @@ class Q_WebServer_Pool
 		$_SERVER['GATEWAY_INTERFACE'] = 'CGI/1.1';
 		$_SERVER['SERVER_PROTOCOL'] = 'HTTP/1.1';
 
-		foreach ($req['headers'] as $k => $v) {
-			$_SERVER['HTTP_' . strtoupper(str_replace('-', '_', $k))] = $v;
-		}
+		Q_WebServer::headerVariables($req['headers'], $_SERVER);
 		if (isset($req['headers']['content-type']))
 			$_SERVER['CONTENT_TYPE'] = $req['headers']['content-type'];
 		if (isset($req['headers']['content-length']))
@@ -1739,13 +1797,6 @@ class Q_WebServer_Pool
 
 		$ct = strtolower($req['headers']['content-type'] ?? '');
 		$origCt = $req['headers']['content-type'] ?? '';
-		// Restore a body that had to be base64-encoded to survive the
-		// journey; see sendTo(). Done before anything looks at the body, so
-		// multipart parsing and php://input both see the original bytes.
-		if (!empty($req['bodyB64'])) {
-			$req['body'] = base64_decode($req['bodyB64']);
-		}
-
 		$raw = $req['body'] ?? '';
 		if (strpos($ct, 'application/x-www-form-urlencoded') !== false) {
 			parse_str($raw, $_POST);
@@ -1889,6 +1940,14 @@ class Q_WebServer_Pool
 				fwrite(STDERR, sprintf("  worker %d: uncaught %s at %s:%d\n",
 					getmypid(), get_class($e), $e->getFile(), $e->getLine()));
 			}
+			// A connection this worker kept (to a database, a cache) is gone:
+			// the worker answers this request and is replaced by a fresh one,
+			// which connects again, instead of failing on the dead handle
+			// for every request it serves from now on.
+			$lost = self::connectionLost($e);
+			if ($lost !== '' and self::$retireReason === '') {
+				self::$retireReason = 'connection lost: ' . $lost;
+			}
 			$__qPoolFailure = $e;
 		}
 		if (class_exists('Q_WebServer_Compat', false)) Q_WebServer_Compat::leave();
@@ -1981,7 +2040,8 @@ class Q_WebServer_Pool
 		// happens instead of being found as a machine out of memory.
 		$recycle = '';
 		if (self::$retireReason !== '') {
-			$recycle = 'asked by the application: ' . self::$retireReason;
+			$recycle = strncmp(self::$retireReason, 'connection lost: ', 17) === 0
+				? self::$retireReason : 'asked by the application: ' . self::$retireReason;
 			self::$retireReason = '';
 		} elseif (!Q_WebServer_Capture::balanced()) {
 			$recycle = 'output buffers did not return to the capture buffer'
@@ -2225,27 +2285,42 @@ class Q_WebServer_Pool
 		return array('status' => $status, 'headers' => $headers, 'cookies' => $cookies);
 	}
 
+	/** The most one fwrite() is given; see Q_WebServer::WRITE_PIECE. */
+	const WRITE_PIECE = 262144;
+
 	/**
-	 * Write one length-prefixed JSON message, completely, on a blocking
-	 * socket. A body that is not valid UTF-8 travels base64-encoded, as in
-	 * writeMsg().
+	 * Write one message, completely, on a blocking socket: a length, that much
+	 * JSON, and then the body -- as the bytes it is, '_raw' of them. Nothing in
+	 * it is escaped or encoded, so any bytes arrive as they were sent, and a
+	 * body costs its own size and no more.
 	 *
-	 * @return {boolean} false when the other end is gone
+	 * @return {boolean} false when the other end is gone, or the message
+	 *   cannot be written as JSON
 	 */
 	protected static function writeFrame($sock, $msg)
 	{
-		$j = json_encode($msg);
-		if ($j === false and isset($msg['body'])) {
-			$msg['body'] = base64_encode((string) $msg['body']);
-			$msg['b64'] = true;
-			$j = json_encode($msg);
+		$body = (string) ($msg['body'] ?? '');
+		if ($body !== '') {
+			$msg['body'] = '';
+			$msg['_raw'] = strlen($body);
 		}
+		$j = json_encode($msg);
 		if ($j === false) return false;
 		$packet = pack('N', strlen($j)) . $j;
-		$length = strlen($packet);
+		if (strlen($body) <= self::WRITE_PIECE) {
+			return self::writeBytes($sock, $packet . $body);
+		}
+		return self::writeBytes($sock, $packet) and self::writeBytes($sock, $body);
+	}
+
+	/** Write all of $data on a blocking socket, a piece at a time. */
+	protected static function writeBytes($sock, $data)
+	{
+		$length = strlen($data);
 		$written = 0;
 		while ($written < $length) {
-			$n = @fwrite($sock, substr($packet, $written));
+			$n = @fwrite($sock, $length <= self::WRITE_PIECE ? substr($data, $written)
+				: substr($data, $written, self::WRITE_PIECE));
 			if ($n === false or $n === 0) return false;
 			$written += $n;
 		}
@@ -2254,6 +2329,116 @@ class Q_WebServer_Pool
 
 	/** Why the application asked for this worker to be replaced, or ''. */
 	protected static $retireReason = '';
+
+	/**
+	 * What the client libraries say when a connection that was open is gone:
+	 * the server ended it (restart, failover, an idle or overload limit, an
+	 * administrator's kill) or the network dropped it. Matched without regard
+	 * to case against the message of an uncaught exception and of every
+	 * previous one. A connection that cannot be opened at all is not in the
+	 * list: a fresh worker could not open it either.
+	 */
+	const CONNECTION_LOST = array(
+		// MySQL, MariaDB (2006, 2013, 2055; mysqlnd's packet errors)
+		'server has gone away', 'lost connection to mysql server', 'lost connection to server',
+		'error while sending', 'error while reading', 'packets out of order',
+		// PostgreSQL (libpq), including through a pooler
+		'no connection to the server', 'server closed the connection unexpectedly',
+		'terminating connection due to administrator command', 'connection to server was lost',
+		'sqlstate[57p01]', 'sqlstate[57p02]', 'sqlstate[57p03]',
+		// SQL's connection exception class (PDO)
+		'sqlstate[08',
+		// Oracle (end-of-file on channel, not connected, lost contact, idle time, session killed)
+		'ora-03113', 'ora-03114', 'ora-03135', 'ora-02396', 'ora-00028', 'ora-01012',
+		// Redis, Valkey
+		'server went away', 'connection lost', 'read error on connection', 'socket error on read',
+	);
+
+	/**
+	 * Whether a throwable says a connection the worker had open is gone, and
+	 * which of its messages said so; '' when none did. CONNECTION_LOST plus
+	 * the strings in Q.webserver.connectionLost.patterns. Off with
+	 * Q.webserver.connectionLost.recycle false.
+	 *
+	 * @method connectionLost
+	 * @static
+	 * @param {Throwable} $e
+	 * @return {string} the matching message, shortened, or ''
+	 */
+	static function connectionLost($e)
+	{
+		static $patterns = null;
+		if ($patterns === null) {
+			$patterns = array();
+			if (Q_Config::get('Q', 'webserver', 'connectionLost', 'recycle', true) !== false) {
+				$extra = Q_Config::get('Q', 'webserver', 'connectionLost', 'patterns', array());
+				foreach (array_merge(self::CONNECTION_LOST, is_array($extra) ? $extra : array($extra)) as $p) {
+					if (is_string($p) and trim($p) !== '') $patterns[] = strtolower(trim($p));
+				}
+			}
+		}
+		for ($depth = 0; $e instanceof \Throwable and $depth < 10; ++$depth, $e = $e->getPrevious()) {
+			$message = strtolower((string) $e->getMessage());
+			foreach ($patterns as $p) {
+				if (strpos($message, $p) !== false) {
+					return substr(trim(preg_replace('/\s+/', ' ', $e->getMessage())), 0, 160);
+				}
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Q.webserver.recycleAfterErrors (default 0, off; 5 is a good value): after this
+	 * many server errors in a row -- 500, 502, 504 and the rest of the 5xx
+	 * answers but 503, which an application sends on purpose (maintenance, a
+	 * full queue) and which neither counts nor ends the run -- the worker
+	 * answers the last one and is replaced.
+	 *
+	 * A worker keeps what its requests leave in the process: a connection to
+	 * a database, a cache, a file. When one of those breaks in a way the
+	 * application does not notice, every later request of that worker fails
+	 * the same way, and nothing else replaces it -- its other requests went
+	 * well before, and it is still alive. A fresh worker starts from the state
+	 * the server had before any request, so it opens its own connections
+	 * again. A page that fails by itself costs at most a new worker every few
+	 * failures; any good answer starts the count again.
+	 *
+	 * Off by default: under many concurrent requests that all fail (a PHP file
+	 * rewritten in place while it is being included answers 500 for a moment)
+	 * the replacements came in bursts, and tests/unit-race-include-rewrite.php
+	 * saw requests answered with nothing while they did. connectionLost() needs
+	 * no setting and is on.
+	 *
+	 * @method recycleAfterErrors
+	 * @static
+	 * @return {integer}
+	 */
+	static function recycleAfterErrors()
+	{
+		static $limit = null;
+		if ($limit === null) {
+			$v = Q_Config::get('Q', 'webserver', 'recycleAfterErrors', 0);
+			$limit = ($v === false or $v === null or $v === '') ? 0 : max(0, (int) $v);
+		}
+		return $limit;
+	}
+
+	/**
+	 * The run of server errors after an answer with this status (pure).
+	 *
+	 * @method errorRun
+	 * @static
+	 * @param {integer} $run the run before it
+	 * @param {integer} $status
+	 * @return {integer}
+	 */
+	static function errorRun($run, $status)
+	{
+		$status = (int) $status;
+		if ($status === 503) return $run;   // neither an error of the worker nor a sign it is well
+		return ($status >= 500 and $status <= 599) ? $run + 1 : 0;
+	}
 
 	/**
 	 * Ask for the worker serving this request to be replaced after it
@@ -2437,10 +2622,132 @@ class Q_WebServer_Pool
 			$idle = $this->forkWorker();
 		}
 		if ($idle === null) {
+			if ($this->maxQueue > 0 and count($this->pending) >= $this->maxQueue) {
+				$this->prunePending();
+				if (count($this->pending) >= $this->maxQueue) {
+					$this->refuseQueueFull($client, $parsed, $responder);
+					return;
+				}
+			}
 			$this->pending[] = array($client, $parsed, $scriptPath, $responder);
 			return;
 		}
 		$this->sendTo($idle, $client, $parsed, $scriptPath, $responder);
+	}
+
+	/**
+	 * Whether the client of a queued HTTP/1.1 request is still there to be
+	 * answered. A peer that closed reads as end-of-file; PHP's feof() asks
+	 * the socket without waiting. A request that came over HTTP/2 (it has a
+	 * responder) shares its connection and is always kept.
+	 * @method clientWaiting
+	 * @static
+	 * @param {resource} $client
+	 * @param {callable|null} $responder
+	 * @return {boolean}
+	 */
+	static function clientWaiting($client, $responder = null)
+	{
+		if ($responder) return true;
+		return is_resource($client) and !@feof($client);
+	}
+
+	/**
+	 * The oldest queued request whose client is still waiting, taken off the
+	 * queue; null when there is none. Those whose client has gone are dropped
+	 * on the way.
+	 *
+	 * The queue used to be served in order whoever was left in it. A
+	 * crawler that gives up on a slow page after a few seconds -- or a proxy
+	 * in front that does -- left behind requests that each kept a worker busy
+	 * for the full length of the page, for nobody, while the requests behind
+	 * them waited and gave up in turn.
+	 * @method takePending
+	 * @return {array|null} [client, parsed, scriptPath, responder]
+	 */
+	protected function takePending()
+	{
+		while ($this->pending) {
+			$next = array_shift($this->pending);
+			if (self::clientWaiting($next[0], $next[3] ?? null)) return $next;
+			$this->dropGone($next);
+		}
+		return null;
+	}
+
+	/**
+	 * Drop every queued request whose client has gone.
+	 * @method prunePending
+	 * @return {integer} how many were dropped
+	 */
+	function prunePending()
+	{
+		if (!$this->pending) return 0;
+		$kept = array();
+		$dropped = 0;
+		foreach ($this->pending as $entry) {
+			if (self::clientWaiting($entry[0], $entry[3] ?? null)) {
+				$kept[] = $entry;
+			} else {
+				$this->dropGone($entry);
+				++$dropped;
+			}
+		}
+		$this->pending = $kept;
+		return $dropped;
+	}
+
+	/** Close a queued request whose client left, and log it (status 499). */
+	protected function dropGone(array $entry)
+	{
+		$client = $entry[0];
+		if (is_resource($client)) {
+			if (method_exists('Q_WebServer', 'closeClient')) Q_WebServer::closeClient((int) $client);
+			Q_WebServer_Outbox::close($client);
+		}
+		if (is_array($entry[1] ?? null) and method_exists('Q_WebServer', 'recordCompleted')) {
+			try {
+				Q_WebServer::recordCompleted($entry[1], 499, 0, 0, true);
+			} catch (\Throwable $e) {}
+		}
+		++$this->droppedGone;
+		$now = microtime(true);
+		if ($now - $this->droppedReportedAt >= 10.0) {
+			fwrite(STDERR, sprintf("  queue: %d queued request(s) dropped, their clients had gone\n",
+				$this->droppedGone));
+			$this->droppedGone = 0;
+			$this->droppedReportedAt = $now;
+		}
+	}
+
+	/**
+	 * Answer a request the queue has no room for: 503, come back shortly.
+	 * @method refuseQueueFull
+	 */
+	protected function refuseQueueFull($client, $parsed, $responder)
+	{
+		$headers = array('Retry-After' => '10');
+		if ($responder) {
+			call_user_func($responder, array('status' => 503,
+				'headers' => $headers + array('Content-Type' => 'text/html; charset=utf-8'),
+				'body' => Q_WebServer::renderErrorPage(503)));
+		} elseif (is_resource($client)) {
+			Q_WebServer::sendResponse($client, 503, Q_WebServer::renderErrorPage(503),
+				'text/html; charset=utf-8', $headers + array('Connection' => 'close'), self::isHead($parsed));
+			Q_WebServer::closeClient((int) $client);
+			Q_WebServer_Outbox::close($client);
+		}
+		if (method_exists('Q_WebServer', 'recordCompleted')) {
+			try { Q_WebServer::recordCompleted($parsed, 503, 0, 0, true); } catch (\Throwable $e) {}
+		}
+		++$this->refusedFull;
+		$now = microtime(true);
+		if ($now - $this->refusedReportedAt >= 10.0) {
+			fwrite(STDERR, sprintf("  queue: full (%d waiting, Q.webserver.maxQueue); %d request(s) answered 503\n",
+				count($this->pending), $this->refusedFull));
+			$this->refusedFull = 0;
+			$this->refusedReportedAt = $now;
+		}
 	}
 
 	protected function sendTo($index, $client, $parsed, $scriptPath, $responder = null)
@@ -2456,6 +2763,7 @@ class Q_WebServer_Pool
 		// Kept so a request can be sent again if its worker dies first.
 		$this->workerScripts[$index] = $scriptPath;
 		$this->workerBuffers[$index] = '';
+		$this->workerFrames[$index] = null;
 		// With the method, which the response writer needs: a HEAD answered by a
 		// worker was sent its body, because the writer was never told it was HEAD.
 		$this->workerRequestHeaders[$index] = $parsed['headers'] + array('_method' => $parsed['method']);
@@ -2487,7 +2795,9 @@ class Q_WebServer_Pool
 			'query'          => $parsed['query'],
 			'headers'        => $parsed['headers'],
 			'rawHeaders'     => $parsed['rawHeaders'] ?? array(),
-			'body'           => $parsed['body'],
+			// The body follows the message as the bytes it is ('_raw' says how many).
+			'body'           => '',
+			'_raw'           => strlen((string) ($parsed['body'] ?? '')),
 			'scriptFilename' => $scriptPath,
 			'scriptName'     => self::scriptName($scriptPath),
 			// script.php/extra/path: the part after the script, which
@@ -2533,27 +2843,10 @@ class Q_WebServer_Pool
 				$parsed + array('_directIp' => self::peerAddressOf($client, false)), false)
 		);
 		$msg = json_encode($payload);
-		// A request body that is not valid UTF-8 cannot go through
-		// json_encode(), which returns false for it. strlen(false) is 0, so
-		// the frame went out as a length prefix of zero and nothing else; the
-		// worker read an empty message, could not decode it, and answered
-		// "Bad message" with a 500.
-		//
-		// Every file upload is exactly that. An image, a PDF, a zip -- any
-		// multipart POST carrying bytes rather than text -- failed before the
-		// application saw it. In a browser the upload simply never completes:
-		// the editor's progress dialog waits for a result it will never be
-		// given.
-		//
-		// Base64 carries those bytes, and only those: a text body keeps its
-		// exact previous shape and cost. This mirrors what writeMsg() does in
-		// the other direction, and uses the same flag.
-		if ($msg === false) {
-			$payload['bodyB64'] = base64_encode((string) $payload['body']);
-			$payload['body'] = '';
-			$msg = json_encode($payload);
-		}
-
+		// The body is not part of the JSON. It used to be: text grew by its
+		// escapes -- a control character takes six bytes -- and binary data
+		// went as base64 through a second encoding, so handing over one large
+		// upload took many times its size in memory, here and in the worker.
 		if ($msg === false) {
 			// Something other than the body cannot be encoded. Fail this one
 			// request rather than sending a frame the worker cannot read.
@@ -2563,6 +2856,7 @@ class Q_WebServer_Pool
 				'scriptFilename' => '', 'scriptName' => '',
 				'requestUndecodable' => true
 			));
+			$payload['_raw'] = 0;
 		}
 
 		// The request is length-prefixed and the parent's end of the socket is
@@ -2573,7 +2867,7 @@ class Q_WebServer_Pool
 		// afterwards began mid-message. writeFully() completes the record or
 		// reports that it could not, and does not block the parent -- which is
 		// dispatching for every other worker and client at the same time.
-		if (strlen($msg) > self::maxRequestFrame()) {
+		if (strlen($msg) + $payload['_raw'] > self::maxRequestFrame()) {
 			// More than a worker will read. Sent anyway, the worker would
 			// stop reading and exit without a word, and the visitor would get
 			// a 502 for a request that is simply too large. The server's own
@@ -2592,19 +2886,25 @@ class Q_WebServer_Pool
 			} elseif (is_resource($client)) {
 				Q_WebServer::refuseBody($client, (int) $client);
 			}
-			if ($this->pending) {
-				$next = array_shift($this->pending);
+			if (($next = $this->takePending()) !== null) {
 				$this->sendTo($index, $next[0], $next[1], $next[2], $next[3] ?? null);
 			}
 			return;
 		}
 		$packet = pack('N', strlen($msg)) . $msg;
+		$bytes = $payload['_raw'] ? (string) $parsed['body'] : '';
+		if ($bytes !== '' and strlen($bytes) <= self::WRITE_PIECE) {
+			$packet .= $bytes;   // one write for both
+			$bytes = '';
+		}
 		// The deadline grows with the frame: two seconds was the whole
 		// allowance for any request, and a large upload handed to a worker
 		// that was reading it the whole time could run past it -- counted as a
 		// dead worker, recycled mid-read, and retried or answered 502.
 		if (!Q_WebServer::writeFully($this->workers[$index]['socket'], $packet,
-			2.0 + strlen($packet) / 10485760)) {
+			2.0 + strlen($packet) / 10485760)
+			or ($bytes !== '' and !Q_WebServer::writeFully($this->workers[$index]['socket'], $bytes,
+				2.0 + strlen($bytes) / 10485760))) {
 			// Worker died before receiving the request — recycle and re-queue.
 			// Safe for any method: the worker never had it. The responder goes
 			// back on the queue too: without it a request that arrived over
@@ -2626,11 +2926,51 @@ class Q_WebServer_Pool
 			} elseif (is_resource($client)) {
 				Q_WebServer::sendResponse($client, 502, Q_WebServer::renderErrorPage(502), 'text/html; charset=utf-8',
 					array(), self::isHead($parsed));
-				if (is_resource($client)) @fclose($client);
+				Q_WebServer_Outbox::close($client);
 			}
 			$this->recycle($index, true);
 		}
 	}
+
+	/**
+	 * Take the next whole message out of what a worker has sent, with its
+	 * body (writeFrame()).
+	 *
+	 * @method nextMessage
+	 * @param {integer} $index
+	 * @return {array|false|null} null when it is not all here yet, false for
+	 *   one that cannot be read
+	 */
+	protected function nextMessage($index)
+	{
+		$have = strlen($this->workerBuffers[$index] ?? '');
+		// What is known of the message at the front, so that a large one is
+		// not looked at again for every piece of it that arrives.
+		$at = $this->workerFrames[$index] ?? null;
+		if ($at === null) {
+			if ($have < 4) return null;
+			$len = unpack('N', substr($this->workerBuffers[$index], 0, 4))[1];
+			$at = array('head' => 4 + $len, 'raw' => null, 'msg' => null);
+		}
+		if ($at['raw'] === null and $have >= $at['head']) {
+			$msg = json_decode(substr($this->workerBuffers[$index], 4, $at['head'] - 4), true);
+			$at['msg'] = is_array($msg) ? $msg : false;
+			$at['raw'] = is_array($msg) ? max(0, (int) ($msg['_raw'] ?? 0)) : 0;
+		}
+		if ($at['raw'] === null or $have < $at['head'] + $at['raw']) {
+			$this->workerFrames[$index] = $at;
+			return null;
+		}
+		$this->workerFrames[$index] = null;
+		$msg = $at['msg'];
+		if ($at['raw'] > 0) $msg['body'] = substr($this->workerBuffers[$index], $at['head'], $at['raw']);
+		$this->workerBuffers[$index] = (string) substr($this->workerBuffers[$index], $at['head'] + $at['raw']);
+		if ($msg !== false) unset($msg['_raw']);
+		return $msg;
+	}
+
+	/** What nextMessage() knows of the message at the front, by worker. */
+	protected $workerFrames = array();
 
 	/**
 	 * Called when data or EOF arrives from a worker.
@@ -2659,39 +2999,31 @@ class Q_WebServer_Pool
 			return;
 		}
 
-		$this->workerBuffers[$index] = ($this->workerBuffers[$index] ?? '') . $chunk;
+		// Appended in place. Built anew from the old buffer and the piece, a
+		// large answer was copied once for every 64 KB of it that came in.
+		if (!isset($this->workerBuffers[$index])) $this->workerBuffers[$index] = '';
+		$this->workerBuffers[$index] .= $chunk;
+		unset($chunk);
 
 		// A streaming response sends several messages -- its head, its
 		// pieces, then the usual last one -- and one read may carry several.
 		while (true) {
-			$buf = $this->workerBuffers[$index] ?? '';
-			if (strlen($buf) < 4) return;
-			$len = unpack('N', substr($buf, 0, 4))[1];
-			if (strlen($buf) < 4 + $len) return;
-			$json = substr($buf, 4, $len);
-			$response = json_decode($json, true);
+			$response = $this->nextMessage($index);
+			if ($response === null) return;   // not all of it here yet
 			// The worker saying it is free again (writeReady()): for the pool,
 			// never an answer. It may arrive alone or just ahead of an answer.
 			if (is_array($response) and isset($response['_ready']) and count($response) === 1) {
-				$this->workerBuffers[$index] = (string) substr($buf, 4 + $len);
 				$this->workerReady($index);
 				continue;
 			}
-			// Binary bodies travel base64-encoded; see writeMsg().
-			if ($response and !empty($response['b64'])) {
-				$response['body'] = base64_decode($response['body']);
-				unset($response['b64']);
-			}
 			$kind = is_array($response) ? (string) ($response['_stream'] ?? '') : '';
 			if ($kind !== 'head' and $kind !== 'data') break;   // the last message
-			$this->workerBuffers[$index] = (string) substr($buf, 4 + $len);
 			if ($kind === 'head') {
 				$this->streamStart($index, $response);
 			} else {
 				$this->streamChunk($index, (string) ($response['body'] ?? ''));
 			}
 		}
-		$this->workerBuffers[$index] = (string) substr($buf, 4 + $len);
 		$streamEnd = isset($this->workerStreams[$index]);
 		if (is_array($response)) unset($response['_stream']);
 
@@ -2763,6 +3095,10 @@ class Q_WebServer_Pool
 			// behind its answer, often in the same read (see below).
 			unset($this->workerClients[$index]);
 
+			// The request is over; its body goes, and with it its share of
+			// what all bodies may take (Q_WebServer_Body).
+			unset($this->workerRequests[$index]['body'], $this->workerRequests[$index]['_body']);
+
 			// Recycle if marked for graceful recycling, or hit maxRequests
 			// A worker that reported a failed health check is replaced now,
 			// before it is given another request, and the reason is logged.
@@ -2803,15 +3139,8 @@ class Q_WebServer_Pool
 			// finished, so the same page did not wait there.
 			//
 			// A short reset's word arrives with the answer, in the same read.
-			$rest = (string) ($this->workerBuffers[$index] ?? '');
-			$len = strlen($rest) >= 4 ? unpack('N', substr($rest, 0, 4))[1] : -1;
-			if ($len >= 0 and strlen($rest) >= 4 + $len) {
-				$msg = json_decode(substr($rest, 4, $len), true);
-				if (is_array($msg) and isset($msg['_ready'])) {
-					$this->workerBuffers[$index] = (string) substr($rest, 4 + $len);
-					$this->workerReady($index);
-				}
-			}
+			$msg = $this->nextMessage($index);
+			if (is_array($msg) and isset($msg['_ready'])) $this->workerReady($index);
 		} else {
 			$this->recycle($index, false);
 		}
@@ -2839,8 +3168,7 @@ class Q_WebServer_Pool
 			Q_Evented::cancel($this->watchers[$index]);
 			unset($this->watchers[$index]);
 		}
-		if (!empty($this->pending)) {
-			$next = array_shift($this->pending);
+		if (($next = $this->takePending()) !== null) {
 			$this->dispatch($next[0], $next[1], $next[2], $next[3] ?? null);
 		}
 	}
@@ -2907,7 +3235,7 @@ class Q_WebServer_Pool
 				} elseif (is_resource($c)) {
 					Q_WebServer::sendResponse($c, 502, Q_WebServer::renderErrorPage(502), 'text/html; charset=utf-8',
 						array(), self::isHead($parsed));
-					if (is_resource($c)) @fclose($c);
+					Q_WebServer_Outbox::close($c);
 				}
 			}
 		} elseif (isset($this->workerClients[$index])) {
@@ -2921,7 +3249,11 @@ class Q_WebServer_Pool
 					'headers' => array('Content-Type' => 'text/plain; charset=utf-8'),
 					'body' => 'Worker died'));
 			} elseif (is_resource($c)) {
-				@fclose($c);
+				// Nothing of the answer has gone out yet, so there is a 502 to
+				// give; closed without a word, the visitor saw a broken page.
+				Q_WebServer::sendResponse($c, 502, Q_WebServer::renderErrorPage(502), 'text/html; charset=utf-8',
+					array(), self::isHead($this->workerRequests[$index] ?? array()));
+				Q_WebServer_Outbox::close($c);
 			}
 		}
 
@@ -2948,8 +3280,7 @@ class Q_WebServer_Pool
 		// Drain pending queue. A pool whose new workers have to boot first
 		// (portable) has no index to give yet; it drains the queue itself
 		// once the replacement has connected.
-		if ($newIdx !== null and !empty($this->pending)) {
-			$next = array_shift($this->pending);
+		if ($newIdx !== null and ($next = $this->takePending()) !== null) {
 			$this->sendTo($newIdx, $next[0], $next[1], $next[2], $next[3] ?? null);
 		}
 	}
@@ -3109,7 +3440,7 @@ class Q_WebServer_Pool
 			Q_WebServer::sendResponse($client, 503, $body, $headers['Content-Type'],
 				array('Retry-After' => '5', 'Cache-Control' => 'no-store', 'Connection' => 'close'),
 				self::isHead($parsed));
-			if (is_resource($client)) @fclose($client);
+			Q_WebServer_Outbox::close($client);
 		}
 	}
 
@@ -3685,7 +4016,7 @@ class Q_WebServer_Pool
 		// Anything queued can go to the replacements now, rather than wait
 		// for a busy worker to finish.
 		while ($this->pending and ($idle = $this->findIdle()) !== null) {
-			$next = array_shift($this->pending);
+			if (($next = $this->takePending()) === null) break;
 			$this->sendTo($idle, $next[0], $next[1], $next[2], $next[3] ?? null);
 		}
 		return $dead;
@@ -3818,7 +4149,7 @@ class Q_WebServer_Pool
 			} elseif ($client and is_resource($client)) {
 				Q_WebServer::sendResponse($client, 504, $body, 'text/html; charset=utf-8', array(), self::isHead($parsed));
 				Q_WebServer::closeClient((int) $client);
-				if (is_resource($client)) @fclose($client);
+				Q_WebServer_Outbox::close($client);
 			}
 			unset($this->workerClients[$index], $this->workerResponders[$index]);
 			// Still busy, so nothing is dispatched to it while it dies.
@@ -3988,6 +4319,15 @@ class Q_WebServer_Pool
 			@socket_close($this->zygote['ctl']);
 			$this->zygote = null;
 		}
+	}
+
+	/** Connections whose request waits here or is with a worker; those of HTTP/2 stay with the server. */
+	function connections()
+	{
+		$n = 0;
+		foreach ($this->workers as $i => $w) if ($w['busy'] and empty($this->workerResponders[$i])) ++$n;
+		foreach ($this->pending as $p) if (empty($p[3])) ++$n;
+		return $n;
 	}
 
 	function idleCount()
@@ -4185,14 +4525,6 @@ class Q_WebServer_Pool
 		// Set by executeScript() for a response whose head has gone out.
 		$streamed = self::$responseStreamed;
 		self::$responseStreamed = false;
-		// json_encode() returns false on bytes that are not valid UTF-8, and
-		// strlen(false) is 0, so a binary body used to go out as a length
-		// prefix of zero and nothing else: the parent read an empty frame and
-		// answered with an empty response while still logging 200. Anything a
-		// script generated that was not text -- an image, a PDF, a zip --
-		// vanished silently. Base64 carries those bytes through, and only
-		// those: text responses keep their exact previous shape and cost.
-		//
 		// The cookies travel with it: they are built in the worker and this
 		// is the only thing that carries them out.
 		// A worker that failed its health check asks to be replaced. Only
@@ -4219,46 +4551,30 @@ class Q_WebServer_Pool
 			$_stream = 'end';
 			$fields[] = '_stream';
 		}
-		$j = json_encode(compact($fields));
-		if ($j === false) {
-			$b64 = true;
-			$body = base64_encode($body);
-			$fields[] = 'b64';
-			$j = json_encode(compact($fields));
-		}
-		if ($j === false) {
-			// Headers themselves are not encodable. Say so rather than
-			// hanging up on the client.
-			$j = json_encode(array(
-				'status' => 500,
-				'body' => 'Response could not be encoded',
-				'headers' => array('Content-Type' => 'text/plain')
-			));
-		}
 		// The worker's reply is length-prefixed exactly like the request that
 		// arrived, so a short write here desynchronises the parent's reader
 		// instead of losing a few bytes: it takes the length we declared,
 		// finds the next reply beginning inside this one, and every response
 		// after it belongs to the wrong request.
 		//
-		// Written out rather than handed to Q_WebServer::writeAll(), which
+		// Written by writeFrame() rather than Q_WebServer::writeAll(), which
 		// ends by putting the stream back into non-blocking mode. That is
 		// right for the event loop it was written for and wrong here:
 		// childRun() sets this socket blocking on purpose and then waits on it
 		// for the next request, so a worker that came back non-blocking read
 		// an empty string and exited. The first request of each worker
 		// succeeded and the second did not.
-		//
-		// The socket is already blocking, so a plain loop completes the write
-		// without touching the mode.
-		$packet = pack('N', strlen($j)) . $j;
-		$length = strlen($packet);
-		$written = 0;
-		while ($written < $length) {
-			$n = @fwrite($sock, substr($packet, $written));
-			if ($n === false or $n === 0) break;
-			$written += $n;
+		$msg = compact($fields);
+		if (json_encode(array('body' => '') + $msg) === false) {
+			// Headers themselves are not encodable. Say so rather than
+			// hanging up on the client.
+			$msg = array(
+				'status' => 500,
+				'body' => 'Response could not be encoded',
+				'headers' => array('Content-Type' => 'text/plain')
+			);
 		}
+		self::writeFrame($sock, $msg);
 	}
 
 	/**
@@ -4273,15 +4589,7 @@ class Q_WebServer_Pool
 	 */
 	protected static function writeReady($sock)
 	{
-		$j = json_encode(array('_ready' => round(self::$lastResetMs, 3)));
-		$packet = pack('N', strlen($j)) . $j;
-		$length = strlen($packet);
-		$written = 0;
-		while ($written < $length) {
-			$n = @fwrite($sock, substr($packet, $written));
-			if ($n === false or $n === 0) break;
-			$written += $n;
-		}
+		self::writeFrame($sock, array('_ready' => round(self::$lastResetMs, 3)));
 	}
 }
 
